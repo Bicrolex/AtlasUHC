@@ -1,0 +1,276 @@
+# ============================================================
+#  UHC — scenarios
+#  "enabled": scenarios activos POR DEFECTO en cada partida.
+#  Lo que el host active o desactive (/uhc scenario o la GUI)
+#  vale solo para la partida actual y no se guarda acá.
+# ============================================================
+
+enabled: [explosive-nerf]
+
+settings:
+  vein-miner:
+    max-blocks: 64
+  hasty-boys:
+    # Niveles de encantamiento de las herramientas crafteadas (0 = sin ese encantamiento)
+    efficiency: 3
+    unbreaking: 3
+    fortune: 0
+  cutclean:
+    # Minerales y su XP directo al inventario
+    auto-pickup: false
+    # La arena picada se vuelve vidrio
+    sand-to-glass: false
+    # XP por bloque de arena (0.5 = 50% de dar 1 punto)
+    sand-xp: 1.0
+  triple-ores:
+    multiplier: 3
+  blood-diamonds:
+    damage: 2.0
+  timber:
+    max-blocks: 256
+    # Romper también las hojas naturales del árbol talado (respeta apple-rate)
+    break-leaves: true
+    max-leaves: 1500
+  no-clean:
+    seconds: 30
+  bleeding-sweets:
+    rewards:
+      - "DIAMOND:1"
+      - "GOLD_INGOT:5"
+      - "ARROW:16"
+      - "STRING:1"
+  dragon-rush:
+    missing-eyes: 2
+  death-chest:
+    # Bloque de oro debajo de la tumba (al romperlo no suelta nada)
+    gold-base: true
+    # true = el cofre explota a los X segundos (lo que antes era el scenario TimeBomb)
+    explode: false
+    seconds: 30
+    power: 4.0
+    break-blocks: true
+    fire: false
+  uhc-meetup:
+    # Kit que recibe cada jugador al aparecer. Formato: MATERIAL:cantidad[:encantamiento=nivel,...]
+    # GOLDEN_HEAD entrega golden heads del plugin.
+    armor:
+      helmet: "DIAMOND_HELMET:1:protection=2"
+      chestplate: "DIAMOND_CHESTPLATE:1:protection=2"
+      leggings: "DIAMOND_LEGGINGS:1:protection=2"
+      boots: "DIAMOND_BOOTS:1:protection=2"
+      offhand: "SHIELD:1"
+    items:
+      - "DIAMOND_SWORD:1:sharpness=3"
+      - "BOW:1:power=2"
+      - "FISHING_ROD:1"
+      - "WATER_BUCKET:2"
+      - "LAVA_BUCKET:2"
+      - "GOLDEN_APPLE:6"
+      - "GOLDEN_HEAD:3"
+      - "COBBLESTONE:64"
+      - "OAK_PLANKS:64"
+      - "ARROW:64"
+      - "COOKED_BEEF:32"
+      - "DIAMOND_PICKAXE:1:efficiency=2"
+      - "DIAMOND_AXE:1:efficiency=2"
+  team-revive:
+    max-revives-per-player: 1
+    allow-in-meetup: false
+    spawn-protection-seconds: 15
+    recipe:
+      shape:
+        - "GDG"
+        - "DED"
+        - "GDG"
+      ingredients:
+        G: GOLD_INGOT
+        D: DIAMOND
+        E: EMERALD
+  anonymous:
+    hide-teammates: false
+    disguise-name: "???"
+    # Skin compartida asignada a todos los participantes con SkinsRestorer (ej: Steve, Alex, Herobrine, o nick de cuenta)
+    disguise-skin: "Steve"
+  anvilless: {}
+  armored-mobs:
+    chance-percent: 60.0
+    # false = los mobs NUNCA sueltan la armadura del scenario
+    drop-armor: false
+    drop-chance: 0.0
+    armor-tier: IRON
+    enchant-level: 1
+    weapon: true
+  armored-mobs-plus:
+    chance-percent: 100.0
+    drop-armor: false
+    drop-chance: 0.08
+    armor-tier: DIAMOND
+    enchant-level: 2
+    weapon: true
+    speed-level: 1
+  backpacks:
+    rows: 3
+  bandits:
+    steal-chance-percent: 15.0
+    cooldown-seconds: 10
+    steal-hotbar: false
+  battle-siren:
+    # Segundos antes de volver a anunciar la misma pelea (mismos equipos o misma zona)
+    cooldown-seconds: 120
+    # Peleas a menos de estos bloques de una ya anunciada no se vuelven a anunciar
+    same-fight-radius: 100
+    radius: 32
+    interval-seconds: 10
+    sound: "block.bell.use"
+  best-pve:
+    interval-seconds: 600
+    hearts-per-tick: 1
+    max-hearts: 20
+  beta-zombies:
+    min-feathers: 1
+    max-feathers: 2
+  calculator:
+    interval-seconds: 300
+    timeout-seconds: 45
+    rewards:
+      - "DIAMOND:2"
+      - "GOLD_INGOT:6"
+      - "GOLDEN_APPLE:1"
+      - "ARROW:24"
+  chicken:
+    starting-health: 1.0
+    give-notch-apple: true
+  chicken-fight:
+    friendly-damage: 0.0
+    knockback-only: true
+    chickens-on-kill: 2
+  loot-llamas:
+    chest-loot-count: 4
+  love-at-first-sight:
+    # Brillan los jugadores que pueden emparejarse cuando están cerca
+    glow: true
+    glow-radius: 30
+    # Mostrar en la barra de acción a cuántos bloques está la posible pareja
+    show-distance: true
+  no-fall: {}
+  permaglow: {}
+  permakill: {}
+  player-swap:
+    interval-seconds: 300
+  poltergeist: {}
+  preamblees-grave-robbers: {}
+  risky-retrieval: {}
+  secret-teams: {}
+  skyblock-grave-robbers: {}
+  sky-high:
+    min-y: 100
+    interval-seconds: 30
+    damage: 1.0
+  unbreakable: {}
+  upgrades: {}
+  unscramble:
+    interval-seconds: 600
+    timeout-seconds: 60
+  webcage:
+    radius: 3
+  x-marks-the-spot: {}
+  rewarding-longshots:
+    min-distance: 30.0
+    # Probabilidad (0-100) de que un tiro largo dé recompensa
+    reward-chance-percent: 50.0
+    # Se entrega UNA al azar. Formato: MATERIAL:cantidad:peso (más peso = más probable)
+    rewards:
+      - "ENCHANTED_GOLDEN_APPLE:1:5"
+      - "DIAMOND:1:30"
+      - "GOLD_INGOT:4:30"
+      - "IRON_INGOT:8:35"
+  mystery-scenarios: {}
+  krenzinator:
+    special-kill-diamonds: 10
+    sword-craft-damage: 2.0
+  gapple-roulette:
+    # ALL (positivos y negativos) | POSITIVE | NEGATIVE
+    mode: ALL
+  fireball: {}
+  cupid:
+    heal-percent: 0.01
+  chump-charity:
+    interval-seconds: 600
+  barebones:
+    # Botín que suelta un jugador al morir. Formato: MATERIAL:cantidad
+    kill-rewards:
+      - "DIAMOND:1"
+      - "GOLDEN_APPLE:1"
+      - "ARROW:32"
+      - "STRING:2"
+    # true = en cualquier muerte; false = solo si lo mata otro jugador
+    drop-on-any-death: true
+    disable-nether: true
+  encyclopedia:
+    # Puntos de XP por cada libro / librería crafteada
+    min-xp: 1
+    max-xp: 5
+  superheroes: {}
+  switcheroo: {}
+  fallout:
+    start-delay-minutes: 15
+    danger-y: 60
+    damage-interval-seconds: 30
+  shieldless: {}
+  cobweb-limit:
+    # Telarañas que puede poner cada jugador en toda la partida
+    limit: 8
+  limited-enchants:
+    # Nivel máximo de cada encantamiento (0 = prohibido). Los que no están en la lista no tienen límite.
+    limits:
+      sharpness: 3
+      protection: 3
+      power: 3
+      projectile_protection: 3
+      smite: 3
+      bane_of_arthropods: 3
+      punch: 1
+      knockback: 1
+      fire_aspect: 1
+      flame: 1
+  explosive-nerf:
+    # % del daño normal a los jugadores de: carros con TNT, anclas de reaparición, camas (Nether/End) y cristales del End
+    # (la TNT normal y los creepers quedan como en vanilla). Por defecto 0 = no hacen daño
+    damage-percent: 0
+    # Daño máximo por explosión en corazones (0 = sin máximo)
+    max-damage-hearts: 0
+  wind-charge-limit:
+    # Cargas de viento que puede tirar cada jugador en toda la partida
+    limit: 8
+  light-anvil:
+    # true = los yunques no se gastan ni se rompen con el uso
+    unbreakable: true
+  banned-enchants:
+    # Se configura en el juego (clic derecho en el scenario). Nivel máximo por encantamiento, 0 = prohibido.
+    limits: {}
+  lunge-nerf:
+    # Segundos de enfriamiento del impulso de Lunge (lanzas)
+    cooldown-seconds: 5
+  diamond-limit:
+    # Diamantes que puede sacar cada jugador minando
+    limit: 16
+    # Diamantes que gana quien mata a otro jugador (no cuentan para el límite). 0 = sin recompensa
+    kill-reward: 4
+  flower-power:
+    give-kit: true
+    max-amount: 16
+    start-kit:
+      - "POPPY:16"
+      - "DANDELION:16"
+      - "BLUE_ORCHID:8"
+      - "OXEYE_DAISY:8"
+  gone-fishing:
+    # Probabilidad (0-100) de que una pesca sea un libro encantado
+    book-chance-percent: 40.0
+    # Probabilidad (0-100) de pescar un arco encantado (durabilidad y encantamientos al azar)
+    bow-chance-percent: 15.0
+    # Cada libro sale con 1 hasta este número de encantamientos
+    max-book-enchants: 3
+    max-level: false
+    allow-curses: false
+

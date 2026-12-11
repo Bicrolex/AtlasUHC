@@ -1,0 +1,2769 @@
+# ============================================================
+#  UHC — mensajes en español
+#  Formato: MiniMessage (<red>, <bold>, <#ff8800>...) y también
+#  códigos legacy con & (&a, &l, &#ff8800). Se pueden mezclar.
+# ============================================================
+
+# Versión del archivo: si el plugin trae una más nueva, reemplaza este archivo y deja una copia .bak
+messages-version: 64
+
+prefix: "<gradient:#FEE679:#E5BF18>UHC ➣</gradient> "
+
+no-permission: "<red>No tenés permiso para hacer eso."
+no-permission-help: "<red>No tenés permiso para eso. Tus comandos: <yellow>/uhc help</yellow>."
+player-not-found: "<red>Jugador no encontrado."
+player-only: "<red>Este comando solo se puede usar dentro del juego."
+unknown-subcommand: "<red>Subcomando desconocido. Usá <yellow>/uhc help</yellow> para ver la ayuda."
+
+# ---- ayuda -------------------------------------------------
+# {id}, {name} y {desc} en section-line. Las líneas aceptan <click:...> de MiniMessage.
+help:
+  title: "<gold><bold>UHC — ayuda</bold> <gray>(click en una sección · /uhc abre el panel del host)"
+  section-line: "<click:run_command:'/uhc help {id}'><hover:show_text:'<gray>Ver los comandos'><yellow>» {name}</yellow></hover></click> <gray>{desc}"
+  section-title: "<gold><bold>UHC — {name}</bold> <gray>(click en un comando para escribirlo)"
+  footer: "<dark_gray>También: /uhc help <partida|reglas|mundo|jugadores|staff>"
+  sections:
+    partida:
+      name: "Partida"
+      desc: "iniciar, pausar, cancelar y tiempos"
+      lines:
+        - "<click:suggest_command:'/uhc'><yellow>/uhc</yellow></click> <gray>abre el panel del host (todo a un click)"
+        - "<click:suggest_command:'/uhc host '><yellow>/uhc host <jugador></yellow></click> <gray>asigna el host"
+        - "<click:suggest_command:'/uhc start'><yellow>/uhc start</yellow></click> <gray>valida, arma equipos y hace el scatter"
+        - "<click:suggest_command:'/uhc forcestart'><yellow>/uhc forcestart</yellow></click> <gray>libera el congelamiento sin esperar el TPS"
+        - "<click:suggest_command:'/uhc pause'><yellow>/uhc pause</yellow></click> <gray>| <click:suggest_command:'/uhc resume'><yellow>resume</yellow></click> <gray>| <click:suggest_command:'/uhc cancel'><yellow>cancel</yellow></click> <gray>pausa, reanuda o cancela"
+        - "<click:suggest_command:'/uhc pvp '><yellow>/uhc pvp <tiempo></yellow></click> <gray>| <click:suggest_command:'/uhc meetup '><yellow>meetup <tiempo></yellow></click> <gray>cambia el PvP o el meetup (90s, 20m, 1h30m)"
+        - "<click:suggest_command:'/uhc status'><yellow>/uhc status</yellow></click> <gray>estado de la partida"
+        - "<click:suggest_command:'/uhc finalizar'><yellow>/uhc finalizar</yellow></click> <gray>al terminar, vuelve todos al lobby (si está apagada la vuelta automática)"
+        - "<click:suggest_command:'/uhc anuncios'><yellow>/uhc anuncios</yellow></click> <gray>edita o desactiva los anuncios de PvP, meetup, borde y ganador"
+        - "<click:suggest_command:'/uhc kit'><yellow>/uhc kit</yellow></click> <gray>kits del UHC Meetup: <click:suggest_command:'/uhc kit guardar '><yellow>guardar <nombre></yellow></click> <gray>(tu inventario) · <yellow>dar <jugador></yellow> · <yellow>nuevo</yellow> · <yellow>usar</yellow> · <yellow>cargar</yellow> · <yellow>borrar</yellow> · <yellow>lista</yellow>"
+    reglas:
+      name: "Reglas"
+      desc: "configuración, scenarios y presets"
+      lines:
+        - "<click:suggest_command:'/uhc config'><yellow>/uhc config</yellow></click> <gray>GUI de reglas por categorías (vale para esta partida)"
+        - "<click:suggest_command:'/uhc config set '><yellow>/uhc config set <clave> <valor></yellow></click> <gray>cambia una regla (también get y list)"
+        - "<click:suggest_command:'/uhc config reset'><yellow>/uhc config reset</yellow></click> <gray>vuelve a los valores predeterminados (en el lobby)"
+        - "<click:suggest_command:'/uhc scenario '><yellow>/uhc scenario [id] [on|off]</yellow></click> <gray>GUI o activar/desactivar (list: todos)"
+        - "<click:suggest_command:'/uhc preset '><yellow>/uhc preset <list|load|save|delete> [nombre]</yellow></click> <gray>configuraciones guardadas"
+    mundo:
+      name: "Mundo"
+      desc: "crear o seleccionar el mundo, viajar y el lobby"
+      lines:
+        - "<click:suggest_command:'/uhc world create '><yellow>/uhc world create [seed|random] [true|false] [normal|flat|amplified]</yellow></click> <gray>crea y pregenera el uhc_world"
+        - "<click:suggest_command:'/uhc world select '><yellow>/uhc world select <nombre></yellow></click> <gray>selecciona un mundo existente de la carpeta del servidor"
+        - "<click:suggest_command:'/uhc world tp '><yellow>/uhc world tp <lobby|uhc|nether|end></yellow></click> <gray>ir a otro mundo"
+        - "<click:suggest_command:'/uhc world lobby '><yellow>/uhc world lobby <overworld|nether|end></yellow></click> <gray>ir a armar el lobby en otra dimensión"
+        - "<click:suggest_command:'/uhc world setlobby'><yellow>/uhc world setlobby</yellow></click> <gray>fija el punto del lobby donde estás"
+    jugadores:
+      name: "Jugadores"
+      desc: "revivir, equipos y whitelist"
+      lines:
+        - "<click:suggest_command:'/revive '><yellow>/revive <jugador> [inventario|vacio] [muerte|equipo|scatter]</yellow></click> <gray>revive a un eliminado eligiendo destino"
+        - "<click:suggest_command:'/uhc ls '><yellow>/uhc ls <jugador> [compañero]</yellow></click> <gray>late scatter manual (aunque esté cerrado el ingreso)"
+        - "<click:suggest_command:'/arena set '><yellow>/arena set <x1> <z1> <x2> <z2></yellow></click> <gray>| <yellow>/arena pos1</yellow> · <yellow>pos2</yellow> <gray>zona de la arena (ahí se puede construir)"
+        - "<click:suggest_command:'/arena kit '><yellow>/arena kit [nombre|clasico]</yellow></click> <gray>kit de la arena (sin nombre abre el menú de kits)"
+        - "<click:suggest_command:'/team randomize'><yellow>/team randomize</yellow></click> <gray>mezcla los equipos en el lobby (también /uhc team randomize)"
+        - "<click:suggest_command:'/uhc team list'><yellow>/uhc team list</yellow></click> <gray>lista los equipos con su color y símbolo"
+        - "<click:suggest_command:'/team juntar '><yellow>/team juntar <j1> <j2>...</yellow></click> <gray>arma un equipo con esos jugadores (también con la partida empezada)"
+        - "<click:suggest_command:'/team mover '><yellow>/team mover <jugador> <equipo|jugador></yellow></click> <gray>pasa a un jugador a otro equipo"
+        - "<click:suggest_command:'/team eliminar '><yellow>/team eliminar <equipo|jugador></yellow></click> <gray>borra un equipo (en partida sus miembros quedan solos)"
+        - "<click:suggest_command:'/uhc whitelist '><yellow>/uhc whitelist <on|off></yellow></click> <gray>abre o cierra el acceso"
+    staff:
+      name: "Staff"
+      desc: "vanish, espectar, inventarios, x-ray y recarga"
+      lines:
+        - "<click:suggest_command:'/uhc vanish'><yellow>/uhc vanish</yellow></click> <gray>| <click:suggest_command:'/uhc salir'><yellow>salir</yellow></click> <gray>modo invisible | salir de la partida y espectar"
+        - "<click:suggest_command:'/uhc invsee '><yellow>/uhc invsee <jugador></yellow></click> <gray>| <click:suggest_command:'/uhc tp '><yellow>tp <jugador></yellow></click> <gray>ver inventario | ir hacia un jugador"
+        - "<click:suggest_command:'/uhc alertas'><yellow>/uhc alertas</yellow></click> <gray>elegir alertas (peleas, chat de equipos)"
+        - "<gray>Click en una alerta de x-ray o de pelea: <yellow>ir ahí</yellow> · <click:suggest_command:'/uhc tp '><yellow>/uhc tp <x> <y> <z> [mundo]</yellow></click>"
+        - "<click:suggest_command:'/uhc discord'><yellow>/uhc discord</yellow></click> <gray>plantilla del UHC para copiar y pegar en Discord"
+        - "<click:suggest_command:'/uhc discord win'><yellow>/uhc discord win</yellow></click> <gray>resultados de la última partida para Discord"
+        - "<click:suggest_command:'/uhc discord link '><yellow>/uhc discord link <jugador> <id></yellow></click> <gray>| <click:suggest_command:'/uhc discord numero '><yellow>numero <n></yellow></click> <gray>menciones y número de UHC"
+        - "<click:suggest_command:'/uhc restart'><yellow>/uhc restart</yellow></click> <gray>reinicia el servidor (pide confirmación)"
+        - "<click:suggest_command:'/uhc reload'><yellow>/uhc reload</yellow></click> <gray>recarga config, mensajes y presets (no toca las reglas en uso)"
+  player:
+    - "<gold><bold>UHC — comandos"
+    - "<yellow>Estrella del lobby <gray>scenarios, reglas y unirse o espectar una partida"
+    - "<click:suggest_command:'/config'><yellow>/config</yellow></click> <gray>| <click:suggest_command:'/scenarios'><yellow>/scenarios</yellow></click> <gray>reglas y scenarios de la partida"
+    - "<click:suggest_command:'/team '><yellow>/team <create|invite|accept|leave|list></yellow></click> <gray>equipos elegidos (modo CHOSEN)"
+    - "<click:suggest_command:'/team estilo'><yellow>/team estilo</yellow></click> <gray>| <yellow>color <color></yellow> | <yellow>icono <ícono></yellow> | <yellow>nombre <nombre></yellow> <gray>personaliza tu equipo (el líder)"
+    - "<click:suggest_command:'/c'><yellow>/c</yellow></click> <gray>alterna tu chat entre equipo y general (con ! al principio va al general)"
+    - "<click:suggest_command:'/teammsg '><yellow>/teammsg <mensaje></yellow></click> <gray>(o /tc)</gray> <gray>un mensaje al equipo"
+    - "<click:suggest_command:'/ti'><yellow>/ti</yellow></click> <gray>inventario de equipo (Team Inventory) · <click:suggest_command:'/inv '><yellow>/inv <jugador></yellow></click> <gray>ver inventarios si el host lo permite"
+    - "<click:suggest_command:'/kt'><yellow>/kt</yellow></click> <gray>top de kills (KT) de la partida"
+    - "<click:suggest_command:'/uhc alertas peleas'><yellow>/uhc alertas peleas</yellow></click> <gray>activa o desactiva las alertas de peleas (Battle Siren)"
+
+usage:
+  ls: "<red>Uso: /uhc ls <jugador> [compañero]</red> <gray>(mete al jugador en la partida; con compañero, entra a su equipo)"
+  world-lobby: "<red>Uso: /uhc world lobby <overworld|nether|end>"
+  team-group: "<red>Uso: /team juntar <jugador1> <jugador2> [jugador3...]"
+  team-move: "<red>Uso: /team mover <jugador> <equipo|jugador del equipo>"
+  inv: "<red>Uso: /inv <jugador>"
+  world: "<red>Uso: /uhc world <create [seed|random] [true|false] [normal|flat|amplified] | select <nombre> | tp <destino> | lobby <overworld|nether|end> | setlobby>"
+  world-select: "<red>Uso: /uhc world select <nombre_del_mundo>"
+  scenario: "<red>Uso: /uhc scenario <id> [on|off]"
+  xray: "<red>Uso: /uhc xray <on|off>"
+  config-set: "<red>Uso: /uhc config set <clave> <valor> <gray>(claves: /uhc config list)"
+  team: "<red>Uso: /team <create|invite|accept|leave|list|estilo|color|icono|nombre|eliminar>"
+  tc: "<red>Uso: /teammsg <mensaje> <gray>(o /tc) · /teammsg chat [enabled|disabled]"
+  c: "<red>Uso: /teammsg chat [enabled|disabled]"
+  timer: "<red>Uso: /uhc {event} <tiempo> <gray>(por ejemplo 90s, 20m, 1h30m; un número solo son minutos)"
+  goto: "<red>Uso: /uhc world tp <lobby|uhc|nether|end|mundo>"
+  craft: "<red>Uso: /craft [receta]"
+  preset: "<red>Uso: /uhc preset <list|load|save|delete> <nombre>"
+  revive: "<red>Uso: /revive <jugador> [inventario|vacio] [muerte|equipo|scatter]"
+
+# ---- mundo -------------------------------------------------
+world:
+  busy: "<red>Ya se está creando o preparando un mundo. Esperá a que termine."
+  game-running: "<red>No se puede crear ni cambiar el mundo con una partida en curso."
+  creating: "<yellow>Creando el mundo <white>{name}</white> con seed <white>{seed}</white> ({type})..."
+  stage-dimensions: "<gray>Overworld listo. Creando Nether y End..."
+  stage-pregen: "<gray>Dimensiones listas. Pregenerando con Chunky (puede tardar varios minutos)..."
+  progress: "<gray>Pregeneración: <white>{percent}%"
+  ready: "<green>El mundo <white>{name}</white> está listo para jugar."
+  failed-create: "<red>No se pudo crear el mundo. Revisá la consola."
+  chunky-missing: "<red>Chunky no está instalado. Instalalo para pregenerar el mundo; el mundo no quedó listo."
+  chunky-refused: "<red>Chunky rechazó la tarea de pregeneración (¿ya hay una en curso?)."
+  chunky-error: "<red>Error al comunicarse con Chunky. Revisá la consola."
+  replacing: "<gray>Borrando el uhc_world anterior..."
+  unload-failed: "<red>No se pudo descargar el mundo anterior (¿queda alguien adentro?). Revisá la consola."
+  delete-failed: "<red>No se pudo borrar la carpeta del uhc_world anterior. Revisá la consola y los permisos de archivos."
+  need-lobby: "<red>Antes de crear o seleccionar el mundo tiene que existir el lobby: no se encontró el mundo <white>{world}</white> (lobby-world en config.yml)."
+  not-created: "<red>El mundo de la partida no está cargado todavía."
+  invalid-type: "<red>Tipo de mundo inválido. Usá: normal, flat o amplified."
+  flat-warning: "<yellow>Aviso: un mundo superplano (FLAT) tiene generación limitada y puede afectar la jugabilidad UHC."
+  select-invalid-name: "<red>Nombre de mundo inválido: usá solo letras, números, - o _."
+  select-reserved: "<red>No podés seleccionar el mundo del lobby ni una sub-dimensión (_nether o _the_end)."
+  select-is-lobby: "<red>No podés seleccionar el mundo del lobby como mundo de partida UHC."
+  select-not-found: "<red>No se encontró una carpeta de mundo válida con level.dat para <white>{world}</white>."
+  select-already-used: "<red>El mundo <white>{world}</white> ya fue utilizado en una partida anterior y contiene datos modificados."
+  select-missing-nether: "<red>El mundo <white>{world}</white> no tiene una dimensión Nether válida asociada (<white>{world}_nether</white>)."
+  select-missing-end: "<red>El mundo <white>{world}</white> no tiene una dimensión The End válida asociada (<white>{world}_the_end</white>)."
+  select-newer-version: "<red>El mundo <white>{world}</white> fue generado en una versión más nueva de Minecraft ({version}) y no puede cargarse con seguridad."
+  select-older-version: "<yellow>Aviso: el mundo <white>{world}</white> fue generado en una versión anterior de Minecraft. Se actualizará al cargarse."
+  select-version-mismatch: "<yellow>Aviso: el mundo <white>{world}</white> tiene DataVersion {data_version}, anterior al perfil {profile} (>= {min_dv})."
+  selecting: "<yellow>Cargando y preparando el mundo seleccionado <white>{name}</white>..."
+  selected-ready: "<green>El mundo existente <white>{name}</white> fue seleccionado y pregenerado correctamente."
+
+lobby:
+  dimension-arrived: "<green>Estás en el {dimension} ({world}). Armá el lobby y parate donde quieras que aparezcan los jugadores: <white>/uhc world setlobby"
+  dimension-failed: "<red>No se pudo abrir el {dimension} para el lobby."
+  set: "<green>Lobby guardado en tu posición."
+  not-set: "<red>No se encontró el mundo del lobby. Revisá <yellow>lobby-world</yellow> en config.yml o usá <yellow>/uhc world setlobby</yellow>."
+  not-in-uhc-world: "<red>El lobby no puede estar en el mundo de la partida."
+
+host:
+  assigned: "<gold>{player}</gold> <yellow>es el host de la partida."
+
+# ---- validación -------------------------------------------
+validate:
+  header: "<red>No se puede iniciar: hay <white>{count}</white> problema(s)."
+  no-host: "<red>No hay host asignado (/uhc host <jugador>)."
+  no-lobby: "<red>No existe el mundo del lobby (lobby-world en config.yml, o /uhc world setlobby)."
+  world-not-ready: "<red>El mundo no está listo (/uhc world create o /uhc world select y esperar la pregeneración)."
+  world-used: "<red>Este mundo ya se usó en una partida. Creá uno nuevo con /uhc world create o seleccioná otro con /uhc world select."
+  not-enough-players: "<red>Se necesitan al menos {min} jugadores."
+  pvp-after-meetup: "<red>El PvP no puede empezar después del meetup (pueden coincidir)."
+  heal-after-meetup: "<red>El final heal tiene que ocurrir antes del meetup o al mismo tiempo."
+  late-after-meetup: "<red>El límite de late scatter no puede ser posterior al meetup."
+  border-final-bigger: "<red>El borde final no puede ser mayor que el inicial."
+  jumps-empty: "<red>El modo por saltos necesita al menos una etapa en border-jumps."
+  jumps-format: "<red>Formato inválido en border-jumps (usar minutos:diámetro, por ejemplo 5:500)."
+  jumps-order: "<red>La etapa {jump} es más grande que la anterior o tiene minutos negativos."
+  unknown-effect: "<red>Efecto de poción desconocido en potions-disabled-effects: {effect}"
+  book-limit-format: "<red>Límite de libro inválido: {value} (usar encantamiento:nivel, por ejemplo sharpness:2)."
+  team-size: "<red>El tamaño de equipo tiene que ser al menos 2."
+  dragonrush-needs-end: "<red>DragonRush necesita el End habilitado."
+  team-revive-needs-teams: "<red>El scenario Team Revive requiere modo de equipos (no puede usarse en FFA)."
+  teamrevive-needs-teams: "<red>El scenario Team Revive requiere modo de equipos (no puede usarse en FFA)."
+  teamrevive-invalid-recipe: "<red>La receta configurada para Team Revive es inválida. Revisá scenarios.yml."
+  chicken-fight-needs-teams: "<red>El scenario Chicken Fight requiere modo de equipos (no puede usarse en FFA)."
+  chickenfight-needs-teams: "<red>El scenario Chicken Fight requiere modo de equipos (no puede usarse en FFA)."
+  armored-mobs-conflict: "<red>Armored Mobs y Armored Mobs+ son mutuamente excluyentes."
+  armoredmobs-conflict: "<red>Armored Mobs y Armored Mobs+ son mutuamente excluyentes: solo uno puede estar activo."
+  armoredmobsplus-version: "<red>Armored Mobs+ requiere versión de juego 1.16 o superior (necesita Netherite)."
+  invalid-game-version: "<red>Versión de juego inválida: {version}."
+  graverobbers-incompatible: "<red>Preamblee's Grave Robbers y Skyblock Grave Robbers no pueden estar activos juntos."
+  lafs-needs-ffa: "<red>El scenario Love at First Sight requiere que el modo de juego sea FFA."
+  lafs-team-size: "<red>El scenario Love at First Sight requiere que el tamaño de equipos sea al menos 2."
+
+# ---- partida -----------------------------------------------
+game:
+  already-running: "<red>Ya hay una partida en curso."
+  not-running: "<red>No hay ninguna partida en curso."
+  scattering: "<yellow>Scatter de <white>{count}</white> jugadores en curso..."
+  frozen: "<yellow>Scatter terminado. Esperando que el servidor se estabilice..."
+  force-queued: "<yellow>El inicio forzado se aplicará al terminar el scatter."
+  force-invalid: "<red>Solo se puede forzar el inicio durante el congelamiento."
+  started: "<green><bold>¡La partida comenzó!</bold> <gray>PvP en <white>{pvp}</white>."
+  paused: "<yellow><bold>Partida pausada.</bold> <gray>Nadie se puede mover."
+  resumed: "<green><bold>Partida reanudada.</bold>"
+  pause-invalid: "<red>Solo se puede pausar una partida en juego que no esté ya pausada."
+  resume-invalid: "<red>La partida no está pausada."
+  cancelled: "<red><bold>La partida fue cancelada.</bold>"
+  cancel-kick: "<red><bold>Partida cancelada</bold>\n<gray>Detalles en Discord: <white>{discord}"
+  restart-soon: "<gray>El servidor se reinicia en <white>{seconds}</white> segundos para la próxima partida."
+  restarting: "<yellow><bold>Reiniciando el servidor...</bold> <gray>La próxima partida empieza con la configuración predeterminada."
+
+freeze:
+  waiting: "<yellow>Esperando TPS estables... <white>{tps}"
+  timeout: "<gray>El servidor no se estabilizó a tiempo: se inicia igual."
+
+title:
+  countdown: "<gold><bold>{seconds}"
+  go: "<red>¡UHC Iniciado!"
+  go-sub: "<aqua>Recolecta recursos para poder pelear."
+  winner: "<gold><bold>¡VICTORIA!"
+  winner-sub: "<yellow>{players}"
+  winner-sub-team: "<yellow>{team}: <white>{players}"
+  no-winner: "<gray>Sin ganador"
+  dragon-wins: "<dark_purple><bold>Ganó el dragón"
+
+announce-title:
+  pvp: "<red>PvP ON"
+  pvp-sub: "<aqua>Ahora es legal matar y robar a jugadores"
+  meetup: "<red>¡MEETUP!"
+  meetup-sub: "<gold>El borde empieza a cerrarse"
+  border-closed: "<red>¡El borde se ha cerrado!"
+  border-closed-sub: "<gold>Andá a la dimensión del meetup"
+
+announce-menu:
+  title: "<dark_purple><bold>Anuncios de la partida"
+  edit-title: "<dark_purple><bold>Anuncio: {event}"
+  state-on: "<green>Activado"
+  state-off: "<red>Desactivado"
+  master: "<gold><bold>Todos los anuncios: {state}"
+  master-lore:
+    - "<gray>Apaga o prende de una vez todos los"
+    - "<gray>anuncios de abajo (chat y títulos)."
+  event:
+    pvp: "PvP"
+    meetup: "Meetup"
+    border-closed: "Cierre del borde"
+    win: "Ganador"
+  event-name: "<yellow><bold>{event}"
+  event-desc:
+    pvp:
+      - "<gray>Cuando se activa el PvP."
+    meetup:
+      - "<gray>Cuando empieza el meetup."
+    border-closed:
+      - "<gray>Cuando el borde del meetup"
+      - "<gray>termina de cerrarse."
+    win:
+      - "<gray>Cuando termina la partida:"
+      - "<gray>muestra quiénes ganaron en pantalla."
+  chat-state: "<gray>Chat: {state}"
+  title-state: "<gray>Título en pantalla: {state}"
+  click-edit: "<yellow>Clic para editar"
+  toggle-chat: "<yellow>Mensaje en el chat: {state}"
+  toggle-title: "<yellow>Título en pantalla: {state}"
+  toggle-lore:
+    - "<gray>Clic para activar o desactivar."
+  edit-chat: "<yellow>Editar mensaje del chat"
+  edit-title-text: "<yellow>Editar título"
+  edit-subtitle: "<yellow>Editar subtítulo"
+  current: "<gray>Ahora:"
+  is-default: "<dark_gray>(texto predeterminado)"
+  is-custom: "<aqua>(texto personalizado)"
+  edit-lore:
+    - "<yellow>Clic: escribir un texto nuevo"
+    - "<yellow>Shift + clic: volver al predeterminado"
+  seconds: "<yellow>Duración del título: <white>{seconds}s"
+  seconds-lore:
+    - "<gray>Clic: +1 s · Clic derecho: -1 s"
+  preview: "<light_purple><bold>Vista previa"
+  preview-lore:
+    - "<gray>Te muestra el anuncio solo a vos."
+  reset: "<red><bold>Volver todo al predeterminado"
+  reset-lore:
+    - "<gray>Borra los textos y ajustes de este anuncio."
+    - "<red>Shift + clic para confirmar"
+  placeholders: "<aqua><bold>Variables"
+  placeholders-win:
+    - "<white>{winner}</white> <gray>equipo o jugador ganador"
+    - "<white>{team}</white> <gray>nombre del equipo"
+    - "<white>{players}</white> <gray>jugadores que ganaron"
+    - "<white>{kills}</white> <gray>kills del ganador"
+  prompt: "<yellow>Escribí el texto en el chat (acepta colores MiniMessage, ej: <white>\\<gold>¡Hola!</white>). <gray>«vacio» = sin texto · «cancelar» = no cambiar"
+  saved: "<green>Anuncio guardado."
+
+announce:
+  pvp-soon: "<yellow>El PvP se activa en <white>{minutes}</white> minuto(s)."
+  pvp-enabled: "<red><bold>¡El PvP está activado!"
+  meetup-soon: "<yellow>El meetup empieza en <white>{minutes}</white> minuto(s)."
+  meetup: "<gold><bold>¡Comenzó el meetup!"
+  final-heal: "<light_purple><bold>¡Final heal!</bold> <gray>Todos fueron curados."
+  late-closed: "<gray>Se cerró el ingreso tardío a la partida."
+  teleported-center: "<gold>Todos los jugadores fueron llevados al centro."
+
+border:
+  teleported: "<aqua>Quedaste fuera del borde y fuiste teletransportado adentro."
+  shrinking: "<yellow>El borde se reduce hasta <white>{size}</white> bloques en <white>{time}</white>."
+  jumped: "<yellow>El borde se redujo a <white>{size}</white> bloques."
+  closed: "<gold>El borde llegó a su tamaño final."
+
+dimension:
+  deadline-start: "<red><bold>¡Cerró el borde!</bold> <yellow>Tenés <white>{seconds}</white> segundos para ir al <white>{dimension}</white> o vas a recibir Wither."
+  deadline-countdown: "<red>⚠ Andá al <white>{dimension}</white>: <white>{seconds}s</white> antes del Wither"
+  deadline-wither: "<dark_red>☠ Wither hasta que vuelvas al <white>{dimension}</white>"
+  deadline-over: "<dark_red><bold>Se terminó el tiempo:</bold> <red>quien no esté en el <white>{dimension}</white> recibe Wither."
+  name:
+    overworld: "Overworld"
+    nether: "Nether"
+    end: "End"
+  final-missing: "<red>No se pudo llevar a los jugadores: esa dimensión no existe o está desactivada."
+  final-moving: "<gold><bold>¡Go to {dimension}!</bold> <yellow>Todos los jugadores vivos son llevados al {dimension}."
+  final-arrived: "<yellow>Llegaste a la dimensión final. ¡La partida termina acá!"
+  final-no-exit: "<red>No podés salir: la partida termina en esta dimensión."
+  nether-closed: "<red>El Nether se cerró."
+  end-closed: "<red>El End se cerró."
+  evacuated: "<yellow>La dimensión se cerró y fuiste llevado al Overworld."
+  nether-unavailable: "<red>El Nether no está disponible."
+  end-unavailable: "<red>El End no está disponible."
+  end-before-pvp: "<red>El End se habilita recién cuando empieza el PvP."
+
+timer:
+  pvp-name: "PvP"
+  meetup-name: "meetup"
+  current: "<gray>PvP: <white>{pvp}</white> · Meetup: <white>{meetup}"
+  invalid: "<red>Tiempo inválido. Ejemplos: 90s, 20m, 1h30m (un número solo son minutos, máximo 24h)."
+  order: "<red>El PvP no puede empezar después del meetup (pueden coincidir)."
+  set: "<green>{event} de esta partida: <white>{time}"
+  pvp-changed: "<yellow>El host cambió el PvP: empieza a los <white>{time}</white> de partida <gray>(faltan {left})."
+  meetup-changed: "<yellow>El host cambió el meetup: empieza a los <white>{time}</white> de partida <gray>(faltan {left})."
+
+goto:
+  done: "<gray>Te teletransportaste a <white>{world}</white>."
+  alive: "<red>Estás vivo en la partida: no podés cambiar de mundo."
+  unknown: "<red>Mundo desconocido: {world}"
+  no-uhc-world: "<red>El mundo de la partida no existe todavía. Crealo con /uhc world create."
+
+timebomb:
+  title: "TimeBomb de {player}"
+  hologram: "<gold>{player} <gray>· <red><bold>{seconds}s"
+  exploded: "<red>El cofre de {player} explotó."
+
+deathchest:
+  title: "Cofre de {player}"
+
+dragonrush:
+  portal: "<dark_purple>Hay un portal al End en 0, 0 al que le faltan <white>{missing}</white> ojos de enderman."
+
+# ---- jugadores ---------------------------------------------
+player:
+  disconnected: "<gray>{player} se desconectó."
+  reconnected: "<gray>{player} volvió a la partida."
+
+elimination:
+  remaining: "<gray>Quedan <white>{alive}</white> jugadores vivos."
+  combat-log: "<red>{player} se desconectó en combate y quedó eliminado."
+  disconnect: "<red>{player} se desconectó con dos equipos vivos y quedó eliminado."
+  timeout: "<red>{player} no volvió a tiempo y quedó eliminado."
+  you-are-out: "<gray>Fuiste eliminado de esta partida. Podrás jugar la próxima."
+  spectating: "<gray>Ahora estás espectando la partida."
+  spectating-limited: "<gray>Ahora estás espectando la partida. <dark_gray>(sin inventarios ni coordenadas; tu chat lo leen solo los espectadores)"
+
+spectate:
+  death-coords: "<dark_gray>☠ <gray>{player} murió en <white>{x}, {y}, {z}</white> <dark_gray>({world})</dark_gray> <yellow>[ir]"
+  available: "<gray>Hay una partida en curso: podés espectarla con la estrella."
+  not-allowed: "<red>En esta partida el host no permite espectadores (o todavía no: hay que esperar a que cierre el borde)."
+  revoked: "<gray>El host cambió la regla de espectadores: volviste al lobby."
+  no-inventories: "<red>Los espectadores no pueden abrir inventarios ni cofres."
+  no-first-person: "<red>Los espectadores no pueden entrar en la vista de un jugador."
+
+revive:
+  items-returned: "<yellow>{player} fue revivido con sus cosas: se te quitaron {amount} ítems suyos para que no se dupliquen."
+  not-playing: "<red>Solo se puede revivir con la partida en juego."
+  not-participant: "<red>{player} no participa en esta partida."
+  alive: "<red>{player} está vivo."
+  in-progress: "<red>Ya se está reviviendo a {player}."
+  fallback-team-scatter: "<yellow>{player} no tiene compañeros vivos conectados: se usará late scatter."
+  fallback-death: "<yellow>El lugar de muerte de {player} ya no es seguro o está cerrado: reubicando en superficie segura."
+  mode-inventory: "con su inventario"
+  mode-empty: "sin inventario"
+  dest-death: "en su lugar de muerte"
+  dest-team: "junto a su equipo"
+  dest-scatter: "con late scatter"
+  done: "<green><bold>{player} fue revivido</bold> <gray>({mode}, {dest}).{protection}"
+  protection: " Tiene Resistencia V y resistencia al fuego por {time}."
+  protection-none: " Sin efectos de protección."
+
+team-revive:
+  crystal-name: "<aqua><bold>Cristal de Reanimación"
+  crystal-lore:
+    - "<gray>Usalo con click derecho para revivir"
+    - "<gray>a un compañero eliminado de tu equipo."
+  menu-title: "<dark_gray>Revivir compañero"
+  head-name: "<aqua><bold>{player}"
+  head-lore:
+    - "<gray>Reanimaciones previas: <white>{revives}"
+    - "<yellow>Click para revivir con tu cristal"
+  not-in-meetup: "<red>El Cristal de Reanimación no se puede usar durante el meetup."
+  no-team: "<red>Necesitás un equipo para usar el Cristal de Reanimación."
+  no-candidates: "<red>No tenés compañeros eliminados elegibles y conectados para revivir ahora."
+  target-offline: "<red>{player} no está conectado en este momento."
+  no-crystal: "<red>Necesitás tener el Cristal de Reanimación en tu inventario."
+  waiting: "<aqua>Team Revive está activo: mientras quede un compañero vivo en tu equipo, puede revivirte con un Cristal de Reanimación."
+  team-eliminated: "<red>Tu equipo fue eliminado por completo: ya no podés ser revivido por Team Revive."
+  expired-meetup: "<yellow>Comenzó el meetup: expiró la posibilidad de reanimación por equipo."
+  broadcast: "<aqua><bold>[Team Revive]</bold> <white>{reviver}</white> <gray>revivió a su compañero <green>{player}</green> <dark_gray>({team})</dark_gray>!"
+
+anvilless:
+  blocked: "<red>Los yunques están deshabilitados por el scenario Anvilless."
+
+backpacks:
+  title: "<dark_gray>Inventario de equipo · {team}"
+  disabled: "<red>El scenario Team Inventory no está activo."
+  not-playing: "<red>El inventario de equipo solo está disponible durante la partida."
+  only-alive: "<red>Solo los jugadores vivos pueden abrir el inventario de equipo."
+  no-team: "<red>No tenés equipo asignado."
+
+bandits:
+  stolen-attacker: "<gold>[Bandits]</gold> <gray>Le robaste <white>{item}</white> a <yellow>{victim}</yellow>."
+  stolen-victim: "<red>[Bandits]</red> <yellow>{attacker}</yellow> <gray>te robó <white>{item}</white>."
+
+battle-siren:
+  alert: "<red><bold>[Battle Siren]</bold> <yellow>{attacker}</yellow> <gray>y</gray> <yellow>{victim}</yellow> <gray>están peleando en</gray> <white>{x}, {y}, {z}</white> <dark_gray>({world})</dark_gray>!"
+  alert-anonymous: "<red><bold>[Battle Siren]</bold> <gray>¡Hay un combate en curso en</gray> <white>{x}, {y}, {z}</white> <dark_gray>({world})</dark_gray>!"
+
+best-pve:
+  start: "<green>[Best PvE]</green> <gray>Entraste en la lista Best PvE. Si no recibís daño, ganarás vida máxima periódicamente."
+  removed: "<red>[Best PvE]</red> <yellow>{player}</yellow> <gray>recibió daño y salió de la lista Best PvE."
+  readded: "<green>[Best PvE]</green> <gray>Conseguiste una kill y volviste a la lista Best PvE."
+  reward: "<light_purple>[Best PvE]</light_purple> <gray>Recibiste <red>+{hearts} ❤</red> por mantenerte en la lista Best PvE."
+
+calculator:
+  question: "<aqua><bold>[Calculator]</bold> <yellow>¿Cuánto es <white>{expression}</white>? <gray>Respondé en el chat para ganar una recompensa."
+  expired: "<gray>[Calculator] Nadie respondió a tiempo. La respuesta era <white>{answer}</white>."
+  winner: "<green><bold>[Calculator]</bold> <white>{player}</white> <gray>respondió <yellow>{answer}</yellow> primero y ganó <aqua>{reward}</aqua>!"
+
+chicken:
+  apple-name: "<gold><bold>Manzana de Notch (Chicken)"
+
+chicken-fight:
+  blocked: "<yellow>[Chicken Fight]</yellow> <gray>Es tu compañero de equipo: no recibe daño letal."
+
+version:
+  blocked-material: "<red>Ese objeto o bloque no está permitido en la versión seleccionada ({version})."
+  item-blocked: "<red>Este objeto no está permitido bajo el perfil de versión {version}."
+  block-blocked: "<red>Este bloque/bloque de trabajo no está permitido bajo el perfil de versión {version}."
+
+anonymous:
+  death-message: "<gray>Un jugador fue eliminado."
+
+connection:
+  join: "<dark_gray>[<green>+</green>]</dark_gray> <gray>{player}"
+  quit: "<dark_gray>[<red>-</red>]</dark_gray> <gray>{player}"
+  quit-playing: "<dark_gray>[<red>-</red>]</dark_gray> <gray>{player} <dark_gray>(se desconectó en plena partida)"
+
+disenchant:
+  disabled: "<red>El /dis está desactivado en este servidor."
+  only-in-game: "<red>Solo podés desencantar durante la partida."
+  nothing: "<red>Tenés que tener en la mano un ítem encantado."
+  done: "<green>✦ Ítem desencantado."
+  done-levels: "<green>✦ Ítem desencantado: recuperaste <white>{levels}</white> niveles."
+  done-points: "<green>✦ Ítem desencantado: recuperaste <white>{points}</white> de XP."
+
+tl:
+  format: "<red>[Team]</red> <white>{player}</white> <red>➤</red> <gray>Estoy en X: <red>{x}</red> Y: <red>{y}</red> Z: <red>{z}</red> ({world})"
+  overworld: "Overworld"
+  nether: "Nether"
+  end: "End"
+
+late:
+  force-not-running: "<red>El late scatter manual se usa con la partida en curso."
+  force-already-alive: "<red><white>{player}</white> ya está jugando."
+  force-dead: "<red><white>{player}</white> ya jugó esta partida y murió: usá <white>/revive {player}</white>."
+  available: "<green>Hay una partida en curso: usá la estrella para unirte."
+  closed: "<red>El ingreso tardío está cerrado."
+  already: "<red>Ya participaste en esta partida."
+  joined: "<green>{player} se unió a la partida."
+  prompt-open: "<gold>Hay una partida en curso. <gray>¿Querés jugar o espectar?</gray> <click:run_command:'/jugar'><hover:show_text:'<green>Entrar a la partida (late scatter)'><green><bold>[JUGAR]</bold></green></hover></click> <click:run_command:'/espectar'><hover:show_text:'<aqua>Mirar la partida como espectador'><aqua><bold>[ESPECTAR]</bold></aqua></hover></click>"
+  prompt-open-no-spec: "<gold>Hay una partida en curso. <gray>Todavía podés entrar:</gray> <click:run_command:'/jugar'><hover:show_text:'<green>Entrar a la partida (late scatter)'><green><bold>[JUGAR]</bold></green></hover></click>"
+  prompt-closed: "<gold>Hay una partida en curso <gray>(el ingreso tardío ya cerró).</gray> <click:run_command:'/espectar'><hover:show_text:'<aqua>Mirar la partida como espectador'><aqua><bold>[ESPECTAR]</bold></aqua></hover></click> <click:run_command:'/jugar'><hover:show_text:'<yellow>Le avisa al staff para que te meta'><yellow><bold>[PEDIR LATE SCATTER]</bold></yellow></hover></click>"
+  prompt-closed-no-spec: "<gold>Hay una partida en curso <gray>(el ingreso tardío ya cerró).</gray> <click:run_command:'/jugar'><hover:show_text:'<yellow>Le avisa al staff para que te meta'><yellow><bold>[PEDIR LATE SCATTER]</bold></yellow></hover></click>"
+  prompt-spectating: "<gray>Entraste como espectador porque la partida ya empezó. ¿Querés jugar? <click:run_command:'/jugar'><hover:show_text:'<yellow>Le avisa al staff para que te meta'><yellow><bold>[PEDIR LATE SCATTER]</bold></yellow></hover></click>"
+  not-running: "<red>No hay una partida en curso."
+  already-playing: "<red>Ya estás jugando."
+  already-spectating: "<red>Ya estás espectando."
+  request-sent: "<green>Le avisamos al staff que querés entrar. Esperá a que te metan."
+  request-no-staff: "<red>No hay staff conectado para meterte en la partida."
+  request-cooldown: "<red>Ya pediste entrar, esperá un minuto antes de volver a pedirlo."
+  request-staff: "<gold>⚑ <white>{player}</white> <gray>pide late scatter.</gray> <click:run_command:'/uhc ls {player}'><hover:show_text:'<green>Meterlo en la partida'><green><bold>[METER]</bold></green></hover></click> <click:suggest_command:'/uhc ls {player} '><hover:show_text:'<yellow>Meterlo en el equipo de otro jugador'><yellow>[CON COMPAÑERO]</yellow></hover></click>"
+
+win:
+  solo: "<gold><bold>¡{players} ganó la partida!"
+  team: "<gold><bold>¡{team} ganó la partida!</bold> <yellow>({players})"
+  none: "<gray>La partida terminó sin ganador."
+  dragon: "<dark_purple><bold>Todos murieron: ganó el dragón."
+
+noclean:
+  protected: "<aqua>Estás protegido contra otros jugadores durante {seconds} segundos (No Clean)."
+  lost: "<gray>Atacaste: perdiste la protección de No Clean."
+  target-protected: "<red>{player} está protegido por No Clean."
+
+rules:
+  notch-disabled: "<red>Las manzanas de Notch están deshabilitadas."
+  potions-disabled: "<red>Esas pociones están deshabilitadas."
+  strength-disabled: "<red>Fuerza II está deshabilitada."
+  trades-disabled: "<red>Los tradeos con aldeanos están deshabilitados."
+  mace-capped: "<yellow>Tu maza superaba los niveles permitidos: se bajaron sus encantamientos (nerf de la maza)."
+
+golden-head:
+  name: "<gold><bold>Golden Head"
+  lore:
+    - "<gray>Clic derecho para comerla."
+    - "<gray>Regeneración II y 4 corazones de absorción."
+  head-name: "<yellow>Cabeza de {player}"
+
+# ---- chat --------------------------------------------------
+chat:
+  now-team: "<aqua>Tu chat ahora va al <bold>equipo</bold>. <gray>(/c para volver al general; con ! al principio un mensaje va al general)"
+  now-global: "<gray>Tu chat ahora va al <white>general</white>."
+  team-gone: "<gray>Ya no tenés equipo: tu chat volvió al general."
+  spectator-tag: "<dark_gray>[Espectador] "
+
+prompt:
+  cancelled: "<gray>Cancelado."
+
+# ---- equipos -----------------------------------------------
+team:
+  randomize-remaining-none: "<yellow>No hay jugadores sin equipo para mezclar."
+  randomized-remaining: "<gold>{player} repartió a los <white>{count}</white> jugadores que faltaban en equipos."
+  invite-denied: "<gray>Rechazaste la invitación."
+  invite-denied-leader: "<red>{player} rechazó tu invitación."
+  cleared: "<yellow>Se borraron todos los equipos."
+  deleted: "<yellow>Eliminaste el equipo {tag}<yellow>."
+  deleted-member: "<yellow>{player} eliminó el equipo {tag}<yellow>."
+  admin-not-found: "<red>No encontré el equipo o jugador <white>{team}</white>."
+  admin-player-not-found: "<red>No encontré al jugador <white>{player}</white>."
+  admin-not-playing: "<red><white>{player}</white> no está jugando esta partida."
+  grouped: "<green>Equipo armado: {tag} <gray>({players})"
+  moved: "<green>Ahora el equipo {tag} <green>es: <white>{players}</white>"
+  mode-to-chosen: "<yellow>El modo de equipos pasó a <white>CHOSEN</white> para que este equipo se mantenga al empezar."
+  name: "Equipo {id}"
+  red: "Rojo"
+  blue: "Azul"
+  created: "<green>Creaste el equipo {tag}<green>. Invitá con /team invite <jugador>."
+  already-in-team: "<red>Ya estás en un equipo."
+  not-leader: "<red>Solo el líder del equipo puede invitar."
+  full: "<red>Tu equipo está completo."
+  target-has-team: "<red>{player} ya tiene equipo."
+  invited: "<green>Invitaste a {player}."
+  invite-received: "<yellow>{player} te invitó a <white>{team}</white>. <click:run_command:'/team accept'><hover:show_text:'<green>Unirte al equipo'><green><bold>[ACEPTAR]</bold></green></hover></click> <click:run_command:'/team deny'><hover:show_text:'<red>Rechazar'><red><bold>[RECHAZAR]</bold></red></hover></click>"
+  no-invite: "<red>No tenés invitaciones o el equipo está completo."
+  joined: "<green>{player} se unió a {team}."
+  left: "<gray>Saliste de {team}."
+  no-team: "<red>No tenés equipo."
+  list-header: "<yellow>Equipos (<white>{count}</white>):"
+  list-line: " {tag} <gray>» <white>{players}"
+  list-empty: "<gray>No hay equipos todavía."
+  not-chosen-mode: "<red>Los equipos elegidos solo están disponibles en modo CHOSEN."
+  locked: "<red>La partida ya empezó: los equipos solo los cambia el staff (/team juntar, /team mover, /team eliminar)."
+  randomize-lobby-only: "<red>Los equipos se mezclan en el lobby, antes de iniciar."
+  randomize-ffa: "<red>En FFA no hay equipos: cambiá el modo de equipos (/uhc config) a RANDOM, CHOSEN o RED_VS_BLUE."
+  randomize-ffa-switched: "<yellow>Estaba en FFA: el modo de equipos pasó a <white>RANDOM</white> (equipos de <white>{size}</white>)."
+  randomize-few: "<red>Hacen falta al menos 2 jugadores para armar equipos."
+  randomized: "<gold>{player} mezcló los equipos: <white>{count}</white> equipos."
+  chat-format: "{tag} <aqua>{player}</aqua><gray>: <white>{message}"
+  chat-spy: "<dark_gray>[Spy] {tag} <dark_gray>{player}: {message}"
+
+# ---- scenarios ---------------------------------------------
+scenario:
+  enabled: "<green>Scenario activado: <white>{scenario}"
+  disabled: "<red>Scenario desactivado: <white>{scenario}"
+  unknown: "<red>Scenario desconocido: {scenario}"
+  incompatible-ffa: "<red>El scenario <white>{scenario}</white> requiere modo de equipos (cambiá team-mode antes de activarlo)."
+  incompatible-armored-mobs: "<red>Armored Mobs y Armored Mobs+ no pueden activarse al mismo tiempo."
+  incompatible: "<red>Este scenario es incompatible con <white>{other}</white>. Desactivalo primero."
+  list-on: "<green>● <white>{scenario}</white> <dark_gray>({id})"
+  list-off: "<red>● <gray>{scenario}</gray> <dark_gray>({id})"
+  oak-only:
+    name: "Oak Only"
+    desc:
+      - "<gray>Todos los troncos salen como troncos de roble"
+      - "<gray>(y los retoños, de roble)."
+  cobble-only:
+    name: "Cobble Only"
+    desc:
+      - "<gray>Granito, diorita, andesita, pizarra profunda"
+      - "<gray>y toba salen como cobblestone."
+  no-strength-2:
+    name: "No Fuerza II"
+    desc:
+      - "<gray>No se puede preparar ni tomar Fuerza II."
+      - "<gray>Fuerza I sigue normal."
+  no-trades:
+    name: "No Trades"
+    desc:
+      - "<gray>No se puede tradear con los aldeanos."
+  cutclean:
+    name: "Cutclean"
+    desc:
+      - "<gray>Los minerales salen fundidos y la carne"
+      - "<gray>cocinada. Opcional: recolección automática"
+      - "<gray>y XP por picar arena."
+  triple-ores:
+    name: "Triple Ores"
+    desc:
+      - "<gray>Los minerales dan el triple."
+  vein-miner:
+    name: "Vein Miner"
+    desc:
+      - "<gray>Rompés toda la veta de un mineral de una vez."
+      - "<gray>Agachado, rompés uno solo."
+  diamondless:
+    name: "Diamondless"
+    desc:
+      - "<gray>Los diamantes no dropean diamantes."
+  blood-diamonds:
+    name: "Blood Diamonds"
+    desc:
+      - "<gray>Cada diamante minado te quita"
+      - "<gray>un corazón (puede matarte)."
+    hurt: "<red>¡Has recibido daño directo por picar diamante!</red>"
+  timber:
+    name: "Timber"
+    desc:
+      - "<gray>Romper un tronco tala el árbol entero"
+      - "<gray>(troncos de arriba y abajo, y sus hojas)."
+  hasty-boys:
+    name: "Hasty Boys"
+    desc:
+      - "<gray>Las herramientas salen encantadas con"
+      - "<gray>Eficiencia, Irrompibilidad y Fortuna"
+      - "<gray>(niveles configurables)."
+  fireless:
+    name: "Fireless"
+    desc:
+      - "<gray>Inmunidad al fuego y a la lava."
+  anti-burn:
+    name: "AntiBurn"
+    desc:
+      - "<gray>Los ítems no se queman"
+      - "<gray>en fuego ni en lava."
+  bleeding-sweets:
+    name: "Bleeding Sweets"
+    desc:
+      - "<gray>Cada kill da recompensas al asesino"
+      - "<gray>(configurables desde los ajustes)."
+  no-clean:
+    name: "No Clean"
+    desc:
+      - "<gray>Tras una kill, 30 segundos de"
+      - "<gray>protección contra jugadores."
+  dragon-rush:
+    name: "DragonRush"
+    desc:
+      - "<gray>Gana quien mate al dragón."
+      - "<gray>Portal en 0,0 con ojos faltantes."
+  uhc-meetup:
+    name: "UHC Meetup"
+    desc:
+      - "<gray>Todos empiezan con un kit de BuildUHC."
+      - "<gray>Elegí o creá kits con <white>/uhc kit</white>"
+      - "<gray>(clic derecho en el scenario)."
+  time-bomb:
+    name: "TimeBomb"
+    desc:
+      - "<gray>Al morir, tus cosas quedan en un cofre"
+      - "<gray>que explota a los 30 segundos."
+  death-chest:
+    name: "DeathChest"
+    desc:
+      - "<gray>Al morir, tus cosas y tu cabeza quedan"
+      - "<gray>en un cofre sobre un bloque de oro."
+      - "<gray>Opcional: que explote a los X segundos"
+      - "<gray>(TimeBomb)."
+  team-revive:
+    name: "Team Revive"
+    desc:
+      - "<gray>Permite craftear un Cristal de Reanimación"
+      - "<gray>para revivir a un compañero de equipo."
+  anonymous:
+    name: "Anonymous"
+    desc:
+      - "<gray>Oculta las identidades, nametags y vida"
+      - "<gray>de los jugadores durante la partida."
+  anvilless:
+    name: "Anvilless"
+    desc:
+      - "<gray>Prohíbe el uso y el crafteo"
+      - "<gray>de yunques en la partida."
+  armored-mobs:
+    name: "Armored Mobs"
+    desc:
+      - "<gray>Los mobs hostiles aparecen equipados"
+      - "<gray>con armadura y armas mejoradas."
+  armored-mobs-plus:
+    name: "Armored Mobs+"
+    desc:
+      - "<gray>Mobs hostiles con armadura de diamante"
+      - "<gray>encantada y Resistencia I para jugadores."
+  backpacks:
+    name: "Team Inventory"
+    desc:
+      - "<gray>Inventario compartido por equipo:"
+      - "<gray>lo abre cualquiera del equipo con /ti."
+      - "<gray>Se suelta como objetos cuando muere el último del equipo."
+  bandits:
+    name: "Bandits"
+    desc:
+      - "<gray>Golpear en PvP cuerpo a cuerpo puede"
+      - "<gray>robar un objeto del inventario rival."
+  battle-siren:
+    name: "Battle Siren"
+    desc:
+      - "<gray>Emite una alarma sonora y visual"
+      - "<gray>cuando hay enemigos cerca en PvP."
+  best-pve:
+    name: "Best PvE"
+    desc:
+      - "<gray>Ganás corazones extra si no recibís daño;"
+      - "<gray>una kill te devuelve a la lista."
+  beta-zombies:
+    name: "Beta Zombies"
+    desc:
+      - "<gray>Los zombis sueltan plumas al morir"
+      - "<gray>como en Minecraft Beta."
+  calculator:
+    name: "Calculator"
+    desc:
+      - "<gray>Resolvé operaciones matemáticas en el chat"
+      - "<gray>para ganar recompensas."
+  chicken:
+    name: "Chicken"
+    desc:
+      - "<gray>Empezás con medio corazón y una"
+      - "<gray>manzana de Notch en el inventario."
+  chicken-fight:
+    name: "Chicken Fight"
+    desc:
+      - "<gray>Empuje sin daño letal entre compañeros"
+      - "<gray>y aparición de pollos tras cada kill."
+  loot-llamas:
+    name: "Loot Llamas"
+    desc:
+      - "<gray>Al matar una llama aparece un"
+      - "<gray>cofre con botín aleatorio."
+  love-at-first-sight:
+    name: "Love at First Sight"
+    desc:
+      - "<gray>Si dos jugadores sin equipo completo se golpean,"
+      - "<gray>forman equipo. Brillan y ven la distancia"
+      - "<gray>cuando hay una posible pareja cerca."
+  no-fall:
+    name: "No Fall"
+    desc:
+      - "<gray>Los jugadores no reciben daño por caídas,"
+      - "<gray>sin importar la altura."
+  permaglow:
+    name: "Permaglow"
+    desc:
+      - "<gray>Al morir un jugador, el efecto de brillo"
+      - "<gray>se activa o desactiva para todos."
+  permakill:
+    name: "Permakill"
+    desc:
+      - "<gray>Cada muerte alterna el tiempo del"
+      - "<gray>mundo entre día y noche."
+  player-swap:
+    name: "Player Swap"
+    desc:
+      - "<gray>Cada 5 minutos, dos jugadores"
+      - "<gray>intercambian sus ubicaciones."
+  poltergeist:
+    name: "Poltergeist"
+    desc:
+      - "<gray>Todos son invisibles hasta el PvP;"
+      - "<gray>luego reciben poción de invisibilidad."
+  preamblees-grave-robbers:
+    name: "Preamblee's Grave Robbers"
+    desc:
+      - "<gray>Al morir aparece una pirámide del desierto"
+      - "<gray>con el botín en sus 4 cofres."
+  risky-retrieval:
+    name: "Risky Retrieval"
+    desc:
+      - "<gray>Oro, diamantes y escombros minados van a"
+      - "<gray>cofres de ender en X:±40, Z:±40."
+  secret-teams:
+    name: "Secret Teams"
+    desc:
+      - "<gray>Los colores de equipos se ocultan y"
+      - "<gray>/team list queda deshabilitado."
+  skyblock-grave-robbers:
+    name: "Skyblock Grave Robbers"
+    desc:
+      - "<gray>Al morir aparece una isla flotante con"
+      - "<gray>el botín del jugador en un cofre."
+  sky-high:
+    name: "Sky High"
+    desc:
+      - "<gray>Tras el PvP, estar por debajo de Y=100"
+      - "<gray>inflige medio corazón cada 30 segundos."
+      - "<gray>Jump Boost y un stack de tierra infinito."
+  unbreakable:
+    name: "Unbreakable"
+    desc:
+      - "<gray>Las herramientas, armas y armaduras"
+      - "<gray>no pierden durabilidad."
+  upgrades:
+    name: "Upgrades"
+    desc:
+      - "<gray>Cada kill sube un nivel de un"
+      - "<gray>encantamiento en una pieza del inventario."
+  unscramble:
+    name: "Unscramble"
+    desc:
+      - "<gray>Descifrá la palabra desordenada en el chat"
+      - "<gray>para ganar una manzana dorada."
+  webcage:
+    name: "Webcage"
+    desc:
+      - "<gray>Al morir un jugador, los bloques que"
+      - "<gray>lo rodean se reemplazan por telarañas."
+  x-marks-the-spot:
+    name: "X Marks the Spot"
+    desc:
+      - "<gray>Renombrá un mapa en un yunque con el nombre"
+      - "<gray>de un jugador para revelar sus coordenadas."
+  rewarding-longshots:
+    name: "Rewarding Longshots"
+    desc:
+      - "<gray>Acertar un disparo largo puede dar una"
+      - "<gray>recompensa al azar (probabilidad configurable)."
+  mystery-scenarios:
+    name: "Mystery Scenarios"
+    desc:
+      - "<gray>Los escenarios activos permanecen ocultos"
+      - "<gray>durante la partida."
+    hidden-title: "<gold><bold>Escenarios Ocultos"
+    hidden-lore:
+      - "<gray>Los escenarios activos están ocultos."
+      - "<gray>¡Descubrilos mientras jugás!"
+  krenzinator:
+    name: "Krenzinator"
+    desc:
+      - "<gray>9 bloques de redstone craftean diamantes."
+      - "<gray>Sin caballos; espadas de diamante cuestan vida."
+  gapple-roulette:
+    name: "Gapple Roulette"
+    desc:
+      - "<gray>Comer una manzana dorada aplica un efecto"
+      - "<gray>aleatorio (positivo, negativo o ambos)."
+  fireball:
+    name: "Fireball"
+    desc:
+      - "<gray>Las flechas disparadas por jugadores se"
+      - "<gray>reemplazan por bolas de fuego de ghast."
+  cupid:
+    name: "Cupid"
+    desc:
+      - "<gray>Acertar flechas o tridentes recupera"
+      - "<gray>un 1% de salud."
+  chump-charity:
+    name: "Chump Charity"
+    desc:
+      - "<gray>Cada 10 minutos, el jugador con menos"
+      - "<gray>vida recibe una manzana dorada."
+  barebones:
+    name: "BareBones"
+    desc:
+      - "<gray>Sin encantamientos, yunques, manzanas doradas"
+      - "<gray>ni Nether. Los minerales dan hierro;"
+      - "<gray>al morir se suelta botín configurable."
+  encyclopedia:
+    name: "Encyclopedia"
+    desc:
+      - "<gray>Craftear libros o librerías otorga"
+      - "<gray>puntos de experiencia."
+  superheroes:
+    name: "SuperHeroes"
+    desc:
+      - "<gray>Cada jugador recibe un superpoder"
+      - "<gray>permanente al inicio de la partida."
+  switcheroo:
+    name: "Switcheroo"
+    desc:
+      - "<gray>Al acertar un proyectil en un oponente,"
+      - "<gray>intercambias posición con él."
+    swapped: "<light_purple>¡Has intercambiado tu ubicación con <white>{player}</white>!</light_purple>"
+  fallout:
+    name: "Fallout"
+    desc:
+      - "<gray>Tras cierto tiempo, la superficie queda"
+      - "<gray>contaminada con radiación mortal (Y > 60)."
+    warning: "<red><bold>¡Radiación de Fallout!</bold> Desciende por debajo de Y={y} para protegerte.</red>"
+  gone-fishing:
+    name: "Gone Fishing"
+    desc:
+      - "<gray>Caña legendaria con Suerte 250, 64 yunques y 20"
+      - "<gray>niveles. Pescando salen libros con uno o varios"
+      - "<gray>encantamientos y arcos encantados."
+    kit-received: "<aqua>¡Has recibido tu Caña Legendaria de Pesca, 64 yunques y 20 niveles de XP!</aqua>"
+
+# ---- presets -----------------------------------------------
+  cobweb-limit:
+    name: "Cobweb Limit"
+    desc:
+      - "<gray>Cada jugador puede llevar como máximo"
+      - "<gray>una cantidad de telarañas en el inventario."
+  limited-enchants:
+    name: "Limited Enchants"
+    desc:
+      - "<gray>Los encantamientos tienen un nivel máximo"
+      - "<gray>(Filo, Protección, Poder...)."
+  banned-enchants:
+    name: "Banned Enchants"
+    desc:
+      - "<gray>El host elige qué encantamientos están"
+      - "<gray>prohibidos o con nivel máximo (clic derecho)."
+  lunge-nerf:
+    name: "Lunge Nerf"
+    desc:
+      - "<gray>El impulso de Lunge de las lanzas"
+      - "<gray>tiene enfriamiento."
+  mace-ban:
+    name: "Mace Ban"
+    desc:
+      - "<gray>La maza no existe: no se puede"
+      - "<gray>craftear, agarrar ni usar."
+  wind-charge-limit:
+    name: "Wind Charge Limit"
+    desc:
+      - "<gray>Cada jugador puede tirar como máximo"
+      - "<gray>una cantidad de cargas de viento."
+  no-bookshelves:
+    name: "No Bookshelves"
+    desc:
+      - "<gray>Las bibliotecas no existen: no se craftean"
+      - "<gray>ni se ponen, así que se encanta a nivel bajo."
+  notchless:
+    name: "Notchless"
+    desc:
+      - "<gray>No se pueden comer manzanas de Notch."
+  golden-heads:
+    name: "Golden Heads"
+    desc:
+      - "<gray>Cabezas doradas (cabeza con skin dorada) que se"
+      - "<gray>comen con clic derecho: Regeneración II 8 s y"
+      - "<gray>4 corazones de absorción. Clic derecho: ajustes."
+  mace:
+    name: "Maza"
+    desc:
+      - "<gray>La maza está permitida. Clic derecho:"
+      - "<gray>nerf, densidad, brecha y encantamientos."
+  combat-log:
+    name: "Combat Log"
+    desc:
+      - "<gray>Si alguien se desconecta peleando, queda"
+      - "<gray>un muñeco suyo que se puede matar (o muere)."
+      - "<gray>Clic derecho: tiempo en combate y muñeco."
+  friendly-fire:
+    name: "Fuego Amigo"
+    desc:
+      - "<gray>Los compañeros de equipo"
+      - "<gray>se pueden pegar entre sí."
+  to-nether:
+    name: "To Nether"
+    desc:
+      - "<gray>El meetup se juega en el Nether: al"
+      - "<gray>empezar el meetup todos son llevados ahí."
+      - "<gray>Clic derecho: cuándo y ajustes de dimensiones."
+  to-end:
+    name: "To End"
+    desc:
+      - "<gray>El meetup se juega en la isla del End: al"
+      - "<gray>empezar el meetup todos son llevados ahí."
+      - "<gray>Clic derecho: cuándo y ajustes de dimensiones."
+  apple-rate:
+    name: "Apple Rate"
+    desc:
+      - "<gray>Probabilidad de manzanas, manzanas de oro"
+      - "<gray>y de Notch al romper hojas. Clic derecho:"
+      - "<gray>porcentajes y si sirven todas las hojas."
+  sculk-nerf:
+    name: "Sculk Nerf"
+    desc:
+      - "<gray>Menos XP del sculk y nerf del loot de las"
+      - "<gray>Ancient City (manzanas de Notch, pantalones"
+      - "<gray>de diamante y pociones de regeneración)."
+  light-anvil:
+    name: "Light Anvil"
+    desc:
+      - "<gray>El yunque se craftea con 6 lingotes y 1 bloque"
+      - "<gray>de hierro en el medio, y no se gasta con el uso."
+  explosive-nerf:
+    name: "Explosive Nerf"
+    desc:
+      - "<gray>Cristales del End, anclas, camas y carros"
+      - "<gray>con TNT hacen menos daño. TNT y creepers: vanilla."
+  shieldless:
+    name: "Shieldless"
+    desc:
+      - "<gray>Los escudos no existen: no se pueden"
+      - "<gray>craftear, usar ni agarrar."
+  flower-power:
+    name: "Flower Power"
+    desc:
+      - "<gray>Romper una flor suelta un ítem al azar."
+      - "<gray>Opcional: kit de flores al empezar."
+  diamond-limit:
+    name: "Diamond Limit"
+    desc:
+      - "<gray>Cada jugador puede sacar como máximo"
+      - "<gray>una cantidad de diamantes (configurable)."
+      - "<gray>Cada kill da diamantes extra."
+
+preset:
+  list: "<gray>Presets: <white>{presets}"
+  unknown: "<red>No existe el preset {preset}."
+  lobby-only: "<red>Los presets se cargan en el lobby, antes de iniciar la partida."
+  loaded: "<gold>{player} cargó el preset <white>{preset}</white>."
+  invalid-name: "<red>Nombre inválido: hasta 24 letras, números, - o _ (sin espacios)."
+  saved: "<green>Preset <white>{preset}</white> guardado con la configuración y los scenarios actuales."
+  overwritten: "<green>Preset <white>{preset}</white> reemplazado con la configuración y los scenarios actuales."
+  save-failed: "<red>No se pudo guardar presets.yml. Revisá la consola."
+  deleted: "<gray>Preset <white>{preset}</white> borrado."
+  ask-name: "<yellow>Escribí en el chat el nombre del preset <gray>(o <white>cancelar</white>)."
+  saved-description: "Guardado por {player} el {date}"
+
+# ---- interfaz ----------------------------------------------
+star:
+  name: "<gold><bold>Configuración de la partida</bold> <gray>(click derecho)"
+  lore:
+    - "<gray>Mirá los scenarios activos"
+    - "<gray>y las reglas de esta partida."
+
+menu:
+  close: "<red>Cerrar"
+  previous: "<yellow>« Página anterior"
+  next: "<yellow>Página siguiente »"
+  back: "<yellow>« Volver"
+  team:
+    title: "<gold><bold>Gestión de Equipos</bold></gold>"
+    mode: "<gold><bold>Modo: <white>{mode}</white>"
+    mode-lore:
+      - "<gray>FFA: todos contra todos."
+      - "<gray>Equipos elegidos: cada uno arma el suyo."
+      - "<gray>Al azar: el host mezcla con la tolva."
+      - "<gray>Rojo vs Azul: dos equipos grandes."
+    mode-click: "<yellow>Clic: siguiente modo · Clic derecho: anterior"
+    size: "<aqua><bold>Tamaño: <white>{size}</white> por equipo"
+    size-lore:
+      - "<gray>Máximo de jugadores por equipo."
+    size-click: "<yellow>Clic: +1 · Clic derecho: -1"
+    leader: "<gray>Líder: <white>{player}"
+    members: "<gray>Miembros ({count}/{max}):"
+    member-line: "  <dark_gray>•</dark_gray> <yellow>{player}"
+    leave-click: "<red>Clic para salir del equipo"
+    create: "<green><bold>Crear equipo"
+    create-lore:
+      - "<gray>Fundá un equipo y quedás de líder."
+      - "<gray>Después invitá desde abajo."
+    no-create:
+      started:
+        name: "<red>Partida en curso"
+        lore:
+          - "<gray>Los equipos ya no se pueden armar."
+          - "<gray>El staff puede usar <white>/team juntar</white>."
+      ffa:
+        name: "<yellow><bold>Modo FFA"
+        lore:
+          - "<gray>Todos contra todos: cada uno juega solo."
+          - "<gray>El host puede pasar a equipos con el"
+          - "<gray>botón de modo o con <white>Mezclar equipos</white>."
+      random:
+        name: "<yellow><bold>Equipos al azar"
+        lore:
+          - "<gray>El host arma los equipos con"
+          - "<gray><white>Mezclar equipos</white>."
+      red-vs-blue:
+        name: "<yellow><bold>Rojo vs Azul"
+        lore:
+          - "<gray>Se reparten en dos equipos al empezar."
+    yours: "<green>✔ Este es tu equipo"
+    join-click: "<yellow>Clic para unirte (tenés invitación)"
+    need-invite: "<gray>Necesitás que el líder te invite"
+    full: "<red>Equipo completo"
+    invite: "<yellow>Invitar a {player}"
+    invite-lore:
+      - "<gray>Clic para invitarlo a tu equipo."
+    staff-ingame: "<light_purple><bold>Equipos en partida (staff)"
+    staff-ingame-lore:
+      - "<white>/team juntar <j1> <j2></white> <gray>arma un equipo"
+      - "<white>/team mover <jugador> <equipo></white> <gray>lo cambia"
+      - "<white>/team eliminar <equipo></white> <gray>lo borra"
+      - "<gray>Clic derecho en un equipo: editarlo (mover, agregar, estilo, eliminar)"
+    randomize: "<gold><bold>Mezclar equipos"
+    randomize-lore:
+      - "<gray>Reparte al azar a todos los conectados"
+      - "<gray>en equipos del tamaño elegido."
+      - "<gray>Cada equipo sale con su propio color."
+    randomize-remaining: "<yellow><bold>Mezclar a los que faltan"
+    randomize-remaining-lore:
+      - "<gray>Los equipos ya armados se mantienen."
+      - "<gray>Los jugadores sin equipo completan los"
+      - "<gray>equipos con lugar y el resto arma equipos nuevos."
+    randomize-lore-ffa:
+      - "<gray>Estás en FFA: cada jugador queda solo,"
+      - "<gray>con su propio color e ícono."
+      - "<gray>Para equipos, cambiá el modo con el botón de arriba."
+    clear: "<red><bold>Borrar todos los equipos"
+    clear-lore:
+      - "<gray>Disuelve todos los equipos."
+      - "<red>Shift + clic para confirmar"
+    clear-confirm: "<yellow>Para borrar todos los equipos hacé <white>Shift + clic</white> en el balde."
+  main:
+    title: "<dark_gray>Partida UHC"
+    scenarios: "<gold><bold>Scenarios"
+    scenarios-lore:
+      - "<gray>Activos: <white>{count}"
+      - "<yellow>Click para ver"
+    config: "<aqua><bold>Configuraciones"
+    config-lore:
+      - "<gray>Apple rate, tiempos, borde,"
+      - "<gray>pociones y más."
+      - "<yellow>Click para ver"
+  scenarios:
+    title: "<dark_gray>Scenarios activos"
+    title-admin: "<dark_gray>Scenarios"
+    item-name: "<gold>{scenario}"
+    vanilla: "<green><bold>Vanilla+"
+    vanilla-lore:
+      - "<gray>No hay scenarios especiales activos."
+    state-on: "<green>● Activado"
+    state-off: "<red>● Desactivado"
+    toggle-hint: "<yellow>Click para cambiar"
+    toggle-left: "<yellow>Clic Izquierdo: Alternar Estado</yellow>"
+    configure-right: "<green>Click Der. <gray>para modificar opciones."
+    item-name-on: "<color:#08992E>✅ {scenario}"
+    item-name-off: "<color:#E01616>❌ {scenario}"
+    category-line: "<dark_gray>Categoría: {category}"
+    category-count: "<gray>{active} activos de {total}"
+    incompatible: "<red>✖ No se puede usar junto a {other}"
+    needs-teams: "<yellow>⚑ Necesita modo de equipos"
+    has-settings: "<aqua>⚙ Tiene ajustes propios"
+    click-enable: "<green>Click Izq. <gray>para <green>activar"
+    click-disable: "<green>Click Izq. <gray>para <red>desactivar"
+    active-summary: "<gold><bold>Scenarios activos: <white>{count}"
+    filter-all: "<gray>Mostrando: <white>todos"
+    filter-active: "<gray>Mostrando: <green>solo activos"
+    filter-lore:
+      - "<yellow>Clic para cambiar el filtro"
+  config:
+    title: "<dark_gray>Configuraciones"
+    title-admin: "<dark_gray>Configuraciones (staff)"
+    item-name: "<aqua>{option}"
+    value: "<gray>Valor: <white>{value}"
+    open-scenarios: "<gold>Editar scenarios"
+    open-presets: "<gold>Presets"
+    open-presets-lore:
+      - "<gray>Configuraciones guardadas"
+      - "<gray>(UHC largo, corto, meetup...)."
+    reset: "<red>Restablecer predeterminados"
+    reset-lore:
+      - "<gray>Vuelve las reglas y los scenarios"
+      - "<gray>a los valores de config.yml."
+      - "<yellow>Shift + click para confirmar"
+    reset-confirm: "<yellow>Para restablecer, hacé <white>shift + click</white>."
+    live-info: "<aqua>Reglas de esta partida"
+    live-info-lore:
+      - "<gray>Los cambios valen para la partida"
+      - "<gray>actual (o la que se está armando)"
+      - "<gray>y no se guardan: al terminar, todo"
+      - "<gray>vuelve a lo predeterminado."
+    category-title: "<dark_gray>Configuraciones » {category}"
+    category-title-admin: "<dark_gray>Staff » {category}"
+    summary-line: "<gray>{option}: <white>{value}"
+    open-category: "<yellow>Click para ver el detalle"
+    category:
+      times:
+        name: "<aqua><bold>Tiempos"
+        desc: ["<gray>Cuándo pasa cada cosa: PvP,", "<gray>curación final y meetup."]
+      border:
+        name: "<green><bold>Borde"
+        desc: ["<gray>Tamaño del mapa y cómo", "<gray>se cierra en el meetup."]
+      dimensions:
+        name: "<dark_red><bold>Dimensiones"
+        desc: ["<gray>Nether y End: si están habilitados", "<gray>y cuándo se cierran (minuto o borde)."]
+      healing:
+        name: "<gold><bold>Curación"
+        desc: ["<gray>Golden heads, manzanas de Notch", "<gray>y regeneración natural."]
+      resources:
+        name: "<red><bold>Recursos"
+        desc: ["<gray>Apple rate y flint rate."]
+      potions:
+        name: "<light_purple><bold>Pociones"
+        desc: ["<gray>Tipos de pociones, efectos", "<gray>deshabilitados y Fuerza II."]
+      mace:
+        name: "<dark_aqua><bold>Maza"
+        desc: ["<gray>Permitirla, nerf y nivel máximo", "<gray>de cada encantamiento."]
+      villagers:
+        name: "<dark_green><bold>Aldeanos"
+        desc: ["<gray>Tradeos, precios y libros encantados."]
+      combat:
+        name: "<red><bold>Combate"
+        desc: ["<gray>Huir desconectándose, perlas,", "<gray>cavar hacia abajo y revivir."]
+      spectators:
+        name: "<gray><bold>Espectadores"
+        desc: ["<gray>Quién puede espectar, su chat", "<gray>y si ven inventarios."]
+      teams:
+        name: "<white><bold>Equipos"
+        desc: ["<gray>Solos o en equipo, tamaño,", "<gray>fuego amigo y ver inventarios."]
+      game:
+        name: "<dark_purple><bold>Partida"
+        desc: ["<gray>Arena de práctica, versión", "<gray>de combate y modo pruebas."]
+      apples:
+        name: "<red><bold>Apple Rate"
+        desc: ["<gray>Manzanas desde las hojas."]
+      sculk:
+        name: "<dark_aqua><bold>Sculk Nerf"
+        desc: ["<gray>XP del sculk y loot de Ancient City."]
+      match:
+        name: "<dark_purple><bold>Partida"
+        desc: ["<gray>Mobs, locator bar, espectadores,", "<gray>HUD, arena, versión y modo pruebas."]
+    hint-bool: "<yellow>Click para cambiar"
+    hint-int: "<yellow>Izq +, der -, shift x10"
+    hint-double: "<yellow>Izq +, der -, shift x10"
+    hint-choice: "<yellow>Click para cambiar"
+    hint-list: "<yellow>Click para ver cómo editarla por comando"
+    hint-duration: "<yellow>Izq +1 min, der -1 min, shift x10"
+    hint-submenu: "<yellow>Click para editar"
+    hint-submenu-view: "<yellow>Click para ver"
+    item-name-value: "<aqua>{option}<dark_gray>: <white>{value}"
+    current: "<gray>Ahora: <white>{value}"
+    warn: "<gold>⚠ {text}"
+    explain-line: "<gray>» {text}"
+    choice-current: "<green>▶ {name}</green> <gray>— {desc}"
+    choice-other: "<dark_gray>   {name} — {desc}"
+    controls-bool: "<yellow>Clic</yellow> <gray>para activar o desactivar"
+    controls-choice: "<yellow>Clic izq.</yellow> <gray>siguiente opción · </gray><yellow>Clic der.</yellow> <gray>anterior"
+    controls-number: "<green>Clic izq. +{step}</green> <dark_gray>|</dark_gray> <red>Clic der. -{step}</red>"
+    controls-number-shift: "<gray>Mantené <white>Shift</white> para ir de a <white>{big}</white>"
+    controls-editor: "<yellow>Clic</yellow> <gray>para abrir el editor"
+    controls-view-only: "<dark_gray>Solo el staff puede cambiarlo"
+    summary-name: "<gold><bold>¿Cómo queda esto?"
+    summary-generic:
+      - "<gray>Pasá el mouse por cada opción para"
+      - "<gray>ver qué hace y cómo cambiarla."
+    quick-summary-name: "<gold><bold>Resumen de la partida"
+    timeline-title: "<gold><bold>Línea de tiempo de la partida"
+    timeline-line: "<yellow>{time}</yellow> <dark_gray>»</dark_gray> <white>{text}"
+    timeline-detail: "<gray>      {text}"
+    timeline-start-time: "Inicio"
+    timeline:
+      final-nether: "Go to Nether: todos van al Nether"
+      final-end: "Go to End: todos van al End"
+      start: "Arranca la partida"
+      pvp: "Se activa el PvP"
+      pvp-start: "El PvP está activo desde el inicio"
+      final-heal: "Curación final para todos"
+      late-scatter: "Se cierra el ingreso tardío"
+      meetup: "Empieza el meetup (el borde se mueve)"
+      nether-close: "Se cierra el Nether"
+      end-close: "Se cierra el End"
+    meetup-detail:
+      gradual: "El borde se achica de {from} a {to} bloques en ≈{duration}"
+      jumps: "El borde baja de golpe: {jumps}"
+      tp_center: "Todos van al centro con un borde de {to} bloques"
+      jump-item: "+{minute}m → {size}"
+      no-jumps: "no hay saltos cargados"
+    border-summary:
+      now: "Al empezar el mapa mide {size}×{size} bloques"
+      range: "Se juega de {min} a {max} en X y Z"
+      meetup: "En el meetup ({time}):"
+      outside-damage: "Fuera del borde perdés {hearts}❤ por segundo"
+      outside-tp: "Fuera del borde te teletransporta adentro"
+      final: "Al final queda un área de {size}×{size} bloques"
+    explain:
+      sculk-xp: "El sculk da el {percent}% de su experiencia normal."
+      sculk-none: "El sculk no da experiencia."
+      sculk-full: "El sculk da su experiencia normal."
+      ancient-on: "Las manzanas de Notch, los pantalones de diamante y las pociones de regeneración de las ancient cities salen según su porcentaje."
+      ancient-item: "Aparece el {percent}% de las veces que saldría normalmente."
+      ancient-item-none: "Nunca aparece en los cofres de las ancient cities."
+      ancient-item-full: "Aparece como en vanilla (sin nerf)."
+      ancient-item-nerf-off: "Sale normal: el nerf de ancient cities está desactivado."
+      ancient-off: "Los cofres de las ancient cities traen su botín normal."
+      head-pole-on: "Las cabezas quedan clavadas en una valla de Nether donde murió el jugador."
+      head-pole-off: "Las cabezas se sueltan como ítem junto con las cosas del muerto."
+      team-custom-on: "El líder de cada equipo elige color, ícono y nombre con /team estilo."
+      team-custom-off: "Solo el staff puede cambiar el color, ícono y nombre de los equipos."
+      actionbar-on: "Se muestra la barra de acción con el tiempo."
+      actionbar-off: "No hay barra de acción: el tiempo se ve en la scoreboard."
+      ironman-on: "Se anuncia al Paperman (primer daño) y al Ironman (último sin daño)."
+      ironman-off: "No se anuncian Ironman ni Paperman."
+      apple-all-on: "Todas las hojas sueltan manzanas con el mismo apple rate."
+      apple-all-off: "Solo el roble y el roble oscuro sueltan manzanas."
+      bossbar-on: "Se muestra la barra de arriba con el tiempo."
+      bossbar-off: "No se muestra ninguna barra arriba de la pantalla."
+      final-dimension-meetup: "Todos son llevados ahí al empezar el meetup ({time})."
+      final-dimension-time: "Todos son llevados ahí a los {time}."
+      pvp-time: "El PvP se activa {time} después de empezar."
+      pvp-time-zero: "Se puede pelear desde el primer segundo."
+      meetup-time: "A los {time} empieza el meetup y el borde se empieza a mover."
+      final-heal-on: "A los {time} todos se curan por completo."
+      final-heal-off: "No hay curación final."
+      final-heal-time: "La curación final llega a los {time}."
+      late-scatter-pvp: "Quien entre tarde puede unirse hasta el PvP ({time})."
+      late-scatter-zero: "Nadie puede unirse una vez empezada la partida."
+      late-scatter-time: "Quien entre tarde puede unirse durante los primeros {time}."
+      border-initial: "El mapa va de {min} a {max} en X y en Z."
+      border-final: "Al terminar el meetup queda un área de {size}×{size} bloques."
+      border-speed: "Con estos valores el borde tarda ≈{duration} en cerrarse."
+      border-jumps: "Saltos: {jumps}"
+      border-damage: "Fuera del borde perdés {hearts}❤ por segundo."
+      border-damage-zero: "Estar fuera del borde no hace daño."
+      border-teleport-on: "Si quedás afuera, te teletransporta adentro (sin daño)."
+      border-teleport-off: "Si quedás afuera, recibís el daño del borde."
+      border-center: "El borde está centrado en X {x}, Z {z}."
+      team-size: "Cada equipo puede tener hasta {size} jugadores."
+      friendly-fire-on: "Los compañeros SÍ se pueden lastimar entre sí."
+      friendly-fire-off: "Los compañeros NO se pueden lastimar entre sí."
+      team-inventory-view-on: "Los vivos ven el inventario y el inventario de equipo de sus compañeros con /inv <nombre> y /ti <nombre>."
+      team-inventory-view-off: "Nadie puede ver el inventario de un compañero."
+      spectator-inventory-view-on: "Clic derecho a un vivo = ver su inventario y armadura (Shift = su inventario de equipo). También /inv <nombre>."
+      spectator-inventory-view-off: "Los espectadores no pueden ver inventarios."
+      combat-log-seconds: "Al pelear quedás 'en combate' {seconds}s; si te desconectás en ese tiempo, te castiga."
+      combat-log-zero: "Desconectarse nunca se considera huida."
+      combat-log-npc-on: "Si alguien huye desconectándose, queda un muñeco suyo que se puede matar."
+      combat-log-npc-off: "Si alguien huye desconectándose, queda eliminado al instante."
+      pearl-damage: "Cada perla de ender te quita {hearts}❤."
+      pearl-damage-zero: "Las perlas de ender no hacen daño."
+      anti-dig-down-on: "No se puede cavar recto hacia abajo más de {max} bloques seguidos."
+      anti-dig-down-off: "Se puede cavar hacia abajo sin límite."
+      dig-down-max: "Límite: {max} bloques seguidos hacia abajo."
+      revive-protection: "Al revivir con /revive: Resistencia V y Resistencia al fuego por {seconds}s."
+      revive-protection-zero: "Al revivir no se dan efectos de protección."
+      spectator-chat-on: "Los vivos no leen el chat de los espectadores."
+      spectator-chat-off: "Todos leen el chat de los espectadores."
+      arena-on: "En el lobby se puede practicar PvP con /arena."
+      arena-off: "La arena de práctica está cerrada."
+      game-version: "Se usan las reglas de combate y crafteo de la {version}."
+      developer-on: "Modo pruebas: la partida no termina sola."
+      developer-off: "Partida normal."
+    warn-text:
+      head-pole-no-heads: "No se usa: las golden heads están desactivadas."
+      head-pole-death-chest: "Con Death Chest activo la cabeza va dentro del cofre, no en la valla."
+      ancient-nerf-off: "No se usa: el nerf de ancient cities está desactivado."
+      apple-vanilla: "No se usa: el apple rate está en vanilla. Elegí un porcentaje."
+      final-overworld: "No se usa: la partida termina en el Overworld."
+      final-nether-off: "El Nether está desactivado: activalo en esta misma categoría."
+      final-end-off: "El End está desactivado: activalo en esta misma categoría."
+      final-heal-off: "No se usa: la curación final está desactivada."
+      not-gradual: "Solo se usa con el modo de meetup Gradual."
+      not-jumps: "Solo se usa con el modo de meetup Por saltos."
+      border-tp: "No se usa: Borde TP está activado."
+      final-bigger: "El borde final es más grande que el inicial."
+      needs-teams: "No se usa en modo FFA (sin equipos)."
+      team-size-rvb: "En Rojo vs Azul los equipos no tienen límite."
+      dig-off: "No se usa: Anti Dig-Down está desactivado."
+      npc-no-window: "No se usa: el tiempo de combate es 0."
+      meetup-before-pvp: "El meetup empieza antes que el PvP."
+    choice-desc:
+      final-dimension:
+        overworld: "la partida termina en el mundo normal"
+        nether: "todos van al Nether y se pelea ahí"
+        end: "todos van a la isla del End y se pelea ahí"
+      meetup-mode:
+        gradual: "el borde se achica de a poco hasta el tamaño final"
+        jumps: "el borde se achica de golpe en los minutos que elijas"
+        tp_center: "todos son teletransportados al centro"
+      team-mode:
+        ffa: "todos contra todos, sin equipos"
+        chosen: "cada uno arma su equipo con /team"
+        random: "el host mezcla equipos al azar"
+        red_vs_blue: "dos equipos grandes: rojo y azul"
+      spectators:
+        never: "solo el staff puede espectar"
+        after_border: "los muertos espectan cuando el borde cierra"
+        always: "los muertos pueden espectar siempre"
+      strength-mode:
+        nerf: "la Fuerza pega menos"
+        disabled: "no se puede usar Fuerza"
+        vanilla: "la Fuerza funciona normal"
+    jumps-editor:
+      title: "<dark_gray>Editor de saltos del borde"
+      entry-name: "<yellow>Salto {index}: <white>minuto +{minute}</white> → <white>{size} bloques"
+      entry-lore:
+        - "<gray>A los <white>{minute} min</white> de empezado el meetup,"
+        - "<gray>el borde pasa a medir <white>{size}×{size}</white>."
+        - ""
+        - "<green>Clic izq. / der.: <white>±1 minuto"
+        - "<aqua>Shift + clic izq. / der.: <white>±50 bloques"
+        - "<red>Tecla Q: borrar este salto"
+      add: "<green><bold>+ Agregar salto"
+      add-lore:
+        - "<gray>Agrega un salto 5 minutos después"
+        - "<gray>del último, con la mitad de tamaño."
+      help: "<yellow>¿Cómo funciona?"
+      help-lore:
+        - "<gray>Con el modo de meetup <white>Por saltos</white>,"
+        - "<gray>el borde cambia de tamaño de golpe en"
+        - "<gray>cada minuto indicado (contando desde"
+        - "<gray>que empieza el meetup). Quien queda"
+        - "<gray>afuera es teletransportado adentro."
+  effects:
+    title: "<dark_gray>Efectos de poción"
+    title-admin: "<dark_gray>Staff » Efectos de poción"
+    key: "<dark_gray>{key}"
+    enabled: "<green>● Habilitado"
+    disabled: "<red>● Deshabilitado"
+    toggle-hint: "<yellow>Click para cambiar"
+    enable-all: "<green>Habilitar todos"
+    info: "<aqua>Efectos deshabilitados"
+    info-lore:
+      - "<gray>Deshabilitados: <white>{count}"
+      - "<gray>No se aplican si vienen de una poción"
+      - "<gray>(bebida, arrojadiza, persistente o flecha)."
+  books:
+    title: "<dark_gray>Topes de libros"
+    title-admin: "<dark_gray>Staff » Topes de libros"
+    limit: "<gray>Tope: <white>{value}"
+    uses-global: "general"
+    vanilla-max: "<dark_gray>Máximo vanilla: {max}"
+    global: "<aqua>Tope general: <white>{value}"
+    hint:
+      - "<yellow>Izq +1, der -1"
+      - "<yellow>Shift + click: usar el tope general"
+  presets:
+    title: "<dark_gray>Presets"
+    item-name: "<gold><bold>{preset}"
+    description: "<gray>{text}"
+    summary-times: "<gray>PvP <white>{pvp}</white> · Meetup <white>{meetup}"
+    summary-border: "<gray>Borde <white>{initial}</white> → <white>{final}</white> <dark_gray>({mode})"
+    summary-teams: "<gray>Equipos: <white>{teams}"
+    summary-scenarios: "<gray>Scenarios: <white>{scenarios}"
+    unchanged: "sin cambios"
+    load-hint: "<yellow>Click izquierdo: cargar"
+    load-lobby-only: "<red>Solo se carga en el lobby"
+    delete-hint: "<red>Shift + click derecho: borrar"
+    empty: "<gray>No hay presets guardados"
+    save: "<green><bold>Guardar configuración actual"
+    save-lore:
+      - "<gray>Guarda las reglas y los scenarios"
+      - "<gray>actuales con un nombre (por chat)."
+  panel:
+    announcements: "<light_purple><bold>Anuncios"
+    announcements-lore:
+      - "<gray>Editá o desactivá los anuncios de PvP,"
+      - "<gray>meetup, cierre del borde y ganador."
+    finish: "<green><bold>Finalizar partida"
+    finish-lore:
+      - "<gray>Vuelve a todos al lobby ahora."
+    title: "<dark_gray>Panel del host"
+    status: "<gold><bold>Estado de la partida"
+    status-lore:
+      - "<gray>Fase: <white>{state}"
+      - "<gray>Tiempo: <white>{time}"
+      - "<gray>Vivos: <white>{alive}</white> · Conectados: <white>{online}"
+      - "<gray>Host: <white>{host}"
+      - "<gray>Mundo: <white>{world}"
+      - "<gray>Borde: <white>{border}</white> · Scenarios: <white>{scenarios}"
+      - "<yellow>Click para actualizar"
+    paused: "pausada"
+    world-ready: "listo"
+    world-not-ready: "falta crear (/uhc world create)"
+    start: "<green><bold>Iniciar partida"
+    start-lore:
+      - "<gray>Valida todo, arma los equipos"
+      - "<gray>y hace el scatter."
+    force-start: "<yellow><bold>Forzar inicio"
+    started: "<gray>Partida en curso"
+    pause: "<gold><bold>Pausar"
+    resume: "<green><bold>Reanudar"
+    pause-unavailable: "<gray>Pausa (solo en partida)"
+    cancel: "<red><bold>Cancelar partida"
+    cancel-lore:
+      - "<gray>Expulsa a todos con el link de Discord"
+      - "<gray>y activa la whitelist."
+      - "<yellow>Shift + click para confirmar"
+    confirm-shift: "<yellow>Para confirmar, hacé <white>shift + click</white>."
+    host: "<aqua><bold>Ser el host"
+    host-lore:
+      - "<gray>Host actual: <white>{host}"
+    config: "<aqua><bold>Configuraciones"
+    scenarios: "<gold><bold>Scenarios"
+    scenarios-lore:
+      - "<gray>Activos: <white>{count}"
+    presets: "<gold><bold>Presets"
+    teams: "<white><bold>Mezclar equipos"
+    teams-lore:
+      - "<gray>Modo: <white>{mode}</white> · Tamaño: <white>{size}"
+      - "<gray>Equipos armados: <white>{count}"
+      - "<yellow>Click: /team randomize"
+    world: "<green><bold>Mundo"
+    world-lore:
+      - "<yellow>Izq: ir al uhc_world"
+      - "<yellow>Der: volver al lobby"
+      - "<red>Shift + click: crear un mundo nuevo"
+    vanish-on: "<gray>Vanish: <green>activado"
+    vanish-off: "<gray>Vanish: <red>desactivado"
+    alerts: "<yellow>Alertas"
+    alerts-lore:
+      - "<gray>Peleas (Battle Siren): <white>{fights}"
+      - ""
+      - "<yellow>Click izquierdo <gray>x-ray · <yellow>derecho <gray>peleas"
+    whitelist-on: "<gray>Whitelist: <green>activada"
+    whitelist-off: "<gray>Whitelist: <red>desactivada"
+    revive: "<light_purple><bold>Revivir jugador"
+    revive-lore:
+      - "<gray>Eliminados conectados: <white>{count}"
+    spectate: "<aqua><bold>Espectar"
+    help: "<yellow><bold>Ayuda de comandos"
+    devmode-on: "<gold><bold>Modo Pruebas: <green>Activado (la partida no cuenta)"
+    devmode-off: "<gold><bold>Modo Pruebas: <red>Desactivado"
+    devmode-lore:
+      - "<gray>Partida de prueba sin final automático."
+      - "<gray>PvP a los 10s y Meetup a los 60s."
+      - "<yellow>Click para alternar"
+    custom-recipes: "<gold><bold>Recetas Personalizadas"
+    custom-recipes-lore:
+      - "<gray>Recetas creadas: <white>{count}"
+      - "<yellow>Click para abrir el editor"
+  revive:
+    title: "<dark_gray>Revivir jugador"
+    item-name: "<yellow>{player}"
+    item-lore:
+      - "<gray>Kills: <white>{kills}"
+      - "<gray>Destino: <white>{dest}"
+      - "<green>Izq: con su inventario"
+      - "<red>Der: sin inventario"
+    dest-button: "<aqua><bold>Destino de reaparición"
+    destination: "<aqua><bold>Destino de reaparición"
+    dest-death: "Lugar de muerte"
+    dest-team: "Junto a su equipo"
+    dest-scatter: "Late scatter aleatorio"
+    dest-lore:
+      - "<gray>Seleccionado: <white>{dest}"
+      - "<yellow>Click para cambiar destino"
+    destination-lore:
+      - "<gray>Seleccionado: <white>{dest}"
+      - "<yellow>Click para cambiar destino"
+    empty: "<gray>No hay eliminados conectados"
+    not-playing: "<gray>Solo con la partida en juego"
+  craft:
+    title: "<dark_gray>Crafteos de la partida"
+    recipe-selected: "<yellow>Receta: <white>{recipe}"
+    active-badge: "<green>✔ ACTIVO"
+    inactive-badge: "<red>✖ INACTIVO"
+    click-to-view: "<yellow>Click para ver este crafteo"
+    crystal-name: "Cristal de Reanimación"
+    golden-head-name: "Cabeza Dorada"
+    workbench-name: "<gold><bold>Mesa de Crafteo Virtual"
+    workbench-lore:
+      - "<gray>Abre una mesa de trabajo real"
+      - "<gray>para craftear tus ítems libremente."
+      - "<yellow>Click para abrir la mesa"
+    editor-name: "<green><bold>Gestor de Recetas"
+    editor-lore:
+      - "<gray>Crea y edita recetas personalizadas."
+      - "<yellow>Click para gestionar recetas"
+    edit-this-recipe: "<yellow>▶ Click para editar esta receta en el editor"
+    viewer-hint: "<gray>Este menú es un visor informativo de recetas. Usa la <yellow>Mesa de Crafteo Virtual <gray>para fabricar."
+  join:
+    title: "<dark_gray>Partida en curso"
+    join: "<green><bold>Unirme a la partida"
+    join-lore:
+      - "<gray>Entrás con scatter tardío."
+    closed: "<red>Ingreso cerrado"
+    closed-lore:
+      - "<gray>Ya no se puede entrar a esta partida."
+    spectate: "<aqua><bold>Espectar"
+    spectate-lore:
+      - "<gray>Sin inventarios ni coordenadas."
+    spectate-lore-staff:
+      - "<gray>Como staff, sin restricciones."
+    spectate-closed: "<gray>Espectar no disponible"
+    spectate-closed-lore:
+      - "<gray>El host no permite espectadores"
+      - "<gray>en este momento."
+  cancel: "<red>Cancelar"
+  customrecipes:
+    title: "<dark_gray>Recetas Personalizadas"
+    item-name: "<gold>{name}"
+    item-lore:
+      - "<gray>ID: <white>{id}"
+      - "<gray>Tipo: <white>{type}"
+      - "<gray>Estado: <white>{status}"
+      - "<yellow>Click izq: Editar"
+      - "<yellow>Click der: Alternar activo"
+      - "<yellow>Shift + click der: Duplicar"
+      - "<red>Shift + click izq: Eliminar"
+    deleted: "<gray>Receta <white>{id}</white> eliminada."
+    duplicated: "<green>Receta duplicada como <white>{id}</white>."
+    create: "<green><bold>+ Crear Nueva Receta"
+    create-lore:
+      - "<gray>Crea una receta en cuadrícula 3x3, 2x2"
+      - "<gray>o sin forma (shapeless)."
+  recipeeditor:
+    title: "<dark_gray>Editor de Receta"
+    prompt-rename: "<yellow>Escribe en el chat el nuevo nombre para la receta (o 'cancelar'):</yellow>"
+    name-updated: "<green>El nombre de la receta ha sido actualizado a: <white>{name}</white></green>"
+    grid-item-lore:
+      - "<gray>Ingrediente configurado."
+      - "<yellow>Click con ítem para reemplazar"
+      - "<red>Click con mano vacía para borrar"
+    grid-empty: "<gray>(Vacío)"
+    grid-empty-lore:
+      - "<yellow>Click con un ítem para colocarlo acá"
+    type: "<gold><bold>Tipo: <yellow>{type}"
+    type-lore:
+      - "<gray>3x3 Con Forma, 2x2 Con Forma o Sin Forma."
+      - "<yellow>Click para cambiar de tipo"
+    arrow: "<yellow>➡ Resultado"
+    result-title: "<green><bold>Resultado"
+    result-lore:
+      - "<gray>Material: <white>{material}"
+      - "<gray>Cantidad: <white>{amount}"
+      - "<yellow>Click con ítem para cambiar"
+      - "<yellow>Click der: -1 / izq: +1"
+    clear: "<red><bold>Limpiar Rejilla"
+    clear-lore:
+      - "<gray>Borra todos los ingredientes colocados."
+    info-name: "<aqua><bold>{name}"
+    info-lore:
+      - "<gray>Identificador: <white>{id}"
+    save: "<green><bold>Guardar Receta"
+    save-lore:
+      - "<gray>Registra y activa la receta."
+    guide-name: "<gold><bold>Guía: ¿Cómo colocar ítems?"
+    guide-lore:
+      - "<yellow>• Con ítem en tu cursor:"
+      - "<gray>  Haz clic en cualquier casilla de la rejilla"
+      - "<gray>  o en la casilla de resultado."
+      - "<yellow>• Números (1-9):"
+      - "<gray>  Pasa el mouse sobre una casilla y presiona"
+      - "<gray>  1 al 9 para colocar ese ítem de tu hotbar."
+      - "<yellow>• Arrastrar (Drag):"
+      - "<gray>  Arrastra el cursor para pintar casillas."
+      - "<yellow>• Shift + Clic Izq en tu inventario:"
+      - "<gray>  Inserta el ítem en la primera casilla vacía."
+      - "<yellow>• Shift + Clic Der en tu inventario:"
+      - "<gray>  Establece el ítem como el RESULTADO."
+      - "<yellow>• Clic con mano vacía:"
+      - "<gray>  En rejilla: borra el ingrediente."
+      - "<gray>  En resultado: ajusta la cantidad."
+    result-set: "<green>¡Ítem establecido como resultado de la receta!"
+    no-result: "<red>Debes definir un objeto de resultado."
+    no-ingredients: "<red>Debes colocar al menos un ingrediente."
+    saved: "<green>Receta <white>{name}</white> guardada correctamente."
+
+hud:
+  below-name: "<red>❤"
+  no-host: "Sin host"
+  killboard-header: "<red>» Jugadores"
+  killboard-alive: "<white>{player}"
+  killboard-dead: "<gray>{player}"
+  killboard-pve: "<green>» PvE"
+  top-line: "<yellow>{pos}. <white>{player} <gray>{kills}"
+  top-empty: "<dark_gray>{pos}. -"
+
+bossbar:
+  elapsed: "<yellow>Tiempo de partida: <white>{time}"
+  paused: "<yellow><bold>PAUSADA</bold> <gray>· <white>{time}"
+  finished: "<gold>Partida terminada <gray>· <white>{time}"
+  countdown: "<green>Comienza en <white>{seconds}"
+  preparing: "<yellow>Preparando la partida..."
+  scattering: "<yellow>Scatter en curso..."
+
+actionbar:
+  pvp: "<red>PvP en <white>{time}"
+  meetup: "<gold>Meetup en <white>{time}"
+  border: "<aqua>Borde: <white>{size}"
+  paused: "<yellow>Partida pausada"
+
+phase:
+  lobby: "Lobby"
+  scattering: "Scatter"
+  frozen: "Preparando"
+  grace: "PvP"
+  pvp: "Borde"
+  meetup: "Meetup"
+  finished: "Terminada"
+
+# ---- configuración -----------------------------------------
+config:
+  line: "<gray>{key}: <white>{value}"
+  updated: "<green>{key} = <white>{value}"
+  changed-broadcast: "<yellow>El host cambió <white>{option}</white>: <white>{value}"
+  unknown-key: "<red>Clave desconocida. Usá /uhc config list."
+  invalid-bool: "<red>Valor inválido: usá true o false."
+  invalid-number: "<red>Número inválido."
+  out-of-range: "<red>Fuera de rango ({min} a {max})."
+  invalid-choice: "<red>Opción inválida. Opciones: {choices}"
+  invalid-duration: "<red>Tiempo inválido. Ejemplos: 90s, 20m, 1h30m (un número solo son minutos)."
+  list-hint: "<yellow>Esta regla se edita por comando: <white>/uhc config set {key} a,b,c</white> (o <white>none</white> para vaciarla)."
+  game-finished: "<red>La partida terminó: las reglas vuelven a los valores predeterminados para la próxima."
+  teams-locked: "<red>Los equipos ya están armados: el modo y el tamaño no se pueden cambiar con la partida en curso."
+  version-locked: "<red>La versión de juego solo se puede cambiar en el lobby, antes de iniciar."
+  already-happened: "<red>Eso ya ocurrió en esta partida: no se puede cambiar."
+  meetup-started: "<red>El meetup ya empezó: esto no se puede cambiar."
+  reset-lobby-only: "<red>Las reglas se restablecen en el lobby, antes de iniciar."
+  reset-done: "<gold>{player} restableció las reglas y los scenarios a los valores predeterminados."
+  reset-after-game: "<gray>Las reglas y los scenarios volvieron a los valores predeterminados."
+
+value:
+  at-meetup: "Al empezar el meetup"
+  enabled: "Activado"
+  disabled: "Desactivado"
+  vanilla: "Vanilla"
+  until-pvp: "Hasta el PvP"
+  by-speed: "Automática (según la velocidad)"
+  no-limit: "Sin límite"
+  none: "Ninguno"
+  never: "Nunca"
+  forbidden: "Prohibido"
+  items: "{count} elementos"
+  choice:
+    heads: "Cabezas"
+    team: "Solo equipo"
+    all: "Todos"
+    overworld: "Overworld (normal)"
+    nether: "Nether"
+    end: "End"
+    gradual: "Borde gradual"
+    jumps: "Borde por saltos"
+    tp_center: "TP al centro"
+    nerf: "Nerfeada"
+    disabled: "Deshabilitada"
+    vanilla: "Vanilla"
+    ffa: "FFA"
+    chosen: "Equipos elegidos"
+    random: "Equipos al azar"
+    red_vs_blue: "Rojo vs Azul"
+    never: "Solo el staff"
+    after_border: "Cuando cierra el borde"
+    always: "Siempre"
+    "1.21": "1.21"
+    "1.20": "1.20"
+    "1.19": "1.19"
+    "1.18": "1.18"
+    "1.17": "1.17"
+    "1.16": "1.16"
+    "1.15": "1.15"
+    "1.14": "1.14"
+    "1.13": "1.13"
+
+unit:
+  nether-border-initial: " bloques"
+  dimension-deadline-seconds: " s"
+  sculk-xp-percent: "%"
+  mob-cap-percent: "%"
+  golden-apple-rate: "%"
+  notch-apple-rate: "%"
+  ancient-gapple-percent: "%"
+  ancient-leggings-percent: "%"
+  ancient-regen-percent: "%"
+  revive-protection-seconds: " s"
+  border-initial: " bloques"
+  border-final: " bloques"
+  border-speed: " bloques/s"
+  border-keep-closing-size: " bloques"
+  border-damage: " HP/s"
+  nether-close-border: " bloques"
+  end-close-border: " bloques"
+  apple-rate: "%"
+  flint-rate: "%"
+  golden-heads-regen-seconds: " s"
+  golden-heads-absorption-points: " pts"
+  golden-heads-absorption-seconds: " s"
+  ender-pearl-damage: " HP"
+  strength-nerf-percent: "%"
+  trades-price-increase: "%"
+  combat-log-seconds: " s"
+  dig-down-max: " bloques"
+  team-size: " jugadores"
+
+option:
+  locator-style:
+    name: "Estilo de la locator bar"
+    desc:
+      - "<gray>Cabezas: barra con la cabeza de cada"
+      - "<gray>jugador. Vanilla: la de Minecraft (puntos,"
+      - "<gray>siempre muestra a todos)."
+  locator-targets:
+    name: "Locator bar: a quién muestra"
+    desc:
+      - "<gray>Solo equipo: solo tus compañeros."
+      - "<gray>Todos: todos los jugadores vivos."
+      - "<gray>(Solo con el estilo Cabezas)"
+  golden-apple-rate:
+    name: "Manzanas de oro (hojas)"
+    desc:
+      - "<gray>Probabilidad de que una hoja suelte"
+      - "<gray>una manzana de oro."
+  notch-apple-rate:
+    name: "Manzanas de Notch (hojas)"
+    desc:
+      - "<gray>Probabilidad de que una hoja suelte"
+      - "<gray>una manzana de Notch."
+  locator-bar:
+    name: "Locator bar"
+    desc:
+      - "<gray>La barra que muestra hacia dónde están"
+      - "<gray>los otros jugadores. Desactivada: no se ve"
+      - "<gray>en ningún mundo ni dimensión."
+  nether-border-initial:
+    name: "Borde inicial del Nether"
+    desc:
+      - "<gray>Tamaño del borde del Nether al empezar."
+      - "<gray>-1 = 1/8 del overworld (como las coordenadas)."
+      - "<gray>Se achica en la misma proporción que el overworld."
+  dimension-deadline-seconds:
+    name: "Plazo para ir a la dimensión del meetup"
+    desc:
+      - "<gray>Cuando cierra el borde del meetup, segundos"
+      - "<gray>para ir a la dimensión donde se juega el meetup."
+      - "<gray>Al pasar el plazo, quien no esté ahí recibe"
+      - "<gray>Wither III hasta que vuelva. -1 = desactivado."
+  auto-return-after-game:
+    name: "Volver solo al lobby al terminar"
+    desc:
+      - "<gray>Activado: a los 30 s de terminar todos vuelven"
+      - "<gray>al lobby. Desactivado: se quedan donde están"
+      - "<gray>(para la foto) hasta <white>/uhc finalizar</white>."
+  end-slowmo:
+    name: "Cámara lenta al final"
+    desc:
+      - "<gray>Al terminar la partida el mundo va en"
+      - "<gray>cámara lenta durante 5 segundos."
+  pvp-time:
+    name: "Cuándo se activa el PvP"
+    desc:
+      - "<gray>Cuánto tiempo después de empezar"
+      - "<gray>los jugadores se pueden pegar."
+      - "<gray>0 = se puede pelear desde el inicio."
+  meetup-time:
+    name: "Cuándo empieza el Meetup"
+    desc:
+      - "<gray>Momento en que el borde empieza a"
+      - "<gray>cerrarse para juntar a los jugadores."
+  meetup-mode:
+    name: "Cómo se cierra el borde"
+    desc:
+      - "<gray>Qué hace el borde cuando empieza el meetup."
+  final-heal:
+    name: "Curación final"
+    desc:
+      - "<gray>Cura a todos por completo una vez,"
+      - "<gray>en el momento que elijas abajo."
+  final-heal-time:
+    name: "Cuándo llega la curación final"
+    desc:
+      - "<gray>Momento de la partida en que"
+      - "<gray>todos se curan por completo."
+  late-scatter-time:
+    name: "Ingreso tardío"
+    desc:
+      - "<gray>Hasta cuándo puede unirse alguien"
+      - "<gray>que se conecta con la partida empezada."
+      - "<gray>'Hasta el PvP' es lo más común."
+  border-initial:
+    name: "Tamaño del mapa al empezar"
+    desc:
+      - "<gray>Lado del cuadrado jugable al inicio."
+      - "<gray>Ej: 2000 = de -1000 a +1000."
+  border-final:
+    name: "Tamaño final del borde"
+    desc:
+      - "<gray>Lado del cuadrado que queda"
+      - "<gray>cuando el borde termina de cerrarse."
+  border-center-x:
+    name: "Centro del mapa (X)"
+    desc:
+      - "<gray>Coordenada X del centro del borde."
+      - "<gray>Normalmente 0."
+  border-center-z:
+    name: "Centro del mapa (Z)"
+    desc:
+      - "<gray>Coordenada Z del centro del borde."
+      - "<gray>Normalmente 0."
+  border-speed:
+    name: "Velocidad del borde"
+    desc:
+      - "<gray>Bloques por segundo que se achica"
+      - "<gray>el borde en el modo Gradual."
+      - "<gray>Más alto = cierra más rápido."
+  border-damage:
+    name: "Daño fuera del borde"
+    desc:
+      - "<gray>Cuánta vida perdés por segundo"
+      - "<gray>si quedás fuera del borde."
+  border-teleport:
+    name: "Borde TP"
+    desc:
+      - "<gray>Si quedás fuera del borde, en vez de"
+      - "<gray>recibir daño te lleva adentro."
+  border-duration:
+    name: "Duración del borde"
+    desc:
+      - "<gray>Segundos que tarda el borde en ir del"
+      - "<gray>tamaño inicial al final desde el meetup."
+      - "<gray>Sin valor = se usa la velocidad."
+  border-keep-closing:
+    name: "Continuar cerrando borde"
+    desc:
+      - "<gray>Cuando el borde termina de cerrarse,"
+      - "<gray>sigue achicándose hasta el tamaño de cierre."
+  border-final-duration:
+    name: "Duración final del borde"
+    desc:
+      - "<gray>Segundos que tarda la segunda parte"
+      - "<gray>(Continuar cerrando) en terminar."
+  border-keep-closing-size:
+    name: "Tamaño de cierre"
+    desc:
+      - "<gray>Hasta dónde se achica el borde al"
+      - "<gray>continuar cerrando."
+  border-jumps:
+    name: "Saltos del borde"
+    desc:
+      - "<gray>En el modo Por saltos: en qué minuto"
+      - "<gray>del meetup y a qué tamaño salta el borde."
+  nether:
+    name: "Acceso al Nether"
+    desc:
+      - "<gray>Habilita o prohíbe el ingreso al Nether."
+      - "<gray>Desactivarlo en partida expulsa a todos."
+  nether-close-time:
+    name: "Cierre de Nether por Tiempo"
+    desc:
+      - "<gray>Minutos de partida tras los cuales se clausura."
+      - "<gray>Lo que llegue primero: minuto o borde."
+  nether-close-border:
+    name: "Cierre de Nether por Borde"
+    desc:
+      - "<gray>Diámetro del Overworld en que se expulsa"
+      - "<gray>a todos los jugadores del Nether."
+  end:
+    name: "Acceso al End"
+    desc:
+      - "<gray>Habilita o prohíbe el ingreso al End."
+      - "<gray>Desactivarlo en partida expulsa a todos."
+  end-close-time:
+    name: "Cierre de End por Tiempo"
+    desc:
+      - "<gray>Minutos de partida tras los cuales se clausura."
+      - "<gray>Con DragonRush, no mientras viva el dragón."
+  end-close-border:
+    name: "Cierre de End por Borde"
+    desc:
+      - "<gray>Diámetro del Overworld en que se expulsa"
+      - "<gray>a todos los jugadores del End."
+  apple-rate:
+    name: "Tasa de Manzanas (Apple Rate)"
+    desc:
+      - "<gray>Probabilidad porcentual de manzana por hoja"
+      - "<gray>al romper árboles (-1 = vanilla)."
+  flint-rate:
+    name: "Tasa de Pedernal (Flint Rate)"
+    desc:
+      - "<gray>Probabilidad porcentual de pedernal"
+      - "<gray>al minar grava (-1 = vanilla)."
+  golden-heads:
+    name: "Cabezas Doradas (Golden Heads)"
+    desc:
+      - "<gray>Los jugadores eliminados dejan caer su cabeza,"
+      - "<gray>crafteable con 8 de oro en una Golden Head."
+  golden-heads-regen-seconds:
+    name: "Golden Head: Duración de Regeneración"
+    desc:
+      - "<gray>Segundos de duración del efecto de regeneración"
+      - "<gray>otorgado al consumir una Golden Head."
+  golden-heads-regen-level:
+    name: "Golden Head: Nivel de Regeneración"
+    desc:
+      - "<gray>Nivel del efecto de poción de regeneración"
+      - "<gray>otorgado al consumir una Golden Head."
+  golden-heads-absorption-points:
+    name: "Golden Head: Corazones de Absorción"
+    desc:
+      - "<gray>Puntos de absorción otorgados"
+      - "<gray>(4 puntos = 2 corazones dorados)."
+  golden-heads-absorption-seconds:
+    name: "Golden Head: Duración de Absorción"
+    desc:
+      - "<gray>Segundos de duración de los corazones"
+      - "<gray>dorados de absorción de la cabeza."
+  notch-apples:
+    name: "Manzanas de Notch (Encantadas)"
+    desc:
+      - "<gray>Permite o prohíbe el uso y crafteo"
+      - "<gray>de manzanas doradas encantadas."
+  natural-regen:
+    name: "Regeneración Natural"
+    desc:
+      - "<gray>Permite curarse de forma pasiva al"
+      - "<gray>tener la barra de comida llena."
+  ender-pearl-damage:
+    name: "Daño de las perlas"
+    desc:
+      - "<gray>Vida que perdés al tirarte"
+      - "<gray>una perla de ender."
+  potions:
+    name: "Sistema de Pociones"
+    desc:
+      - "<gray>Interruptor maestro para la elaboración"
+      - "<gray>y el uso de pociones en el juego."
+  potions-drinkable:
+    name: "Pociones Bebibles"
+    desc:
+      - "<gray>Permite o bloquea el consumo de pociones bebibles."
+  potions-splash:
+    name: "Pociones Arrojadizas"
+    desc:
+      - "<gray>Permite o bloquea el lanzamiento de splash potions."
+  potions-lingering:
+    name: "Pociones Persistentes"
+    desc:
+      - "<gray>Permite o bloquea el uso de lingering potions."
+  potions-disabled-effects:
+    name: "Efectos de Poción Deshabilitados"
+    desc:
+      - "<gray>Lista de efectos de poción específicos bloqueados."
+  strength-2:
+    name: "Fuerza II"
+    desc:
+      - "<gray>Si está apagada, no se puede preparar ni tomar Fuerza II."
+  strength-mode:
+    name: "Modo de Poción de Fuerza"
+    desc:
+      - "<gray>Ajuste de combate para pociones de Fuerza:"
+      - "<gray>Nerfeada, deshabilitada o vanilla."
+  strength-nerf-percent:
+    name: "Porcentaje de Nerf de Fuerza"
+    desc:
+      - "<gray>Porcentaje de daño extra que se mantiene"
+      - "<gray>al aplicar el nerf de poción de Fuerza."
+  mace:
+    name: "Maza (Mace 1.21+)"
+    desc:
+      - "<gray>Permite o prohíbe el crafteo y uso de la maza."
+  mace-nerf:
+    name: "Nerf Competitivo de Maza"
+    desc:
+      - "<gray>Aplica los topes máximos de encantamiento"
+      - "<gray>configurados a continuación."
+  mace-max-density:
+    name: "Maza: Tope de Densidad"
+    desc:
+      - "<gray>Nivel máximo permitido (0 = prohibido)."
+  mace-max-breach:
+    name: "Maza: Tope de Brecha"
+    desc:
+      - "<gray>Nivel máximo permitido (0 = prohibido)."
+  mace-max-wind-burst:
+    name: "Maza: Tope de Ráfaga de Viento"
+    desc:
+      - "<gray>Nivel máximo permitido (0 = prohibido)."
+  mace-max-smite:
+    name: "Maza: Tope de Castigo"
+    desc:
+      - "<gray>Nivel máximo permitido (0 = prohibido)."
+  mace-max-bane-of-arthropods:
+    name: "Maza: Tope de Perdición de Artrópodos"
+    desc:
+      - "<gray>Nivel máximo permitido (0 = prohibido)."
+  mace-max-fire-aspect:
+    name: "Maza: Tope de Aspecto Ígneo"
+    desc:
+      - "<gray>Nivel máximo permitido (0 = prohibido)."
+  trades:
+    name: "Comercio con Aldeanos"
+    desc:
+      - "<gray>Habilita o prohíbe comerciar con aldeanos."
+  trades-price-increase:
+    name: "Aumento de Precios en Tradeos"
+    desc:
+      - "<gray>Recargo porcentual en las demandas"
+      - "<gray>de intercambio de los aldeanos."
+  trades-max-book-level:
+    name: "Tope Global de Libros de Aldeano"
+    desc:
+      - "<gray>Nivel máximo general para libros"
+      - "<gray>encantados de libreros (0 = sin límite)."
+  trades-book-level-limits:
+    name: "Topes por Encantamiento Individual"
+    desc:
+      - "<gray>Configuración de topes específicos"
+      - "<gray>para cada libro encantado de aldeano."
+  trades-halved-exp:
+    name: "Experiencia Reducida en Tradeos"
+    desc:
+      - "<gray>Los intercambios con aldeanos entregan"
+      - "<gray>la mitad de experiencia normal."
+  team-mode:
+    name: "Modo de equipos"
+    desc:
+      - "<gray>Cómo se juega: solos o en equipos,"
+      - "<gray>y cómo se arman los equipos."
+  team-size:
+    name: "Tamaño de los equipos"
+    desc:
+      - "<gray>Cantidad máxima de jugadores"
+      - "<gray>por equipo."
+  combat-log:
+    name: "Combat Log"
+    desc:
+      - "<gray>Castiga a quien se desconecta peleando."
+  friendly-fire:
+    name: "Fuego amigo"
+    desc:
+      - "<gray>Si los compañeros de equipo"
+      - "<gray>se pueden lastimar entre sí."
+  team-inventory-view:
+    name: "Ver inventario de compañeros"
+    desc:
+      - "<gray>Permite a los jugadores vivos ver el"
+      - "<gray>inventario y el inventario de equipo (/ti) de sus"
+      - "<gray>compañeros con /inv <nombre>."
+  spectator-inventory-view:
+    name: "Espectadores ven inventarios"
+    desc:
+      - "<gray>Los espectadores ven el inventario y la"
+      - "<gray>armadura de un jugador vivo dándole"
+      - "<gray>clic derecho (Shift + clic derecho = /ti)."
+      - "<gray>También con /inv <nombre>."
+  combat-log-seconds:
+    name: "Tiempo en combate"
+    desc:
+      - "<gray>Segundos que quedás 'en combate'"
+      - "<gray>después de pegar o recibir un golpe."
+      - "<gray>Desconectarse en ese tiempo es huir."
+  revive-protection-seconds:
+    name: "Protección al revivir"
+    desc:
+      - "<gray>Segundos de Resistencia V y Resistencia"
+      - "<gray>al fuego al usar /revive. 0 = nada."
+  combat-log-npc:
+    name: "Muñeco al huir (NPC)"
+    desc:
+      - "<gray>Si alguien se desconecta en combate:"
+      - "<gray>Activado = deja un muñeco que se puede matar."
+      - "<gray>Desactivado = queda eliminado."
+  anti-dig-down:
+    name: "Anti Dig-Down"
+    desc:
+      - "<gray>Evita que se cave recto hacia abajo"
+      - "<gray>para esconderse o bajar rápido."
+  dig-down-max:
+    name: "Bloques hacia abajo permitidos"
+    desc:
+      - "<gray>Cuántos bloques seguidos se pueden"
+      - "<gray>cavar recto hacia abajo."
+  arena-enabled:
+    name: "Arena de práctica"
+    desc:
+      - "<gray>Arena PvP para entrenar"
+      - "<gray>en el lobby (/arena)."
+  spectators:
+    name: "Quién puede espectar"
+    desc:
+      - "<gray>Si los jugadores muertos pueden"
+      - "<gray>quedarse mirando la partida."
+  spectators-auto-join:
+    name: "Espectar al entrar"
+    desc:
+      - "<gray>Quien entra con la partida en curso"
+      - "<gray>y no juega pasa directo a espectador"
+      - "<gray>(el staff elige con /uhc spectate)."
+  mob-cap-percent:
+    name: "Mobcap"
+    desc:
+      - "<gray>Porcentaje del límite de mobs vanilla"
+      - "<gray>en los mundos de la partida."
+      - "<gray>Menos mobs = menos lag."
+  hostile-mobs:
+    name: "Mobs hostiles"
+    desc:
+      - "<gray>Desactivado: no aparecen mobs hostiles"
+      - "<gray>(naturales, spawners, patrullas...)."
+      - "<gray>Los de scenarios y comandos sí."
+  spectator-chat-isolated:
+    name: "Chat de espectadores aislado"
+    desc:
+      - "<gray>Si está activado, los vivos no leen"
+      - "<gray>lo que escriben los espectadores."
+  game-version:
+    name: "Versión de combate"
+    desc:
+      - "<gray>Imita el combate de una versión vieja"
+      - "<gray>(cooldown de ataque, escudos, etc.)."
+  developer-mode:
+    name: "Modo pruebas"
+    desc:
+      - "<gray>Para testear: la partida se juega normal,"
+      - "<gray>pero no cuenta para las estadísticas, no suma"
+      - "<gray>número de UHC y la win no sale en Discord."
+  final-dimension:
+    name: "Dónde termina la partida"
+    desc:
+      - "<gray>Go to Nether / Go to End: en el momento"
+      - "<gray>elegido, todos los vivos son llevados a"
+      - "<gray>esa dimensión y la partida termina ahí."
+  final-dimension-time:
+    name: "Cuándo se va a esa dimensión"
+    desc:
+      - "<gray>Momento en que todos los vivos son"
+      - "<gray>teletransportados al Nether o al End."
+  hud-bossbar:
+    name: "Barra de arriba (bossbar)"
+    desc:
+      - "<gray>Muestra arriba de la pantalla la barra"
+      - "<gray>con el tiempo y la fase de la partida."
+  hud-actionbar:
+    name: "Barra de acción del HUD"
+    desc:
+      - "<gray>Muestra abajo del todo el tiempo para"
+      - "<gray>el PvP/meetup. Esa info ya está en la scoreboard."
+  ironman:
+    name: "Ironman y Paperman"
+    desc:
+      - "<gray>Anuncia en el chat al primero que recibe"
+      - "<gray>daño (Paperman) y al último en recibirlo (Ironman)."
+  apple-all-leaves:
+    name: "Manzanas de todas las hojas"
+    desc:
+      - "<gray>El apple rate se aplica por igual a todas"
+      - "<gray>las hojas (abedul, jungla, cerezo...), no solo al roble."
+  team-customization:
+    name: "Equipos personalizables"
+    desc:
+      - "<gray>Los líderes pueden elegir el color, el"
+      - "<gray>ícono y el nombre de su equipo (/team estilo)."
+  sculk-xp-percent:
+    name: "XP del sculk"
+    desc:
+      - "<gray>Porcentaje de la experiencia normal que"
+      - "<gray>dan los bloques de sculk al picarlos."
+  ancient-city-nerf:
+    name: "Nerf de Ancient Cities"
+    desc:
+      - "<gray>Controla cuánto salen las manzanas de Notch,"
+      - "<gray>los pantalones de diamante y las pociones de"
+      - "<gray>regeneración en las ancient cities (ver abajo)."
+  ancient-gapple-percent:
+    name: "Ancient City: manzanas de Notch"
+    desc:
+      - "<gray>% de las veces que una manzana de Notch se"
+      - "<gray>queda en el cofre (0 = nunca, 100 = normal)."
+  ancient-leggings-percent:
+    name: "Ancient City: pantalones de diamante"
+    desc:
+      - "<gray>% de las veces que los pantalones de diamante"
+      - "<gray>se quedan en el cofre (0 = nunca, 100 = normal)."
+  ancient-regen-percent:
+    name: "Ancient City: pociones de regeneración"
+    desc:
+      - "<gray>% de las veces que una poción de regeneración"
+      - "<gray>se queda en el cofre (0 = nunca, 100 = normal)."
+  head-pole:
+    name: "Cabezas en valla"
+    desc:
+      - "<gray>Al morir un jugador, su cabeza queda clavada"
+      - "<gray>en una valla de Nether. Al romperla, se suelta"
+      - "<gray>la cabeza y desaparece la valla."
+
+ore:
+  diamond: "diamante"
+  gold: "oro"
+  iron: "hierro"
+  copper: "cobre"
+  coal: "carbón"
+  redstone: "redstone"
+  lapis: "lapislázuli"
+  emerald: "esmeralda"
+  quartz: "cuarzo"
+  debris: "escombros ancestrales"
+
+# ---- staff -------------------------------------------------
+staff:
+  vanish-on: "<gray>Vanish <green>activado</green>."
+  vanish-off: "<gray>Vanish <red>desactivado</red>."
+  whitelist-on: "<gray>Whitelist <green>activada</green>."
+  whitelist-off: "<gray>Whitelist <red>desactivada</red>."
+  xray-on: "<gray>Avisos de x-ray <green>activados</green>."
+  xray-off: "<gray>Avisos de x-ray <red>desactivados</red>."
+  devmode-on: "<gold>Modo pruebas <green>activado</green>: la partida no cuenta."
+  devmode-off: "<gold>Modo pruebas <red>desactivado</red>."
+  spectate-queued: "<gray>Vas a espectar la próxima partida en vez de jugarla."
+  spectate-dequeued: "<gray>Vas a jugar la próxima partida."
+  left-game: "<gray><white>{player}</white> (staff) salió de la partida para espectar. No cuenta como muerte."
+  spectate-alive: "<red>Estás vivo en la partida: no podés espectar."
+  reloaded: "<green>Archivos recargados. <gray>Las reglas en uso no cambiaron (para volver a las predeterminadas: /uhc config reset)."
+
+xray:
+  summary: "<dark_red>[X-Ray]</dark_red> <white>{player}</white> <gray>en los últimos {seconds}s minó {ores} <dark_gray>({x} {y} {z})"
+  summary-ore: "<white>{count} {ore}</white> <dark_gray>(total {total})</dark_gray>"
+  summary-separator: "<gray>, "
+  alert: "<dark_red>[X-Ray]</dark_red> <white>{player}</white> <gray>minó {ore} ({total}) en {x} {y} {z}"
+
+status:
+  line: "<gray>Estado: <white>{state}</white> | Pausa: <white>{paused}</white> | Host: <white>{host}</white> | Mundo: <white>{world}</white> (listo: {ready}) | Vivos: <white>{alive}</white> | Tiempo: <white>{time}</white> | Borde: <white>{border}</white> | Scenarios: <white>{scenarios}"
+  extra: "<gray>Reinicio al terminar: <white>{restart}</white> | Coordenadas de espectadores: <white>{coords}</white> | TPS: <white>{tps}"
+  coords-hidden: "ocultas (PacketEvents)"
+  coords-visible: "visibles (falta PacketEvents)"
+
+state:
+  enabled: "<green>Activada"
+  disabled: "<red>Desactivada"
+
+staff-compass:
+  name: "<light_purple><bold>Panel del Host</bold> <gray>(click derecho)"
+  lore:
+    - "<gray>Acceso rápido de administración"
+    - "<gray>para configurar la partida."
+
+permaglow:
+  enabled: "<gold>[Permaglow] <yellow>¡Efecto de brillo activado para todos los jugadores!"
+  disabled: "<gold>[Permaglow] <gray>Efecto de brillo desactivado."
+
+permakill:
+  day: "<yellow>[Permakill] ¡Se hizo de día!"
+  night: "<blue>[Permakill] ¡Se hizo de noche!"
+
+player-swap:
+  swap: "<light_purple>[Player Swap] <white>{player1}</white> y <white>{player2}</white> intercambiaron ubicaciones."
+
+poltergeist:
+  revealed: "<light_purple>[Poltergeist] <gray>¡El PvP comenzó! La invisibilidad inicial terminó."
+
+risky-retrieval:
+  sent: "<gold>[Risky Retrieval] <gray>Tus minerales minados fueron enviados a los cofres en ±40, ±40."
+  unbreakable: "<red>[Risky Retrieval] Los cofres de Risky Retrieval son irrompibles."
+  stored: "<gold>[Risky Retrieval] <gray>{item} fue transferido a tu Ender Chest de Risky Retrieval."
+
+secret-teams:
+  team-list-disabled: "<red>La lista de equipos está deshabilitada (Secret Teams)."
+
+sky-high:
+  damage: "<red>[Sky High] ¡Estás por debajo del límite de altura! Subí para evitar daño."
+
+unscramble:
+  question: "<gold>[Unscramble] <yellow>¡Descifrá la palabra: <white><bold>{word}</bold></white>!"
+  solved: "<green>[Unscramble] <white>{player}</white> descifró la palabra <white>{word}</white> y ganó una manzana dorada!"
+  winner: "<green>[Unscramble] <white>{player}</white> descifró la palabra <white>{word}</white> y ganó una manzana dorada!"
+  timeout: "<gray>[Unscramble] Se agotó el tiempo. La palabra era: <white>{word}</white>."
+
+x-marks-the-spot:
+  item-name: "<gold>Rastreador: {player}"
+  revealed: "<gold>[X Marks the Spot] <white>{player}</white> está en X: {x}, Y: {y}, Z: {z} ({world})."
+  not-found: "<red>[X Marks the Spot] Jugador no encontrado o desconectado."
+  cant-target-self: "<red>[X Marks the Spot] No podés rastrearte a vos mismo."
+
+barebones:
+  station-blocked: "<red>[BareBones] Las mesas de encantamiento y los yunques están deshabilitados."
+  nether-blocked: "<red>[BareBones] El Nether está deshabilitado en este scenario."
+
+rewarding-longshots:
+  reward: "<green>[Rewarding Longshots] <white>{player}</white> acertó un tiro largo ({distance}m) y recibió {reward}!"
+
+krenzinator:
+  sword-cost: "<red>[Krenzinator] Fabricar una espada de diamante te costó 1 corazón."
+  horses-disabled: "<red>[Krenzinator] Los caballos están deshabilitados."
+
+gapple-roulette:
+  effect: "<gold>[Gapple Roulette] <yellow>Recibiste un efecto misterioso: <white>{effect}</white>."
+
+cupid:
+  healed: "<light_purple>[Cupid] Recuperaste 1% de tu salud por acertar tu proyectil."
+
+chump-charity:
+  rewarded: "<gold>[Chump Charity] <white>{player}</white> tenía la menor salud y recibió una manzana dorada de caridad."
+  healed: "<gold>[Chump Charity] <yellow>Tenías la menor salud y recibiste una curación de {amount} corazones."
+
+love-at-first-sight:
+  distance: "<light_purple>❤ Posible pareja a <white>{blocks}</white> bloques"
+  distance-near: "<light_purple><bold>❤ ¡Posible pareja cerca!</bold> <white>{blocks}</white> bloques"
+  paired: "<light_purple>[Love at First Sight] <white>{player1}</white> y <white>{player2}</white> se enamoraron y formaron equipo!"
+  secret-partner: "<light_purple>[Love at First Sight] ¡Te enamoraste de <white>{partner}</white> y ahora están en el mismo equipo!"
+
+superheroes:
+  power-assigned: "<gold>[SuperHeroes] Tu superpoder asignado es: <yellow><bold>{power}</bold></yellow>!"
+  assigned: "<gold>[SuperHeroes] Tu superpoder asignado es: <yellow><bold>{power}</bold></yellow>!"
+
+upgrades:
+  upgraded: "<green>[Upgrades] <gray>Por tu kill se mejoró tu <white>{item}</white><gray>: ahora tiene <yellow>{enchant}</yellow><gray>."
+
+encyclopedia:
+  duplicated: "<green>[Encyclopedia] ¡Tu libro encantado ha sido duplicado con éxito!"
+  grindstone-blocked: "<red>[Encyclopedia] La afiladora está deshabilitada en este scenario."
+
+combatlog:
+  spawned: "<red><bold>[CombatLog]</bold> <white>{player}</white> se desconectó en combate. Apareció un clon vulnerable (<yellow>{seconds}s</yellow>).</red>"
+  spawned-disconnect: "<gold><bold>[Desconexión]</bold> <white>{player}</white> se desconectó: quedó un zombi con su loot por <yellow>{seconds}s</yellow>. Si lo matan, muere."
+  resumed: "<green>Te has reconectado. Tu clon de combate ha sido retirado con éxito.</green>"
+  killed: "<red><bold>[CombatLog]</bold> El clon de combate de <white>{player}</white> fue asesinado por <white>{killer}</white>.</red>"
+
+anti-dig-down:
+  warning: "<red><bold>¡No puedes minar verticalmente hacia abajo más de {max} bloques!</bold> Construye una escalera adecuada.</red>"
+
+arena:
+  corner-set: "<green>Esquina {n} de la arena: <white>{x}, {y}, {z}</white>. <gray>(marcá la otra con /arena pos1 o pos2)"
+  corner-worlds: "<red>Las dos esquinas tienen que estar en el mismo mundo."
+  area-set: "<green>Zona de la arena: <white>{x1}, {y1}, {z1}</white> → <white>{x2}, {y2}, {z2}</white> <gray>({size} en {world})"
+  area-usage: "<red>Uso: /arena set <x1> <z1> <x2> <z2></red> <gray>(toda la altura) o <white>/arena set <x1> <y1> <z1> <x2> <y2> <z2></white>. También: <white>/arena pos1</white> y <white>/arena pos2</white> parado en cada esquina."
+  area-cleared: "<yellow>Se borró la zona de la arena (ya no se puede construir ahí)."
+  area-none: "<gray>La arena no tiene zona. Marcala con <white>/arena pos1</white> y <white>/arena pos2</white> o <white>/arena set <x1> <z1> <x2> <z2></white>."
+  spawn-outside: "<yellow>Ojo: el spawn de la arena está fuera de la zona. Ponelo adentro con <white>/arena setspawn</white>."
+  edge: "<red>Ese es el límite de la arena"
+  only-in-lobby: "<red>La arena de práctica solo está disponible durante el lobby pre-partida.</red>"
+  disabled: "<red>La arena de práctica se encuentra deshabilitada en la configuración.</red>"
+  already-in: "<yellow>Ya estás dentro de la arena de práctica. Escribe /arena para salir.</yellow>"
+  joined: "<green>Has entrado a la Arena de Práctica Pre-UHC. Escribe <yellow>/arena</yellow> para salir.</green>"
+  left: "<yellow>Has salido de la Arena de Práctica.</yellow>"
+  kill: "<gray>[Arena] <yellow>{victim}</yellow> fue eliminado por <green>{killer}</green>.</gray>"
+  evacuated: "<yellow>La arena ha sido cerrada porque el torneo va a comenzar.</yellow>"
+  spawn-set: "<green>Punto de reaparición de la arena establecido en tu ubicación.</green>"
+
+inventory-view:
+  title: "<dark_gray>Inventario de <green>{player}"
+  title-backpack: "<dark_gray>Inventario de equipo de {player}"
+  self: "<red>Para ver tu inventario solo apretá E."
+  not-running: "<red>Solo se puede ver inventarios durante la partida."
+  target-dead: "<red>{player} no está vivo en la partida."
+  team-disabled: "<red>El host no habilitó ver el inventario de compañeros."
+  not-teammate: "<red>{player} no es de tu equipo."
+  spectator-disabled: "<red>El host no habilitó que los espectadores vean inventarios."
+  offline: "<red>{player} se desconectó"
+  empty-slot: "<gray>Vacío"
+  empty-helmet: "<gray>Sin casco"
+  empty-chestplate: "<gray>Sin pechera"
+  empty-leggings: "<gray>Sin pantalones"
+  empty-boots: "<gray>Sin botas"
+  empty-offhand: "<gray>Mano secundaria vacía"
+  stats-name: "<yellow>{player}"
+  stats-lore:
+    - "<gray>Vida: <red>{health}❤</red>"
+    - "<gray>Nivel: <green>{level}</green>"
+    - "<gray>Comida: <gold>{food}/20</gold>"
+  show-backpack: "<gold>Ver inventario de equipo (/ti)"
+  ti-lore:
+    - "<gray>Ítems guardados: <white>{count}"
+    - "<yellow>Clic para ver el inventario de equipo"
+  show-inventory: "<gold>Ver inventario"
+  live: "<gray>Se actualiza cada segundo"
+
+shieldless:
+  blocked: "<red>[Shieldless] Los escudos están deshabilitados."
+
+scoreboard:
+  ffa: "<gray>FFA (solo)"
+  none: "N/A"
+  remaining:
+    lobby: "Esperando inicio"
+    preparing: "Preparando..."
+    finished: "Terminada"
+    paused: "Pausada"
+    pvp: "PvP en {time}"
+    meetup: "Meetup en {time}"
+    border-moving: "Borde cerrándose"
+    border-closed: "Borde cerrado"
+
+ironman:
+  remaining: "<gray>Quedan <green>{left}</green> <gray>jugadores sin recibir daño para el <aqua>Ironman</aqua>."
+  paperman: "<red><bold>💔 PAPERMAN:</bold> <white>{player}</white> <gray>fue el primero en recibir daño. Quedan <green>{left}</green> <gray>para el <aqua>Ironman</aqua>."
+  lost: "<gold>💔 <white>{player}</white> <gray>recibió daño. Quedan <green>{left}</green> <gray>para el <aqua>Ironman</aqua>."
+  ironman: "<aqua><bold>🛡 IRONMAN:</bold> <white>{player}</white> <gray>es el último jugador sin recibir daño."
+
+diamond-limit:
+  kill-reward: "<aqua>💎 +{amount} diamantes por la kill"
+  progress: "<aqua>💎 Diamantes: <white>{mined}/{limit}"
+  reached: "<yellow>[Diamond Limit] Llegaste al límite de <white>{limit}</white> diamantes."
+  blocked: "<red>💎 Ya llegaste al límite de {limit} diamantes"
+
+team-style:
+  title: "<dark_gray>Personalizar equipo"
+  open: "<light_purple><bold>Personalizar equipo"
+  open-lore:
+    - "<gray>Elegí el color, el ícono"
+    - "<gray>y el nombre de tu equipo."
+    - "<yellow>Clic para abrir"
+  staff-hint: "<light_purple>Clic derecho: editar (miembros, estilo, eliminar)"
+  preview-lore:
+    - "<gray>Color: <white>{color}"
+    - "<gray>Ícono: <white>{icon}"
+    - "<gray>Nombre: <white>{name}"
+  colors-header: "<yellow><bold>Colores »"
+  colors-header-lore:
+    - "<gray>Elegí el color del equipo."
+    - "<gray>Los que están en gris ya los usa otro equipo."
+  icons-header: "<yellow><bold>Íconos »"
+  icons-header-lore:
+    - "<gray>Elegí el ícono del equipo."
+    - "<gray>El color se aplica solo al ícono: [★] Jugador"
+  current: "<green>✔ Es el actual"
+  used: "<red>Lo usa otro equipo"
+  click-color: "<yellow>Clic para usar este color"
+  click-icon: "<yellow>Clic para usar este ícono"
+  rename: "<yellow><bold>Cambiar nombre"
+  rename-lore:
+    - "<gray>Nombre actual: <white>{name}"
+    - "<gray>Hasta 16 caracteres."
+    - "<yellow>Clic y escribilo en el chat"
+  rename-prompt: "<yellow>Escribí en el chat el nuevo nombre del equipo (o <white>cancelar</white>):"
+  renamed: "<green>El equipo ahora se llama <white>{name}</white>."
+  random: "<aqua><bold>Al azar"
+  random-lore:
+    - "<gray>Elige un color y un ícono"
+    - "<gray>libres al azar."
+  changed: "<green>Tu equipo ahora es {tag}"
+  disabled: "<red>El host desactivó la personalización de equipos."
+  only-lobby: "<red>Solo se puede personalizar el equipo en el lobby, antes de empezar."
+  bad-color: "<red>Color inválido. Usá un código como <white>#FF5555</white> o un nombre como <white>red</white>, <white>gold</white>, <white>aqua</white>."
+  color-used: "<red>Ese color ya lo usa otro equipo."
+  bad-icon: "<red>Ícono inválido: tiene que ser un solo símbolo, como <white>★</white>."
+  icon-used: "<red>Ese ícono ya lo usa otro equipo."
+  icon-not-allowed: "<red>Ese ícono no está en la lista. Usá <white>/team estilo</white> para ver los disponibles."
+  bad-name: "<red>El nombre tiene que tener entre 1 y 16 caracteres."
+  name-used: "<red>Ya hay un equipo con ese nombre."
+
+kt:
+  header: "<gold><bold>🗡 KT — Top de kills de la partida"
+  line: " {pos} <white>{name}</white> <gray>— <red>{kills}</red> kills"
+  line-dead: " {pos} <gray><st>{name}</st> — <red>{kills}</red> kills"
+  you: "<dark_gray>» <gray>Tus kills: <white>{kills}"
+  empty: "<gray>Todavía nadie hizo kills en esta partida."
+
+discord:
+  no-webhook: "<yellow>Para que se publique solo en tu Discord, poné el webhook del canal: <white>/uhc discord webhook <link></white> <gray>(Discord » Configuración del canal » Integraciones » Webhooks » Copiar URL)"
+  usage-webhook: "<red>Uso: /uhc discord webhook <link> (canal de host) o /uhc discord webhookwins <link> (canal de wins)"
+  webhook-set: "<green>Webhook guardado. Probalo con <white>/uhc discord test</white>."
+  webhook-invalid: "<red>Ese link no parece un webhook de Discord (tiene que empezar con https://discord.com/api/webhooks/)."
+  webhook-sent: "<green>✔ Publicado en Discord <gray>({parts} mensaje/s)."
+  webhook-error: "<red>No se pudo publicar en Discord: <white>{error}"
+  no-result: "<red>Todavía no terminó ninguna partida. Usá esto cuando haya un ganador."
+  win-ready: "<green>Resultados del <white>UHC {number}</white> listos para Discord."
+  win-saved: "<gray>También quedaron en <white>plugins/UHC/discord-win.md</white>. El formato se edita en <white>discord-win-template.md</white>. Para mencionar a alguien de verdad: <white>/uhc discord link <jugador> <id de Discord></white>."
+  usage-link: "<red>Uso: /uhc discord link <jugador> <id de Discord> <gray>(o <white>borrar</white> en vez del id)"
+  usage-number: "<yellow>La próxima partida va a ser el <white>UHC {number}</white>. Para cambiarlo: <white>/uhc discord numero <n></white>"
+  bad-id: "<red>Ese no es un id de Discord: son 17 a 19 números (Discord → clic derecho en el usuario → Copiar ID, con el modo desarrollador activado)."
+  linked: "<green>{player} queda vinculado a <white><@{id}></white> en las plantillas."
+  unlinked: "<gray>{player} ya no está vinculado; las plantillas lo van a mostrar como @{player}."
+  number-set: "<green>La próxima partida va a ser el <white>UHC {number}</white>."
+  bad-number: "<red>Tiene que ser un número, por ejemplo <white>/uhc discord numero 52</white>."
+  ready: "<green>Plantilla para Discord lista <gray>({chars} caracteres)."
+  copy-button: "<aqua><bold>[📋 Clic para copiar la plantilla]</bold></aqua> <gray>y pegala en Discord con Ctrl+V"
+  saved: "<gray>También quedó guardada en <white>plugins/UHC/discord-uhc.md</white>. El formato se edita en <white>discord-template.md</white>."
+  too-long: "<yellow>Ojo: tiene {chars} caracteres y Discord permite 2000 por mensaje (4000 con Nitro). Para acortarla, en discord-template.md cambiá <white>{scenarios}</white> por <white>{scenario-names}</white>."
+  error: "<red>No se pudo armar la plantilla: {error}"
+  word-yes: "Sí"
+  word-no: "No"
+  from-start: "Desde el inicio"
+  tp-center: "TP al centro"
+  blocks-per-second: "bloques/s"
+  border-tp: "Te teletransporta adentro"
+  all-leaves: "(todas las hojas)"
+  closes-at: "cierra a los"
+  closes-border: "cierra con borde"
+  vanilla: "Vanilla (sin scenarios)"
+
+team-admin:
+  delete: "<red><bold>Eliminar equipo</bold>"
+  delete-lore:
+    - "<gray>Disuelve el equipo. En el lobby sus"
+    - "<gray>miembros quedan sin equipo; en partida,"
+    - "<gray>cada uno sigue jugando solo."
+    - ""
+    - "<red>Shift + clic para confirmar"
+  delete-confirm: "<yellow>Para eliminar el equipo hacé <white>Shift + clic</white> en la TNT."
+
+endgame:
+  held: "<gold>🏆 La partida terminó. <gray>Todos se quedan acá para la foto: un admin usa <white>/uhc finalizar</white> para volver al lobby."
+  not-finished: "<red>La partida todavía no terminó."
+  returning: "<green>Volviendo al lobby..."
+
+compass:
+  no-teleport: "<red>La brújula no teletransporta durante la partida."
+
+kits:
+  arena-classic-name: "De práctica (hierro)"
+  selected-arena: "<green>La arena usa el kit <white>{kit}</white>."
+  selected-arena-classic: "<green>La arena usa el kit de práctica de siempre (hierro)."
+  classic-name: "Clásico (scenarios.yml)"
+  menu:
+    current-arena: "<aqua><bold>Kit de la arena: <white>{kit}"
+    current-lore-arena:
+      - "<gray>Lo reciben los jugadores al entrar"
+      - "<gray>a /arena y cada vez que mueren ahí."
+    kit-selected-arena: "<green>✔ Es el kit de la arena"
+    kit-select-arena: "<yellow>Clic: usar en la arena"
+    classic-arena: "<white><bold>Kit de práctica"
+    classic-arena-lore:
+      - "<gray>El de siempre: hierro, espada Filo I,"
+      - "<gray>arco, caña, 3 manzanas doradas."
+      - "<yellow>Clic: usar en la arena"
+    classic-arena-lore-selected:
+      - "<gray>El de siempre: hierro, espada Filo I,"
+      - "<gray>arco, caña, 3 manzanas doradas."
+      - "<green>✔ Es el kit de la arena"
+    target-meetup: "<aqua><bold>Eligiendo: kit del UHC Meetup"
+    target-arena: "<red><bold>Eligiendo: kit de la arena"
+    target-lore:
+      - "<gray>Clic para cambiar entre el kit"
+      - "<gray>del UHC Meetup y el de la arena."
+    new: "<green><bold>Crear kit nuevo"
+    new-lore:
+      - "<gray>Vacía tu inventario (sin la estrella ni"
+      - "<gray>la brújula del lobby) para armar el kit."
+      - "<gray>Después: Guardar mi inventario como kit."
+    finish: "<aqua><bold>Terminar de armar kits"
+    finish-lore:
+      - "<gray>Vacía tu inventario y te devuelve"
+      - "<gray>la estrella y la brújula del lobby."
+    title: "<dark_aqua><bold>Kits del UHC Meetup"
+    current: "<aqua><bold>Kit de la partida: <white>{kit}"
+    current-lore-on:
+      - "<gray>Cada jugador lo recibe al aparecer."
+    current-lore-off:
+      - "<gray>Cada jugador lo recibe al aparecer."
+      - "<red>Ojo: el scenario UHC Meetup está desactivado."
+    kit-name: "<yellow><bold>{kit}"
+    kit-items: "<gray>Ítems: <white>{count}"
+    kit-armor: "<gray>Armadura (casco→botas): <white>{armor}"
+    kit-selected: "<green>✔ Es el kit de esta partida"
+    kit-select: "<yellow>Clic: usar en la partida"
+    kit-actions:
+      - "<gray>Clic derecho: ver el kit"
+      - "<gray>Shift + clic: cargarlo en tu inventario (para editarlo)"
+      - "<gray>Shift + clic derecho: borrar"
+    save: "<green><bold>Guardar mi inventario como kit"
+    save-lore:
+      - "<gray>Armá el kit en tu inventario (barra rápida,"
+      - "<gray>armadura y segunda mano incluidas) y guardalo."
+      - "<gray>Si usás el nombre de un kit que ya existe,"
+      - "<gray>lo reemplaza (así se edita un kit)."
+    classic: "<white><bold>Kit clásico"
+    classic-lore:
+      - "<gray>El kit escrito en scenarios.yml."
+      - "<yellow>Clic: usar en la partida"
+    classic-lore-selected:
+      - "<gray>El kit escrito en scenarios.yml."
+      - "<green>✔ Es el kit de esta partida"
+    help: "<aqua><bold>¿Cómo edito un kit?"
+    help-lore:
+      - "<gray>Nuevo: botón <white>Crear kit nuevo</white>."
+      - "<white>1.</white> <gray>Shift + clic en el kit: se carga"
+      - "<gray>   en tu inventario."
+      - "<white>2.</white> <gray>Cambiá lo que quieras (en creativo"
+      - "<gray>   es más fácil)."
+      - "<white>3.</white> <gray>Guardar mi inventario como kit, con"
+      - "<gray>   el mismo nombre."
+  preview:
+    title: "<dark_aqua>Kit: {kit}"
+    icon: "<yellow><bold>Ícono del kit"
+    icon-lore:
+      - "<gray>Agarrá un ítem en la mano y hacé"
+      - "<gray>clic acá para usarlo de ícono."
+  save-prompt: "<yellow>Escribí el nombre del kit en el chat (letras, números, - y _). <gray>«cancelar» = no guardar"
+  bad-name: "<red>Nombre inválido: usá letras, números, - o _ (hasta 24)."
+  empty-inventory: "<red>Tu inventario está vacío: armá el kit primero."
+  saved: "<green>Kit <white>{kit}</white> guardado."
+  updated: "<green>Kit <white>{kit}</white> actualizado."
+  selected: "<green>Esta partida usa el kit <white>{kit}</white>."
+  selected-classic: "<green>Esta partida usa el kit clásico (scenarios.yml)."
+  loaded: "<green>Cargaste el kit <white>{kit}</white> en tu inventario. <gray>Editalo y guardalo con el mismo nombre."
+  cant-load-playing: "<red>No podés cargar un kit mientras estás jugando."
+  delete-confirm: "<yellow>Para borrar el kit <white>{kit}</white> hacé Shift + clic derecho otra vez."
+  deleted: "<red>Kit <white>{kit}</white> borrado."
+  not-found: "<red>No existe el kit <white>{kit}</white>. <gray>Mirá la lista con /uhc kit lista"
+  icon-changed: "<green>Cambiaste el ícono del kit <white>{kit}</white>."
+  icon-hint: "<yellow>Agarrá en la mano el ítem que querés de ícono y hacé clic de nuevo."
+  list: "<gray>Kits: <white>{kits}"
+  usage: "<gray>Uso: <yellow>/uhc kit <lista|dar|nuevo|guardar|terminar|usar|cargar|borrar|clasico> [nombre]"
+  new-started: "<green>Inventario vacío para armar un kit nuevo. <gray>Poné lo que quieras (en creativo es más fácil) y guardalo con <yellow>/uhc kit guardar <nombre></yellow> o desde <yellow>/uhc kit</yellow>. Al terminar: <yellow>/uhc kit terminar</yellow>"
+  finished: "<gray>Listo: se vació tu inventario y volvieron los ítems del lobby."
+  not-editing: "<red>No estás armando ningún kit."
+  received: "<green>Recibiste el kit <white>{kit}</white>."
+  given: "<green>Kit <white>{kit}</white> entregado a <white>{player}</white> <gray>({count})."
+  everyone: "todos los vivos"
+  usage-give: "<gray>Uso: <yellow>/uhc kit dar <jugador|todos> [kit]</yellow> <gray>(sin kit = el de la partida)"
+
+cobweb-limit:
+  progress: "<gray>🕸 Telarañas: <white>{used}/{limit}"
+  blocked: "<red>🕸 Solo podés llevar {limit} telarañas"
+
+limited-enchants:
+  capped: "<yellow>✦ Encantamientos limitados al nivel máximo de la partida"
+
+banned-enchants:
+  capped: "<yellow>✦ Se quitaron o bajaron encantamientos prohibidos en esta partida"
+
+lunge-nerf:
+  used: "<aqua>➹ Lunge usado: <white>{seconds}s</white> de enfriamiento"
+  cooldown: "<red>➹ Lunge en enfriamiento: <white>{seconds}s"
+
+arena-item:
+  name: "<red><bold>Arena de práctica</bold> <gray>(clic derecho)"
+  lore:
+    - "<gray>Entrá a practicar PvP mientras"
+    - "<gray>empieza la partida. Para salir: <white>/arena</white>"
+
+mace-ban:
+  blocked: "<red>⚒ La maza está prohibida en esta partida"
+
+wind-charge-limit:
+  progress: "<gray>🌀 Cargas de viento: <white>{used}/{limit}"
+  blocked: "<red>🌀 Ya usaste las {limit} cargas de viento"
+
+team-edit:
+  title: "<dark_aqua><bold>Editar equipo: {team}"
+  move-title: "<dark_aqua><bold>Mover a {player}"
+  add-title: "<dark_aqua><bold>Agregar a {team}"
+  header-lore:
+    - "<gray>Clic en un jugador: moverlo a otro equipo."
+    - "<gray>Clic derecho: hacerlo líder."
+  leader: "<gold>★ Líder"
+  online: "<green>Conectado"
+  offline: "<gray>Desconectado"
+  click-move: "<yellow>Clic: mover a otro equipo"
+  click-leader: "<yellow>Clic derecho: hacer líder"
+  leader-set: "<green><white>{player}</white> ahora es el líder del equipo."
+  add: "<green><bold>Agregar jugador"
+  add-lore:
+    - "<gray>Sumá a este equipo a un jugador"
+    - "<gray>conectado (lo saca del suyo)."
+  click-here: "<yellow>Clic: pasarlo a este equipo"
+  new-team: "<green><bold>Equipo nuevo"
+  new-team-lore:
+    - "<gray>Crea un equipo nuevo solo con él."
+  no-team: "<red><bold>Sin equipo"
+  no-team-lore:
+    - "<gray>Lo saca de su equipo (solo en el lobby)."
+  now-in: "Ahora en"
+  without-team: "<gray>Sin equipo"
+  click-add: "<yellow>Clic: agregarlo al equipo"
+  moved: "<green><white>{player}</white> pasó al equipo <white>{team}</white>."
+  removed: "<yellow><white>{player}</white> quedó sin equipo."
+  gone: "<red>Este equipo ya no existe."
+
+no-bookshelves:
+  blocked: "<red>📚 Las bibliotecas están prohibidas en esta partida"
+
+restart:
+  confirm: "<yellow>¿Reiniciar el servidor? Escribí <white>/uhc restart confirm</white> para confirmar."
+  confirm-running: "<red>Hay una partida en curso.</red> <yellow>Si reiniciás se pierde. Para hacerlo igual: <white>/uhc restart confirm</white>"
+  now: "<red><bold>El servidor se reinicia en 3 segundos</bold> <gray>(pedido por {player})."
+
+alerts:
+  state-on: "activadas"
+  state-off: "desactivadas"
+  status-fights: "<gray>Alertas de peleas: <white>{state}"
+  status-xray: "<gray>Alertas de x-ray: <white>{state}"
+  status-team-chat: "<gray>Ver chat de equipos: <white>{state}"
+  team-chat-on: "<gray>Ahora ves el chat de los equipos <green>(activado)</green>."
+  team-chat-off: "<gray>Ya no ves el chat de los equipos <red>(desactivado)</red>."
+  usage: "<gray>Uso: <yellow>/uhc alertas peleas [on|off]"
+  usage-admin: "<gray>Uso: <yellow>/uhc alertas <peleas|chat|todas> [on|off]"
+  fights-on: "<gray>Alertas de peleas <green>activadas</green>."
+  fights-off: "<gray>Alertas de peleas <red>desactivadas</red>."
+  hover-player: "<yellow>Click para ir hacia <white>{player}"
+  hover-fight: "<yellow>Click para ir a <white>{x}, {y}, {z}"
+  tp-usage: "<red>Uso: /uhc tp <x> <y> <z> [mundo]"
+  tp-world: "<red>Ese mundo no existe o no es de la partida."

@@ -1,0 +1,85 @@
+name: UHC
+version: '1.11.0'
+main: com.roccolanciotti.uhc.UHCPlugin
+api-version: '1.21'
+author: Rocco Lanciotti
+description: Partidas UHC completas para Paper 1.21.11
+softdepend: [Chunky, ViaVersion, ViaBackwards, PlaceholderAPI, packetevents, SkinsRestorer]
+
+commands:
+  uhc:
+    description: Panel del host, ayuda y administración de la partida UHC
+    usage: /uhc [subcomando] (/uhc help)
+    aliases: [uhc-staff, uhcs]
+  revive:
+    description: Reincorpora a un jugador eliminado eligiendo inventario y destino
+    usage: /revive <jugador> [inventario|vacio] [muerte|equipo|scatter]
+    permission: uhc.admin
+  world:
+    description: Manejo de los mundos de la partida (igual que /uhc world)
+    usage: /world <create|select|tp|lobby|setlobby>
+    aliases: [uhcworld]
+    permission: uhc.admin
+  config:
+    description: Muestra la configuración de la partida
+    usage: /config
+  scenarios:
+    description: Muestra los scenarios activos
+    usage: /scenarios
+    aliases: [scens]
+  team:
+    description: Equipos (create, invite, accept, leave, disband, modify)
+    usage: /team <create|invite|accept|leave|disband|modify|list>
+    aliases: [equipo]
+  teammsg:
+    description: Manda un mensaje a tu equipo, o cambia el chat por defecto con /teammsg chat [enabled|disabled]
+    usage: /teammsg <mensaje> | /teammsg chat [enabled|disabled]
+    aliases: [tm, teamchat, tc]
+  ti:
+    description: Abre el inventario de equipo (scenario Team Inventory) o mira el de otro jugador si está permitido
+    usage: /ti [jugador]
+    aliases: [teaminv, team_inventory, invequipo]
+  inv:
+    description: Mira el inventario de un compañero o, como espectador, de cualquier jugador vivo (si el host lo permite)
+    usage: /inv <jugador>
+    aliases: [inventory, invsee, verinv]
+  coords:
+    description: Manda tus coordenadas a tu equipo
+    usage: /coords [mensaje]
+    aliases: [tl, teamlocation]
+  stats:
+    description: Estadísticas globales (también con la tecla G de Acciones rápidas)
+    usage: /stats [jugador|top]
+    aliases: [estadisticas, est]
+  c:
+    description: Activa o desactiva el chat de equipo (todo lo que escribas va a tu equipo)
+    usage: /c
+  dis:
+    description: Desencanta el ítem de la mano (no devuelve XP)
+    usage: /dis
+    aliases: [disenchant, desencantar]
+  jugar:
+    description: Entrar a la partida en curso (late scatter) o pedírselo al staff
+    usage: /jugar
+    aliases: [play, ls]
+  espectar:
+    description: Espectar la partida en curso
+    usage: /espectar
+    aliases: [spectate, spec]
+  kt:
+    description: Muestra el top de kills (KT) de la partida
+    usage: /kt [cantidad]
+    aliases: [killtop, topkills, topkill]
+  craft:
+    description: Muestra los crafteos personalizados de la partida
+    usage: /craft [receta|editor]
+    aliases: [crafteos]
+  arena:
+    description: Entra o sale de la arena de práctica pre-UHC en el lobby
+    usage: /arena [join|leave]
+    aliases: [practice]
+
+permissions:
+  uhc.admin:
+    description: Administrador del plugin UHC
+    default: op

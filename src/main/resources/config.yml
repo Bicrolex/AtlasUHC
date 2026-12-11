@@ -1,0 +1,525 @@
+# ============================================================
+#  UHC — configuración general
+#  Autor: Rocco Lanciotti
+#  Convención: todos los tamaños de borde son DIÁMETROS.
+# ============================================================
+
+# Idioma de los mensajes: es | en
+language: es
+
+# Nombre que se muestra en el scoreboard
+server-name: "<red><bold>UHC</bold>"
+
+# Link que se muestra al cancelar una partida
+discord-link: "discord.gg/tuservidor"
+
+# Mundo que funciona como lobby. Si no se usó /uhc setlobby, se aparece en su spawn.
+# El mundo creado por defecto se llama uhc_world (o el elegido con /uhc world select).
+lobby-world: world
+
+world:
+  # Configuración JSON opcional del generador para mundos superplanos (/uhc world create ... flat).
+  # Vacío = preset superplano por defecto de Paper.
+  flat-generator-settings: ""
+
+# Cantidad mínima de jugadores para iniciar
+min-players: 1
+
+# Sonidos de la partida. "sound" usa los nombres de Minecraft (los mismos de /playsound).
+# enabled: false lo desactiva.
+sounds:
+  pvp:
+    enabled: true
+    sound: "block.beacon.activate"
+    volume: 1.0
+    pitch: 1.0
+  meetup:
+    enabled: true
+    sound: "block.beacon.activate"
+    volume: 1.0
+    pitch: 1.0
+  death:
+    enabled: true
+    sound: "block.conduit.deactivate"
+    volume: 1.0
+    pitch: 1.0
+  win:
+    enabled: true
+    sound: "ui.toast.challenge_complete"
+    volume: 1.0
+    pitch: 1.0
+
+scatter:
+  # Distancia mínima entre puntos de scatter de distintos equipos (bloques)
+  min-distance: 100
+  # true = nunca aparecer en agua: siempre sobre bloques sólidos, lejos de océanos y ríos
+  avoid-water: true
+  # Búsquedas de posición segura en paralelo (más = más rápido, más carga)
+  parallel: 4
+  # Intentos máximos por punto antes de relajar la distancia mínima
+  attempts: 40
+
+freeze:
+  # TPS mínimo para liberar a los jugadores y segundos que debe sostenerse
+  min-tps: 19.5
+  stable-seconds: 5
+  # Espera máxima antes de iniciar igual (segundos)
+  max-wait-seconds: 60
+  # Cuenta regresiva final
+  countdown-seconds: 10
+
+# Segundos que se mantiene la pantalla de victoria antes de reiniciar (o de volver al lobby)
+finish-return-seconds: 30
+# Wither que reciben los que no están en la dimensión del meetup cuando vence el plazo
+dimension-deadline:
+  wither-level: 3
+
+# Anuncios de PvP, meetup, cierre del borde y ganador (se editan en el juego con /uhc anuncios)
+announcements:
+  enabled: true
+
+# Cámara lenta al terminar la partida (se activa/desactiva en /config » Partida)
+end-slowmo:
+  seconds: 5
+  # ticks por segundo durante la cámara lenta (20 = normal; 6 ≈ 3 veces más lento)
+  tick-rate: 6
+
+# false (recomendado) = al terminar la partida todos vuelven al lobby y el servidor sigue
+#   encendido; un admin lo reinicia cuando quiera con /uhc restart.
+# true = al terminar, el servidor se reinicia solo.
+# Para que el servidor vuelva a encenderse después de un reinicio hace falta "restart-script"
+# en spigot.yml (por ejemplo ./start.sh) o un panel de hosting que lo reinicie al apagarse.
+restart-after-game: false
+# true = los espectadores pueden ver en primera persona a un jugador (clic izquierdo sobre él)
+spectators-first-person: true
+# true = los espectadores ven en el chat cada golpe entre jugadores ("X atacó a Y con ...")
+spectators-combat-feed: false
+# true = cuando alguien muere, a los espectadores les llega en el chat dónde fue (clic para ir)
+spectators-death-coords: true
+# Ítem en el lobby para entrar a la arena de práctica con clic derecho (si la arena está habilitada)
+arena:
+  lobby-item: true
+  # Kit de la arena (nombre de un kit de /uhc kit). Vacío = kit de práctica de siempre. Se cambia con /arena kit
+  kit: ""
+# Al prender/reiniciar el server la configuración de partida vuelve a los valores predeterminados
+reset-on-restart:
+  enabled: true
+  # también apaga la whitelist (la pone /uhc cancel)
+  whitelist-off: true
+  # también vuelve los ajustes de cada scenario (scenarios.yml » settings) a los del plugin.
+  # OJO: borra lo que hayas cambiado en los scenarios (recompensas, crafteo del Team Revive, kits...)
+  scenario-settings: false
+# Durante la partida la brújula no teletransporta (navegación de WorldEdit para OPs)
+block-compass-teleport: true
+restart-migrated: true
+
+# Tolerancia de reconexión durante el meetup (segundos)
+meetup-reconnect-seconds: 300
+
+cancel:
+  # Al cancelar se expulsa a todos (RF-CANCEL-001). Con false, los admins no se expulsan y van al lobby.
+  kick-admins: true
+
+
+# 1.5.1: alertas de peleas (Battle Siren). Cada jugador las apaga con /uhc alertas peleas off
+alerts:
+  fights-enabled-by-default: true
+  # El staff ve el chat de equipo de todos solo si lo activa con /uhc alertas chat
+  team-chat-enabled-by-default: false
+
+# Mundos de la partida
+world-rules:
+  # Hora al empezar la partida (1000 = mañana). Antes de empezar el tiempo está quieto.
+  start-time: 1000
+  # true = el día y la noche avanzan durante la partida
+  daylight-cycle: true
+  # false = no aparecen phantoms
+  phantoms: false
+  # Segundos de Saturación al empezar (además de la comida llena). 0 = solo comida llena
+  start-saturation-seconds: 10
+  # Qué tan rápido baja el hambre durante la partida. 1.0 = vanilla, 0.5 = la mitad de rápido,
+  # 0 = no baja nunca. Afecta correr, saltar, pelear, minar y regenerar vida.
+  hunger-multiplier: 1.0
+
+# Logros (advancements)
+advancements:
+  # true = cada partida empieza sin logros (se borran al hacer el scatter)
+  reset-each-game: true
+  # false = nadie gana logros durante la partida (los espectadores nunca los ganan)
+  enabled: true
+
+# ------------------------------------------------------------
+#  Estilos de equipo: colores e íconos que se reparten a los equipos.
+#  Los líderes los pueden cambiar con /team estilo (si el host lo permite
+#  en Configuración » Equipos). Colores: #RRGGBB o nombre (red, gold, aqua...).
+# ------------------------------------------------------------
+teams:
+  # Host Menu → Randomizar Equipos. true (Fill) = completa los equipos que ya existen con los que faltan;
+  # false = arma todos los equipos de cero
+  randomize-fill: true
+  # true = se reparten al azar; false = en el orden de las listas
+  random-order: true
+  # false = el color del equipo pinta solo el ícono [★]; los nombres de los jugadores quedan blancos
+  # true = el color pinta también el nombre de los jugadores (como antes)
+  color-name: false
+  # true = en el tabulador el nombre de cada jugador sale con el color de su equipo
+  color-tab: true
+  # true = el nombre sobre la cabeza sale con el color del equipo
+  color-nametag: true
+  # true = en FFA cada jugador también tiene su propio color e ícono (tab y nombre sobre la cabeza)
+  ffa-colors: true
+  # true = en el lobby se sigue en el equipo aunque se salga y vuelva a entrar al server
+  keep-on-quit: true
+  # true = los líderes solo pueden personalizar su equipo en el lobby; false = en cualquier momento
+  customize-only-lobby: false
+  # true = con PermaGlow cada jugador brilla con el color de su equipo (Minecraft también pinta el nombre sobre la cabeza)
+  glow-team-color: true
+  # Colores de Minecraft: así el nombre sobre la cabeza sale exactamente del mismo color que el ícono
+  # (Minecraft solo deja estos 16 colores para el nombre sobre la cabeza y el brillo)
+  colors:
+    - "#FF5555"
+    - "#5555FF"
+    - "#55FF55"
+    - "#FFFF55"
+    - "#FF55FF"
+    - "#55FFFF"
+    - "#FFAA00"
+    - "#AA00AA"
+    - "#00AA00"
+    - "#00AAAA"
+    - "#AA0000"
+    - "#0000AA"
+    - "#FFFFFF"
+    - "#AAAAAA"
+  icons:
+    - "★"
+    - "✦"
+    - "✿"
+    - "❄"
+    - "☀"
+    - "☂"
+    - "☯"
+    - "♠"
+    - "♣"
+    - "♥"
+    - "♦"
+    - "♪"
+    - "⚡"
+    - "⚔"
+    - "☘"
+    - "♛"
+    - "⚑"
+    - "✚"
+    - "☠"
+    - "✈"
+    - "⌛"
+    - "☾"
+    - "❖"
+    - "⚓"
+    - "✪"
+    - "✸"
+    - "☢"
+    - "☣"
+    - "♞"
+    - "✎"
+    - "⚙"
+    - "☄"
+    - "✧"
+    - "♫"
+    - "⚜"
+    - "☮"
+    - "✤"
+    - "❂"
+    - "⌘"
+    - "◆"
+    - "▲"
+    - "●"
+    - "■"
+    - "✖"
+    - "✔"
+    - "☁"
+    - "⚐"
+    - "♜"
+
+# Ítems que se sacan de los cofres de las ancient cities (si ancient-city-nerf está activado).
+# Formato: MATERIAL, o POTION:TIPO para pociones (ej. POTION:REGENERATION).
+loot-nerf:
+  # Ítems extra que se sacan siempre de los cofres de ancient city (las manzanas de Notch, los pantalones
+  # de diamante y las pociones de regeneración se ajustan con su porcentaje en /config » Recursos)
+  ancient-city:
+    - "ENCHANTED_GOLDEN_APPLE"
+    - "DIAMOND_LEGGINGS"
+    - "POTION:REGENERATION"
+
+# Plantilla de Discord (/uhc discord): las frases de la descripción de cada scenario que contengan
+# alguno de estos textos no se copian (son explicaciones para el staff)
+discord:
+  # Webhook del canal donde se publican los anuncios (/uhc discord) y los resultados.
+  # Discord » Configuración del canal » Integraciones » Webhooks » Nuevo webhook » Copiar URL.
+  # También se pone con /uhc discord webhook <link>
+  webhook-url: ""
+  # Webhook de OTRO canal para las wins / resultados (/uhc discord webhookwins <link>).
+  # Vacío = los resultados salen en el mismo canal que los host.
+  wins-webhook-url: ""
+  # Rol a mencionar cuando sale una win (vacío = no menciona a nadie)
+  wins-ping-role: ""
+  # ID de un rol para mencionar en cada anuncio (ej: 123456789012345678), "everyone" o vacío para no mencionar
+  ping-role: ""
+  # true = al terminar la partida se publican los resultados solos
+  auto-results: true
+  # Anuncio (/uhc discord [30m|1h|22:00]). La plantilla está en plugins/UHC/discord-anuncio.md
+  modalidad: "UHC"
+  # Lo que dice el título de arriba del anuncio
+  titulo: "UHC"
+  versions: "1.21.11 - 26.3"
+  # true = el anuncio avisa que la partida es de testeo (el plugin está en pruebas)
+  testeo: true
+  testeo-texto: "> ⚠️ **PARTIDA DE TESTEO** — el plugin está en pruebas, puede haber errores."
+  # Vacío = el bioma real del centro del mapa
+  cero-cero: ""
+  # Si no ponés hora en el comando, "Start En" es dentro de estos minutos
+  start-in-minutes: 15
+  # Zona horaria para "/uhc discord 22:00"
+  timezone: "America/New_York"
+  default-emoji: "✦"
+  # true = debajo de cada scenario sale una pequeña descripción de qué hace
+  scenario-descriptions: true
+  # Emoji de cada scenario en el anuncio (id del scenario: emoji de tu server)
+  emojis:
+    golden-heads: "<:goldenapple:1498129935661797506>"
+    apple-rate: "<:applerate:1521034484294615180>"
+    backpacks: "<:Takooo:1544822809295986778>"
+    cutclean: "<:cutclean:1521042245820747826>"
+    light-anvil: "<:ironblock:1468928198527029394>"
+    banned-enchants: "<:xx:1521034812323004446>"
+    sculk-nerf: "<:LevelXpOrb:1498130305700069377>"
+    death-chest: "<:Checksito:1521034784808239145>"
+    cobweb-limit: "<:AldeanoDuda:1498130828956532787>"
+    timber: "<:Vek:1520921354650779678>"
+    hasty-boys: "<:HasteBoys:1521034906480934983>"
+    no-fall: "⬆️"
+  hide-description-with:
+    - "Opcional"
+    - "Optional"
+    - "/uhc"
+    - "clic derecho"
+    - "right click"
+
+# Plantilla de resultados para Discord (/uhc discord win)
+discord-results:
+  # Número de la próxima partida (UHC 52, 53...). Sube solo al terminar cada partida.
+  # También se cambia con /uhc discord numero <n>
+  uhc-number: 1
+  # Jugadores vinculados a su usuario de Discord para mencionarlos (/uhc discord link <jugador> <id>)
+  users: {}
+
+scoreboard:
+  # true = usa la scoreboard de plugins/UHC/scoreboards.json (lobby, game, game-episode, end)
+  # false = scoreboard clásica (las opciones de abajo)
+  custom: true
+  # Minutos por episodio. 0 = sin episodios (se usa "game"); más de 0 = se usa "game-episode"
+  episode-minutes: 0
+  # Estilo en partida: KILLBOARD (jugadores vivos y kills por jugador y PvE, compacto)
+  # o LINES (usa la lista "game" de abajo)
+  game-style: KILLBOARD
+  # Placeholders: {server} {host} {alive} {players} {time} {border} {phase} {kills} {top1}..{top5}
+  title: "{server} <gray>{host}"
+  lobby:
+    - "<dark_gray><st>                    "
+    - "<white>Jugadores: <green>{players}"
+    - "<white>Host: <gray>{host}"
+    - ""
+    - "<gray>Esperando inicio..."
+    - "<dark_gray><st>                    </st>"
+  game:
+    - "<dark_gray><st>                    "
+    - "<gold>Top kills"
+    - "{top1}"
+    - "{top2}"
+    - "{top3}"
+    - "{top4}"
+    - "{top5}"
+    - ""
+    - "<white>Vivos: <green>{alive}"
+    - "<white>Tiempo: <yellow>{time}"
+    - "<white>Borde: <aqua>{border}"
+    - "<dark_gray><st>                    </st>"
+
+# ------------------------------------------------------------
+#  Reglas PREDETERMINADAS de cada partida.
+#  El host las cambia para la partida actual con /uhc config (GUI) o
+#  /uhc config set; esos cambios no se guardan acá: al terminar la
+#  partida (o al reiniciar) todo vuelve a estos valores. Para guardar
+#  combinaciones de reglas están los presets (presets.yml).
+#  Tiempos: se escriben con unidades, por ejemplo 90s, 20m, 1h30m
+#  (un número solo son minutos). El PvP y el meetup pueden coincidir.
+#  Todos los tiempos se miden en tiempo real (no dependen del TPS).
+#  Valores especiales:
+#   apple-rate / flint-rate: -1 = valor vanilla
+#   late-scatter-time: -1 = hasta que empieza el PvP
+#   nether-close-time / end-close-time: -1 = sin cierre por tiempo
+#   nether-close-border / end-close-border: 0 = sin cierre por borde
+#     (se cierran con lo que llegue primero: el minuto o el borde)
+#   mace-max-*: 0 = encantamiento prohibido en la maza
+#   trades-max-book-level: 0 = sin límite
+#   trades-book-level-limits: "encantamiento:nivel" (también desde la GUI)
+#   potions-disabled-effects: claves de efecto (también desde la GUI)
+#   spectators: NEVER (solo staff) | AFTER_BORDER | ALWAYS
+#   border-jumps: "minutosDespuésDelMeetup:diámetro"
+#   border-teleport: true = quien quede fuera del borde es teletransportado adentro
+#   revive-protection-seconds: duración de Resistencia V + Resistencia al fuego al usar /revive (0 = sin efectos)
+#   game-version: "1.21" .. "1.13" (perfil de reglas por versión de Minecraft)
+# ------------------------------------------------------------
+game:
+  game-version: "1.21"
+  apple-rate: -1.0
+  flint-rate: -1.0
+  # true = el apple rate vale igual para todas las hojas (no solo roble y roble oscuro)
+  apple-all-leaves: false
+  # Porcentaje de la XP normal que dan los bloques de sculk (0 = nada, 100 = normal)
+  sculk-xp-percent: 10
+  # Sacar ítems fuertes de los cofres de las ancient cities (lista en loot-nerf.ancient-city)
+  ancient-city-nerf: true
+  # Con el nerf activado: % de las veces que cada ítem SÍ se queda en el cofre (0 = nunca, 100 = como en vanilla)
+  ancient-gapple-percent: 0
+  ancient-leggings-percent: 0
+  ancient-regen-percent: 0
+  golden-heads: true
+  # La cabeza del muerto queda clavada en una valla de Nether
+  head-pole: true
+  golden-heads-regen-seconds: 8
+  golden-heads-regen-level: 2
+  golden-heads-absorption-points: 8
+  golden-heads-absorption-seconds: 120
+  ender-pearl-damage: 5.0
+  nether: true
+  nether-close-time: -1
+  nether-close-border: 500
+  end: true
+  end-close-time: -1
+  end-close-border: 500
+  # Tamaño inicial del borde del Nether (-1 = 1/8 del overworld). Se achica en la misma proporción.
+  nether-border-initial: -1
+  # Al cerrar el borde del meetup: segundos para ir a la dimensión del meetup antes de recibir Wither (-1 = desactivado)
+  dimension-deadline-seconds: 60
+  # Go to Nether / Go to End: OVERWORLD (normal) | NETHER | END
+  final-dimension: OVERWORLD
+  # Cuándo se lleva a todos a esa dimensión (-1 = al empezar el meetup)
+  final-dimension-time: -1
+  potions: true
+  potions-drinkable: true
+  potions-splash: true
+  potions-lingering: true
+  potions-disabled-effects: []
+  # false = Fuerza II baneada
+  strength-2: true
+  strength-mode: NERF
+  strength-nerf-percent: 50
+  mace: true
+  mace-nerf: true
+  mace-max-density: 2
+  mace-max-breach: 2
+  mace-max-wind-burst: 1
+  mace-max-smite: 5
+  mace-max-bane-of-arthropods: 5
+  mace-max-fire-aspect: 2
+  natural-regen: false
+  pvp-time: 30m
+  meetup-time: 1h
+  meetup-mode: GRADUAL
+  border-initial: 4000
+  border-final: 100
+  border-center-x: 0
+  border-center-z: 0
+  border-speed: 1.0
+  border-damage: 0.2
+  border-jumps:
+    - "0:1000"
+    - "5:500"
+    - "10:250"
+    - "15:100"
+  border-teleport: false
+  final-heal: true
+  final-heal-time: 30m
+  notch-apples: false
+  trades: true
+  trades-price-increase: 0
+  trades-max-book-level: 0
+  trades-book-level-limits: []
+  trades-halved-exp: false
+  team-mode: FFA
+  team-size: 2
+  friendly-fire: false
+  # Los líderes pueden elegir color, ícono y nombre de su equipo (/team estilo)
+  team-customization: true
+  # Ver inventario/mochila de compañeros (/inv, /bp <jugador>) y que los espectadores vean inventarios
+  team-inventory-view: false
+  spectator-inventory-view: true
+  late-scatter-time: -1
+  combat-log-seconds: 15
+  combat-log-npc: true
+  revive-protection-seconds: 90
+  anti-dig-down: true
+  dig-down-max: 3
+  arena-enabled: true
+  spectators: ALWAYS
+  spectator-chat-isolated: true
+  # 1.5.1: quien entra con la partida en curso y no juega pasa directo a espectador
+  spectators-auto-join: true
+  # 1.5.1: porcentaje del mobcap vanilla en los mundos de la partida (100 = vanilla, 0 = sin spawn natural)
+  mob-cap-percent: 50
+  # 1.5.1: false = no aparecen mobs hostiles (los de scenarios y comandos sí)
+  hostile-mobs: true
+  developer-mode: false
+  # Barra de arriba de la pantalla (bossbar) con el tiempo de la partida
+  # false = se quita la locator bar (la barra que muestra dónde están otros jugadores) en todos los mundos
+  locator-bar: true
+  # false = al terminar todos se quedan donde están (para la foto) hasta que un admin use /uhc finalizar
+  auto-return-after-game: true
+  end-slowmo: true
+  hud-bossbar: false
+  # Barra de acción con el tiempo para el PvP/meetup (ya se ve en la scoreboard)
+  hud-actionbar: false
+  # Anunciar en el chat al Paperman (primer daño) y al Ironman (último sin daño)
+  ironman: true
+
+recipes:
+  # true = la sandía brillante se hace con 8 lingotes de oro (no pepitas), como en UHC clásico.
+  # También se cambia en el juego: /craft, clic derecho en la sandía.
+  glistering-melon-ingots: true
+
+custom-recipes:
+  # Interruptor general de los crafteos custom (cada receta además se prende o apaga sola).
+  # También en el juego: menú de crafteos custom, botón verde/gris.
+  enabled: true
+
+# Skin de la Golden Head: el hash de textures.minecraft.net o el "Value" en base64 (minecraft-heads.com)
+golden-heads:
+  texture: "1e5bf6036386b2eb00fc2e635e575b74e2b5a0c69cbb53691aedfdb6a0c36009"
+
+# Espectadores (que no son staff): true = no ven las coordenadas en el F3
+spectators:
+  hide-coords: true
+
+# Mensajes de entrada / salida del server en el chat ([+] / [-])
+join-quit-messages:
+  enabled: true
+
+disenchant:
+  # /dis: saca los encantamientos del ítem en la mano (no devuelve XP)
+  enabled: true
+  # Solo durante la partida (en el lobby no se puede)
+  only-in-game: true
+
+# true = si quedan dos equipos vivos, el que se desconecta queda eliminado (como antes).
+# false = se desconecta normal y puede volver.
+eliminate-on-quit-last-two-teams: false
+
+# Skin del disfraz del scenario Anonymous (todos iguales: skin negra con un "?" en la cara).
+# Para usar la skin exacta: subí anonimo.png a https://mineskin.org, y copiá acá
+# el "Value" y la "Signature" que te da (sección "Texture Data").
+# Si los dejás vacíos, se usa la skin de la cuenta skin-account (MHF_Question = el "?" de Mojang).
+anonymous:
+  skin-account: "MHF_Question"
+  skin-value: ""
+  skin-signature: ""

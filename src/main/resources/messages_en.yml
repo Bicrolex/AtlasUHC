@@ -1,0 +1,2752 @@
+# ============================================================
+#  UHC — English messages
+#  Format: MiniMessage (<red>, <bold>, <#ff8800>...) and legacy
+#  & codes (&a, &l, &#ff8800). Both can be mixed.
+# ============================================================
+
+# File version: if the plugin ships a newer one, it replaces this file and keeps a .bak copy
+messages-version: 64
+
+prefix: "<gradient:#FEE679:#E5BF18>UHC ➣</gradient> "
+
+no-permission: "<red>You don't have permission to do that."
+no-permission-help: "<red>You don't have permission for that. Your commands: <yellow>/uhc help</yellow>."
+player-not-found: "<red>Player not found."
+player-only: "<red>This command can only be used in game."
+unknown-subcommand: "<red>Unknown subcommand. Use <yellow>/uhc help</yellow> for help."
+
+# ---- help --------------------------------------------------
+# {id}, {name} and {desc} in section-line. Lines accept MiniMessage <click:...>.
+help:
+  title: "<gold><bold>UHC — help</bold> <gray>(click a section · /uhc opens the host panel)"
+  section-line: "<click:run_command:'/uhc help {id}'><hover:show_text:'<gray>Show the commands'><yellow>» {name}</yellow></hover></click> <gray>{desc}"
+  section-title: "<gold><bold>UHC — {name}</bold> <gray>(click a command to type it)"
+  footer: "<dark_gray>Also: /uhc help <game|rules|world|players|staff>"
+  sections:
+    partida:
+      name: "Game"
+      desc: "start, pause, cancel and timers"
+      lines:
+        - "<click:suggest_command:'/uhc'><yellow>/uhc</yellow></click> <gray>opens the host panel (everything one click away)"
+        - "<click:suggest_command:'/uhc host '><yellow>/uhc host <player></yellow></click> <gray>assign the host"
+        - "<click:suggest_command:'/uhc start'><yellow>/uhc start</yellow></click> <gray>validate, build teams and scatter"
+        - "<click:suggest_command:'/uhc forcestart'><yellow>/uhc forcestart</yellow></click> <gray>release the freeze without waiting for TPS"
+        - "<click:suggest_command:'/uhc pause'><yellow>/uhc pause</yellow></click> <gray>| <click:suggest_command:'/uhc resume'><yellow>resume</yellow></click> <gray>| <click:suggest_command:'/uhc cancel'><yellow>cancel</yellow></click> <gray>pause, resume or cancel"
+        - "<click:suggest_command:'/uhc pvp '><yellow>/uhc pvp <time></yellow></click> <gray>| <click:suggest_command:'/uhc meetup '><yellow>meetup <time></yellow></click> <gray>change PvP or meetup (90s, 20m, 1h30m)"
+        - "<click:suggest_command:'/uhc status'><yellow>/uhc status</yellow></click> <gray>game status"
+        - "<click:suggest_command:'/uhc finalizar'><yellow>/uhc finalizar</yellow></click> <gray>after the game, sends everyone back to the lobby (when auto return is off)"
+        - "<click:suggest_command:'/uhc anuncios'><yellow>/uhc anuncios</yellow></click> <gray>edit or disable PvP, meetup, border and winner announcements"
+        - "<click:suggest_command:'/uhc kit'><yellow>/uhc kit</yellow></click> <gray>UHC Meetup kits: <click:suggest_command:'/uhc kit guardar '><yellow>guardar <name></yellow></click> <gray>(your inventory) · <yellow>dar <player></yellow> · <yellow>nuevo</yellow> · <yellow>usar</yellow> · <yellow>cargar</yellow> · <yellow>borrar</yellow> · <yellow>lista</yellow>"
+    reglas:
+      name: "Rules"
+      desc: "settings, scenarios and presets"
+      lines:
+        - "<click:suggest_command:'/uhc config'><yellow>/uhc config</yellow></click> <gray>rules GUI by category (applies to this game)"
+        - "<click:suggest_command:'/uhc config set '><yellow>/uhc config set <key> <value></yellow></click> <gray>change a rule (also get and list)"
+        - "<click:suggest_command:'/uhc config reset'><yellow>/uhc config reset</yellow></click> <gray>back to the default values (in the lobby)"
+        - "<click:suggest_command:'/uhc scenario '><yellow>/uhc scenario [id] [on|off]</yellow></click> <gray>GUI or toggle (list: all)"
+        - "<click:suggest_command:'/uhc preset '><yellow>/uhc preset <list|load|save|delete> [name]</yellow></click> <gray>saved settings"
+    mundo:
+      name: "World"
+      desc: "create or select the world, travel and the lobby"
+      lines:
+        - "<click:suggest_command:'/uhc world create '><yellow>/uhc world create [seed|random] [true|false] [normal|flat|amplified]</yellow></click> <gray>creates and pregenerates uhc_world"
+        - "<click:suggest_command:'/uhc world select '><yellow>/uhc world select <name></yellow></click> <gray>selects an existing world from the server folder"
+        - "<click:suggest_command:'/uhc world tp '><yellow>/uhc world tp <lobby|uhc|nether|end></yellow></click> <gray>travel to another world"
+        - "<click:suggest_command:'/uhc world lobby '><yellow>/uhc world lobby <overworld|nether|end></yellow></click> <gray>go build the lobby in another dimension"
+        - "<click:suggest_command:'/uhc world setlobby'><yellow>/uhc world setlobby</yellow></click> <gray>sets the lobby point where you stand"
+    jugadores:
+      name: "Players"
+      desc: "revive, teams and whitelist"
+      lines:
+        - "<click:suggest_command:'/revive '><yellow>/revive <player> [inventory|empty] [death|team|scatter]</yellow></click> <gray>revive an eliminated player choosing destination"
+        - "<click:suggest_command:'/uhc ls '><yellow>/uhc ls <player> [teammate]</yellow></click> <gray>manual late scatter (even when joining is closed)"
+        - "<click:suggest_command:'/arena set '><yellow>/arena set <x1> <z1> <x2> <z2></yellow></click> <gray>| <yellow>/arena pos1</yellow> · <yellow>pos2</yellow> <gray>arena zone (building allowed there)"
+        - "<click:suggest_command:'/arena kit '><yellow>/arena kit [name|clasico]</yellow></click> <gray>arena kit (no name opens the kits menu)"
+        - "<click:suggest_command:'/team randomize'><yellow>/team randomize</yellow></click> <gray>shuffle the teams in the lobby (also /uhc team randomize)"
+        - "<click:suggest_command:'/uhc team list'><yellow>/uhc team list</yellow></click> <gray>list teams with their color and symbol"
+        - "<click:suggest_command:'/team juntar '><yellow>/team juntar <p1> <p2>...</yellow></click> <gray>build a team with those players (also mid-game)"
+        - "<click:suggest_command:'/team mover '><yellow>/team mover <player> <team|player></yellow></click> <gray>move a player to another team"
+        - "<click:suggest_command:'/team eliminar '><yellow>/team eliminar <team|player></yellow></click> <gray>delete a team (mid-game its members play solo)"
+        - "<click:suggest_command:'/uhc whitelist '><yellow>/uhc whitelist <on|off></yellow></click> <gray>open or close access"
+    staff:
+      name: "Staff"
+      desc: "vanish, spectate, inventories, x-ray and reload"
+      lines:
+        - "<click:suggest_command:'/uhc vanish'><yellow>/uhc vanish</yellow></click> <gray>| <click:suggest_command:'/uhc spectate'><yellow>spectate</yellow></click> <gray>invisible mode | spectator"
+        - "<click:suggest_command:'/uhc invsee '><yellow>/uhc invsee <player></yellow></click> <gray>| <click:suggest_command:'/uhc tp '><yellow>tp <player></yellow></click> <gray>view inventory | go to a player"
+        - "<click:suggest_command:'/uhc alertas'><yellow>/uhc alertas</yellow></click> <gray>elegir alertas (peleas, chat de equipos)"
+        - "<gray>Click an x-ray or fight alert: <yellow>go there</yellow> · <click:suggest_command:'/uhc tp '><yellow>/uhc tp <x> <y> <z> [world]</yellow></click>"
+        - "<click:suggest_command:'/uhc discord'><yellow>/uhc discord</yellow></click> <gray>UHC template to copy and paste in Discord"
+        - "<click:suggest_command:'/uhc discord win'><yellow>/uhc discord win</yellow></click> <gray>last game results for Discord"
+        - "<click:suggest_command:'/uhc discord link '><yellow>/uhc discord link <player> <id></yellow></click> <gray>| <click:suggest_command:'/uhc discord numero '><yellow>numero <n></yellow></click> <gray>mentions and UHC number"
+        - "<click:suggest_command:'/uhc restart'><yellow>/uhc restart</yellow></click> <gray>restarts the server (asks for confirmation)"
+        - "<click:suggest_command:'/uhc reload'><yellow>/uhc reload</yellow></click> <gray>reload config, messages and presets (the rules in use stay)"
+  player:
+    - "<gold><bold>UHC — commands"
+    - "<yellow>Lobby star <gray>scenarios, rules and joining or spectating a game"
+    - "<click:suggest_command:'/config'><yellow>/config</yellow></click> <gray>| <click:suggest_command:'/scenarios'><yellow>/scenarios</yellow></click> <gray>rules and scenarios of the game"
+    - "<click:suggest_command:'/team '><yellow>/team <create|invite|accept|leave|list></yellow></click> <gray>chosen teams (CHOSEN mode)"
+    - "<click:suggest_command:'/team estilo'><yellow>/team estilo</yellow></click> <gray>| <yellow>color <color></yellow> | <yellow>icono <icon></yellow> | <yellow>nombre <name></yellow> <gray>customize your team (leader)"
+    - "<click:suggest_command:'/teammsg chat'><yellow>/teammsg chat</yellow></click> <gray>switch your chat between team and global (a leading ! sends to global)"
+    - "<click:suggest_command:'/teammsg '><yellow>/teammsg <message></yellow></click> <gray>(or /tc)</gray> <gray>one message to your team"
+    - "<click:suggest_command:'/ti'><yellow>/ti</yellow></click> <gray>team inventory (Team Inventory) · <click:suggest_command:'/inv '><yellow>/inv <player></yellow></click> <gray>view inventories if the host allows it"
+    - "<click:suggest_command:'/kt'><yellow>/kt</yellow></click> <gray>game top kills (KT)"
+    - "<click:suggest_command:'/uhc alertas fights'><yellow>/uhc alertas fights</yellow></click> <gray>turn fight alerts (Battle Siren) on or off"
+
+usage:
+  ls: "<red>Usage: /uhc ls <player> [teammate]</red> <gray>(puts the player in the game; with a teammate, into their team)"
+  world-lobby: "<red>Usage: /uhc world lobby <overworld|nether|end>"
+  team-group: "<red>Usage: /team juntar <player1> <player2> [player3...]"
+  team-move: "<red>Usage: /team mover <player> <team|player of the team>"
+  inv: "<red>Usage: /inv <player>"
+  world: "<red>Usage: /uhc world <create [seed|random] [true|false] [normal|flat|amplified] | select <name> | tp <target> | lobby <overworld|nether|end> | setlobby>"
+  world-select: "<red>Usage: /uhc world select <world_name>"
+  scenario: "<red>Usage: /uhc scenario <id> [on|off]"
+  xray: "<red>Usage: /uhc xray <on|off>"
+  config-set: "<red>Usage: /uhc config set <key> <value> <gray>(keys: /uhc config list)"
+  team: "<red>Usage: /team <create|invite|accept|leave|list|estilo|color|icono|nombre|eliminar>"
+  tc: "<red>Usage: /tc <message>"
+  c: "<red>Usage: /teammsg chat [enabled|disabled]"
+  timer: "<red>Usage: /uhc {event} <time> <gray>(e.g. 90s, 20m, 1h30m; a bare number means minutes)"
+  goto: "<red>Usage: /uhc world tp <lobby|uhc|nether|end|world>"
+  craft: "<red>Usage: /craft [recipe]"
+  preset: "<red>Usage: /uhc preset <list|load|save|delete> <name>"
+  revive: "<red>Usage: /revive <player> [inventory|empty] [death|team|scatter]"
+
+world:
+  busy: "<red>A world is already being created or prepared. Wait for it to finish."
+  game-running: "<red>A world can't be created or changed while a game is running."
+  creating: "<yellow>Creating world <white>{name}</white> with seed <white>{seed}</white> ({type})..."
+  stage-dimensions: "<gray>Overworld ready. Creating Nether and End..."
+  stage-pregen: "<gray>Dimensions ready. Pregenerating with Chunky (this can take several minutes)..."
+  progress: "<gray>Pregeneration: <white>{percent}%"
+  ready: "<green>World <white>{name}</white> is ready to play."
+  failed-create: "<red>The world could not be created. Check the console."
+  chunky-missing: "<red>Chunky is not installed. Install it to pregenerate; the world is not ready."
+  chunky-refused: "<red>Chunky refused the pregeneration task (is another one running?)."
+  chunky-error: "<red>Error talking to Chunky. Check the console."
+  replacing: "<gray>Deleting the previous uhc_world..."
+  unload-failed: "<red>The previous world could not be unloaded (is someone still inside?). Check the console."
+  delete-failed: "<red>The previous uhc_world folder could not be deleted. Check the console and file permissions."
+  need-lobby: "<red>The lobby must exist before creating or selecting the world: world <white>{world}</white> was not found (lobby-world in config.yml)."
+  not-created: "<red>The game world is not loaded yet."
+  invalid-type: "<red>Invalid world type. Use: normal, flat or amplified."
+  flat-warning: "<yellow>Warning: a superflat (FLAT) world has limited terrain generation and may impact UHC gameplay."
+  select-invalid-name: "<red>Invalid world name: use only letters, numbers, - or _."
+  select-reserved: "<red>You cannot select the lobby world or a sub-dimension (_nether or _the_end)."
+  select-is-lobby: "<red>You cannot select the lobby world as the UHC game world."
+  select-not-found: "<red>No valid world folder with level.dat was found for <white>{world}</white>."
+  select-already-used: "<red>World <white>{world}</white> was already used in a previous game and contains modified data."
+  select-missing-nether: "<red>World <white>{world}</white> is missing an associated valid Nether dimension (<white>{world}_nether</white>)."
+  select-missing-end: "<red>World <white>{world}</white> is missing an associated valid The End dimension (<white>{world}_the_end</white>)."
+  select-newer-version: "<red>World <white>{world}</white> was generated in a newer Minecraft version ({version}) and cannot be safely loaded."
+  select-older-version: "<yellow>Warning: world <white>{world}</white> was generated in an older Minecraft version. It will be upgraded upon loading."
+  select-version-mismatch: "<yellow>Warning: world <white>{world}</white> has DataVersion {data_version}, older than profile {profile} (>= {min_dv})."
+  selecting: "<yellow>Loading and preparing selected world <white>{name}</white>..."
+  selected-ready: "<green>Existing world <white>{name}</white> was selected and pregenerated successfully."
+
+lobby:
+  dimension-arrived: "<green>You're in the {dimension} ({world}). Build the lobby and stand where players should appear: <white>/uhc world setlobby"
+  dimension-failed: "<red>Couldn't open the {dimension} for the lobby."
+  set: "<green>Lobby saved at your position."
+  not-set: "<red>The lobby world was not found. Check <yellow>lobby-world</yellow> in config.yml or use <yellow>/uhc world setlobby</yellow>."
+  not-in-uhc-world: "<red>The lobby can't be in the game world."
+
+host:
+  assigned: "<gold>{player}</gold> <yellow>is the game host."
+
+validate:
+  header: "<red>Can't start: <white>{count}</white> problem(s) found."
+  no-host: "<red>No host assigned (/uhc host <player>)."
+  no-lobby: "<red>The lobby world does not exist (lobby-world in config.yml, or /uhc world setlobby)."
+  world-not-ready: "<red>The world is not ready (/uhc world create or /uhc world select and wait for pregeneration)."
+  world-used: "<red>This world was already used. Create a new one with /uhc world create or select another with /uhc world select."
+  not-enough-players: "<red>At least {min} players are needed."
+  pvp-after-meetup: "<red>PvP can't start after the meetup (they can be at the same time)."
+  heal-after-meetup: "<red>The final heal must happen before or at the same time as the meetup."
+  late-after-meetup: "<red>The late scatter limit can't be after the meetup."
+  border-final-bigger: "<red>The final border can't be bigger than the initial one."
+  jumps-empty: "<red>Jump mode needs at least one stage in border-jumps."
+  jumps-format: "<red>Invalid border-jumps format (use minutes:diameter, e.g. 5:500)."
+  jumps-order: "<red>Stage {jump} is bigger than the previous one or has negative minutes."
+  unknown-effect: "<red>Unknown potion effect in potions-disabled-effects: {effect}"
+  book-limit-format: "<red>Invalid book limit: {value} (use enchantment:level, e.g. sharpness:2)."
+  team-size: "<red>Team size must be at least 2."
+  dragonrush-needs-end: "<red>DragonRush needs the End enabled."
+  team-revive-needs-teams: "<red>The Team Revive scenario requires team mode (cannot be used in FFA)."
+  teamrevive-needs-teams: "<red>The Team Revive scenario requires team mode (cannot be used in FFA)."
+  teamrevive-invalid-recipe: "<red>The configured Team Revive recipe is invalid. Check scenarios.yml."
+  chicken-fight-needs-teams: "<red>The Chicken Fight scenario requires team mode (cannot be used in FFA)."
+  chickenfight-needs-teams: "<red>The Chicken Fight scenario requires team mode (cannot be used in FFA)."
+  armored-mobs-conflict: "<red>Armored Mobs and Armored Mobs+ are mutually exclusive."
+  armoredmobs-conflict: "<red>Armored Mobs and Armored Mobs+ are mutually exclusive: only one can be active."
+  armoredmobsplus-version: "<red>Armored Mobs+ requires game version 1.16 or higher (requires Netherite)."
+  invalid-game-version: "<red>Invalid game version: {version}."
+  graverobbers-incompatible: "<red>Preamblee's Grave Robbers and Skyblock Grave Robbers cannot be active at the same time."
+  lafs-needs-ffa: "<red>The Love at First Sight scenario requires FFA game mode."
+  lafs-team-size: "<red>The Love at First Sight scenario requires team size to be at least 2."
+
+game:
+  already-running: "<red>A game is already running."
+  not-running: "<red>No game is running."
+  scattering: "<yellow>Scattering <white>{count}</white> players..."
+  frozen: "<yellow>Scatter done. Waiting for the server to stabilize..."
+  force-queued: "<yellow>The forced start will apply when the scatter ends."
+  force-invalid: "<red>The start can only be forced during the freeze."
+  started: "<green><bold>The game has started!</bold> <gray>PvP in <white>{pvp}</white>."
+  paused: "<yellow><bold>Game paused.</bold> <gray>Nobody can move."
+  resumed: "<green><bold>Game resumed.</bold>"
+  pause-invalid: "<red>Only a running, unpaused game can be paused."
+  resume-invalid: "<red>The game is not paused."
+  cancelled: "<red><bold>The game was cancelled.</bold>"
+  cancel-kick: "<red><bold>Game cancelled</bold>\n<gray>Details on Discord: <white>{discord}"
+  restart-soon: "<gray>The server restarts in <white>{seconds}</white> seconds for the next game."
+  restarting: "<yellow><bold>Restarting the server...</bold> <gray>The next game starts with the default settings."
+
+freeze:
+  waiting: "<yellow>Waiting for stable TPS... <white>{tps}"
+  timeout: "<gray>The server didn't stabilize in time: starting anyway."
+
+title:
+  countdown: "<gold><bold>{seconds}"
+  go: "<red>UHC Started!"
+  go-sub: "<aqua>Gather resources to be able to fight."
+  winner: "<gold><bold>VICTORY!"
+  winner-sub: "<yellow>{players}"
+  winner-sub-team: "<yellow>{team}: <white>{players}"
+  no-winner: "<gray>No winner"
+  dragon-wins: "<dark_purple><bold>The dragon wins"
+
+announce-title:
+  pvp: "<red>PvP ON"
+  pvp-sub: "<aqua>Killing and robbing players is legal now"
+  meetup: "<red>MEETUP!"
+  meetup-sub: "<gold>The border starts closing"
+  border-closed: "<red>The border has closed!"
+  border-closed-sub: "<gold>Go to the meetup dimension"
+
+announce-menu:
+  title: "<dark_purple><bold>Game announcements"
+  edit-title: "<dark_purple><bold>Announcement: {event}"
+  state-on: "<green>On"
+  state-off: "<red>Off"
+  master: "<gold><bold>All announcements: {state}"
+  master-lore:
+    - "<gray>Turns all announcements below"
+    - "<gray>on or off at once (chat and titles)."
+  event:
+    pvp: "PvP"
+    meetup: "Meetup"
+    border-closed: "Border closed"
+    win: "Winner"
+  event-name: "<yellow><bold>{event}"
+  event-desc:
+    pvp:
+      - "<gray>When PvP is enabled."
+    meetup:
+      - "<gray>When the meetup starts."
+    border-closed:
+      - "<gray>When the meetup border"
+      - "<gray>finishes closing."
+    win:
+      - "<gray>When the game ends:"
+      - "<gray>shows the winners on screen."
+  chat-state: "<gray>Chat: {state}"
+  title-state: "<gray>Title on screen: {state}"
+  click-edit: "<yellow>Click to edit"
+  toggle-chat: "<yellow>Chat message: {state}"
+  toggle-title: "<yellow>Title on screen: {state}"
+  toggle-lore:
+    - "<gray>Click to turn on or off."
+  edit-chat: "<yellow>Edit chat message"
+  edit-title-text: "<yellow>Edit title"
+  edit-subtitle: "<yellow>Edit subtitle"
+  current: "<gray>Now:"
+  is-default: "<dark_gray>(default text)"
+  is-custom: "<aqua>(custom text)"
+  edit-lore:
+    - "<yellow>Click: type a new text"
+    - "<yellow>Shift + click: back to default"
+  seconds: "<yellow>Title duration: <white>{seconds}s"
+  seconds-lore:
+    - "<gray>Click: +1 s · Right click: -1 s"
+  preview: "<light_purple><bold>Preview"
+  preview-lore:
+    - "<gray>Shows the announcement only to you."
+  reset: "<red><bold>Reset everything to default"
+  reset-lore:
+    - "<gray>Clears the texts and settings of this announcement."
+    - "<red>Shift + click to confirm"
+  placeholders: "<aqua><bold>Placeholders"
+  placeholders-win:
+    - "<white>{winner}</white> <gray>winning team or player"
+    - "<white>{team}</white> <gray>team name"
+    - "<white>{players}</white> <gray>players who won"
+    - "<white>{kills}</white> <gray>winner's kills"
+  prompt: "<yellow>Type the text in chat (MiniMessage colors work, e.g. <white>\\<gold>Hello!</white>). <gray>«empty» = no text · «cancel» = keep it"
+  saved: "<green>Announcement saved."
+
+announce:
+  pvp-soon: "<yellow>PvP enables in <white>{minutes}</white> minute(s)."
+  pvp-enabled: "<red><bold>PvP is now enabled!"
+  meetup-soon: "<yellow>Meetup starts in <white>{minutes}</white> minute(s)."
+  meetup: "<gold><bold>Meetup has started!"
+  final-heal: "<light_purple><bold>Final heal!</bold> <gray>Everyone was healed."
+  late-closed: "<gray>Late joining is now closed."
+  teleported-center: "<gold>All players were teleported to the center."
+
+border:
+  teleported: "<aqua>You were outside the border and got teleported inside."
+  shrinking: "<yellow>The border shrinks to <white>{size}</white> blocks over <white>{time}</white>."
+  jumped: "<yellow>The border shrank to <white>{size}</white> blocks."
+  closed: "<gold>The border reached its final size."
+
+dimension:
+  deadline-start: "<red><bold>The border closed!</bold> <yellow>You have <white>{seconds}</white> seconds to go to the <white>{dimension}</white> or you'll get Wither."
+  deadline-countdown: "<red>⚠ Go to the <white>{dimension}</white>: <white>{seconds}s</white> before Wither"
+  deadline-wither: "<dark_red>☠ Wither until you go back to the <white>{dimension}</white>"
+  deadline-over: "<dark_red><bold>Time's up:</bold> <red>anyone not in the <white>{dimension}</white> gets Wither."
+  name:
+    overworld: "Overworld"
+    nether: "Nether"
+    end: "End"
+  final-missing: "<red>Couldn't move players: that dimension doesn't exist or is disabled."
+  final-moving: "<gold><bold>Go to {dimension}!</bold> <yellow>Every alive player is taken to the {dimension}."
+  final-arrived: "<yellow>You reached the final dimension. The game ends here!"
+  final-no-exit: "<red>You can't leave: the game ends in this dimension."
+  nether-closed: "<red>The Nether is now closed."
+  end-closed: "<red>The End is now closed."
+  evacuated: "<yellow>The dimension closed and you were sent to the Overworld."
+  nether-unavailable: "<red>The Nether is not available."
+  end-unavailable: "<red>The End is not available."
+  end-before-pvp: "<red>The End opens when PvP starts."
+
+timer:
+  pvp-name: "PvP"
+  meetup-name: "meetup"
+  current: "<gray>PvP: <white>{pvp}</white> · Meetup: <white>{meetup}"
+  invalid: "<red>Invalid time. Examples: 90s, 20m, 1h30m (a bare number means minutes, max 24h)."
+  order: "<red>PvP can't start after the meetup (they can be at the same time)."
+  set: "<green>{event} for this game: <white>{time}"
+  pvp-changed: "<yellow>The host changed PvP: it starts at <white>{time}</white> of game time <gray>({left} left)."
+  meetup-changed: "<yellow>The host changed the meetup: it starts at <white>{time}</white> of game time <gray>({left} left)."
+
+goto:
+  done: "<gray>You were teleported to <white>{world}</white>."
+  alive: "<red>You are alive in the game: you can't change worlds."
+  unknown: "<red>Unknown world: {world}"
+  no-uhc-world: "<red>The game world doesn't exist yet. Create it with /uhc world create."
+
+timebomb:
+  title: "{player}'s TimeBomb"
+  hologram: "<gold>{player} <gray>· <red><bold>{seconds}s"
+  exploded: "<red>{player}'s chest exploded."
+
+deathchest:
+  title: "{player}'s chest"
+
+dragonrush:
+  portal: "<dark_purple>There is an End portal at 0, 0 missing <white>{missing}</white> eyes of ender."
+
+player:
+  disconnected: "<gray>{player} disconnected."
+  reconnected: "<gray>{player} is back in the game."
+
+elimination:
+  remaining: "<gray><white>{alive}</white> players remain."
+  combat-log: "<red>{player} logged out in combat and was eliminated."
+  disconnect: "<red>{player} disconnected with two teams left and was eliminated."
+  timeout: "<red>{player} didn't come back in time and was eliminated."
+  you-are-out: "<gray>You were eliminated from this game. You can play the next one."
+  spectating: "<gray>You are now spectating the game."
+  spectating-limited: "<gray>You are now spectating the game. <dark_gray>(no inventories or coordinates; only spectators read your chat)"
+
+spectate:
+  death-coords: "<dark_gray>☠ <gray>{player} died at <white>{x}, {y}, {z}</white> <dark_gray>({world})</dark_gray> <yellow>[go]"
+  available: "<gray>A game is running: you can spectate it with the star."
+  not-allowed: "<red>The host doesn't allow spectators in this game (or not yet: wait until the border closes)."
+  revoked: "<gray>The host changed the spectator rule: you were sent back to the lobby."
+  no-inventories: "<red>Spectators can't open inventories or chests."
+  no-first-person: "<red>Spectators can't enter a player's view."
+
+revive:
+  items-returned: "<yellow>{player} was revived with their items: {amount} of their items were removed from you to avoid duplicates."
+  not-playing: "<red>Players can only be revived while the game is being played."
+  not-participant: "<red>{player} is not taking part in this game."
+  alive: "<red>{player} is alive."
+  in-progress: "<red>{player} is already being revived."
+  fallback-team-scatter: "<yellow>{player} has no living online teammates: using late scatter."
+  fallback-death: "<yellow>{player}'s death location is no longer safe or open: relocating to a safe surface."
+  mode-inventory: "with their inventory"
+  mode-empty: "without inventory"
+  dest-death: "at their death location"
+  dest-team: "with their team"
+  dest-scatter: "via late scatter"
+  done: "<green><bold>{player} was revived</bold> <gray>({mode}, {dest}).{protection}"
+  protection: " They have Resistance V and fire resistance for {time}."
+  protection-none: " No protection effects."
+
+team-revive:
+  crystal-name: "<aqua><bold>Revival Crystal"
+  crystal-lore:
+    - "<gray>Right-click to revive an"
+    - "<gray>eliminated teammate."
+  menu-title: "<dark_gray>Revive teammate"
+  head-name: "<aqua><bold>{player}"
+  head-lore:
+    - "<gray>Previous revives: <white>{revives}"
+    - "<yellow>Click to revive with your crystal"
+  not-in-meetup: "<red>The Revival Crystal cannot be used during meetup."
+  no-team: "<red>You need a team to use the Revival Crystal."
+  no-candidates: "<red>You have no eligible online eliminated teammates to revive right now."
+  target-offline: "<red>{player} is not online right now."
+  no-crystal: "<red>You need to hold the Revival Crystal in your inventory."
+  waiting: "<aqua>Team Revive is active: as long as a teammate stays alive, they can revive you with a Revival Crystal."
+  team-eliminated: "<red>Your team was completely eliminated: you can no longer be revived via Team Revive."
+  expired-meetup: "<yellow>Meetup has started: team revival eligibility has expired."
+  broadcast: "<aqua><bold>[Team Revive]</bold> <white>{reviver}</white> <gray>revived their teammate <green>{player}</green> <dark_gray>({team})</dark_gray>!"
+
+anvilless:
+  blocked: "<red>Anvils are disabled by the Anvilless scenario."
+
+backpacks:
+  title: "<dark_gray>Team inventory · {team}"
+  disabled: "<red>The Team Inventory scenario is not active."
+  not-playing: "<red>The team inventory is only available during the game."
+  only-alive: "<red>Only living players can open the team inventory."
+  no-team: "<red>You don't have a team assigned."
+
+bandits:
+  stolen-attacker: "<gold>[Bandits]</gold> <gray>You stole <white>{item}</white> from <yellow>{victim}</yellow>."
+  stolen-victim: "<red>[Bandits]</red> <yellow>{attacker}</yellow> <gray>stole <white>{item}</white> from you."
+
+battle-siren:
+  alert: "<red><bold>[Battle Siren]</bold> <yellow>{attacker}</yellow> <gray>and</gray> <yellow>{victim}</yellow> <gray>are fighting at</gray> <white>{x}, {y}, {z}</white> <dark_gray>({world})</dark_gray>!"
+  alert-anonymous: "<red><bold>[Battle Siren]</bold> <gray>A fight is happening at</gray> <white>{x}, {y}, {z}</white> <dark_gray>({world})</dark_gray>!"
+
+best-pve:
+  start: "<green>[Best PvE]</green> <gray>You joined the Best PvE list. Avoid taking damage to gain extra hearts periodically."
+  removed: "<red>[Best PvE]</red> <yellow>{player}</yellow> <gray>took damage and was removed from the Best PvE list."
+  readded: "<green>[Best PvE]</green> <gray>You got a kill and returned to the Best PvE list."
+  reward: "<light_purple>[Best PvE]</light_purple> <gray>You gained <red>+{hearts} ❤</red> for staying on the Best PvE list."
+
+calculator:
+  question: "<aqua><bold>[Calculator]</bold> <yellow>What is <white>{expression}</white>? <gray>Answer in chat to win a reward."
+  expired: "<gray>[Calculator] Nobody answered in time. The answer was <white>{answer}</white>."
+  winner: "<green><bold>[Calculator]</bold> <white>{player}</white> <gray>answered <yellow>{answer}</yellow> first and won <aqua>{reward}</aqua>!"
+
+chicken:
+  apple-name: "<gold><bold>Notch Apple (Chicken)"
+
+chicken-fight:
+  blocked: "<yellow>[Chicken Fight]</yellow> <gray>That is your teammate: they take no lethal damage."
+
+version:
+  blocked-material: "<red>That item or block is not allowed in the selected version ({version})."
+  item-blocked: "<red>This item is not allowed under version profile {version}."
+  block-blocked: "<red>This block/workstation is not allowed under version profile {version}."
+
+anonymous:
+  death-message: "<gray>A player was eliminated."
+
+connection:
+  join: "<dark_gray>[<green>+</green>]</dark_gray> <gray>{player}"
+  quit: "<dark_gray>[<red>-</red>]</dark_gray> <gray>{player}"
+  quit-playing: "<dark_gray>[<red>-</red>]</dark_gray> <gray>{player} <dark_gray>(disconnected mid-game)"
+
+disenchant:
+  disabled: "<red>/dis is disabled on this server."
+  only-in-game: "<red>You can only disenchant during the game."
+  nothing: "<red>Hold an enchanted item in your main hand."
+  done: "<green>✦ Item disenchanted."
+  done-levels: "<green>✦ Item disenchanted: you got back <white>{levels}</white> levels."
+  done-points: "<green>✦ Item disenchanted: you got back <white>{points}</white> XP."
+
+tl:
+  format: "<red>[Team]</red> <white>{player}</white> <red>➤</red> <gray>I'm at X: <red>{x}</red> Y: <red>{y}</red> Z: <red>{z}</red> ({world})"
+  overworld: "Overworld"
+  nether: "Nether"
+  end: "End"
+
+late:
+  force-not-running: "<red>Manual late scatter is used while the game is running."
+  force-already-alive: "<red><white>{player}</white> is already playing."
+  force-dead: "<red><white>{player}</white> already played this game and died: use <white>/revive {player}</white>."
+  available: "<green>A game is running: use the star to join."
+  closed: "<red>Late joining is closed."
+  already: "<red>You already took part in this game."
+  joined: "<green>{player} joined the game."
+  prompt-open: "<gold>A game is running. <gray>Do you want to play or spectate?</gray> <click:run_command:'/jugar'><hover:show_text:'<green>Join the game (late scatter)'><green><bold>[PLAY]</bold></green></hover></click> <click:run_command:'/espectar'><hover:show_text:'<aqua>Watch the game as a spectator'><aqua><bold>[SPECTATE]</bold></aqua></hover></click>"
+  prompt-open-no-spec: "<gold>A game is running. <gray>You can still join:</gray> <click:run_command:'/jugar'><hover:show_text:'<green>Join the game (late scatter)'><green><bold>[PLAY]</bold></green></hover></click>"
+  prompt-closed: "<gold>A game is running <gray>(late joining is closed).</gray> <click:run_command:'/espectar'><hover:show_text:'<aqua>Watch the game as a spectator'><aqua><bold>[SPECTATE]</bold></aqua></hover></click> <click:run_command:'/jugar'><hover:show_text:'<yellow>Asks the staff to put you in'><yellow><bold>[REQUEST LATE SCATTER]</bold></yellow></hover></click>"
+  prompt-closed-no-spec: "<gold>A game is running <gray>(late joining is closed).</gray> <click:run_command:'/jugar'><hover:show_text:'<yellow>Asks the staff to put you in'><yellow><bold>[REQUEST LATE SCATTER]</bold></yellow></hover></click>"
+  prompt-spectating: "<gray>You joined as a spectator because the game already started. Want to play? <click:run_command:'/jugar'><hover:show_text:'<yellow>Asks the staff to put you in'><yellow><bold>[REQUEST LATE SCATTER]</bold></yellow></hover></click>"
+  not-running: "<red>There is no game running."
+  already-playing: "<red>You are already playing."
+  already-spectating: "<red>You are already spectating."
+  request-sent: "<green>The staff was told you want to join. Wait for them to put you in."
+  request-no-staff: "<red>There is no staff online to put you in the game."
+  request-cooldown: "<red>You already asked, wait a minute before asking again."
+  request-staff: "<gold>⚑ <white>{player}</white> <gray>asks for late scatter.</gray> <click:run_command:'/uhc ls {player}'><hover:show_text:'<green>Put them in the game'><green><bold>[ADD]</bold></green></hover></click> <click:suggest_command:'/uhc ls {player} '><hover:show_text:'<yellow>Put them in another team'><yellow>[WITH TEAMMATE]</yellow></hover></click>"
+
+win:
+  solo: "<gold><bold>{players} won the game!"
+  team: "<gold><bold>{team} won the game!</bold> <yellow>({players})"
+  none: "<gray>The game ended with no winner."
+  dragon: "<dark_purple><bold>Everyone died: the dragon wins."
+
+noclean:
+  protected: "<aqua>You are protected from players for {seconds} seconds (No Clean)."
+  lost: "<gray>You attacked: No Clean protection lost."
+  target-protected: "<red>{player} is protected by No Clean."
+
+rules:
+  notch-disabled: "<red>Notch apples are disabled."
+  potions-disabled: "<red>Those potions are disabled."
+  strength-disabled: "<red>Strength II is disabled."
+  trades-disabled: "<red>Villager trading is disabled."
+  mace-capped: "<yellow>Your mace was over the allowed levels: its enchantments were lowered (mace nerf)."
+
+golden-head:
+  name: "<gold><bold>Golden Head"
+  lore:
+    - "<gray>Right click to eat it."
+    - "<gray>Regeneration II and 4 absorption hearts."
+  head-name: "<yellow>{player}'s head"
+
+chat:
+  now-team: "<aqua>Your chat now goes to your <bold>team</bold>. <gray>(/teammsg chat to go back to global; a leading ! sends one message to global)"
+  now-global: "<gray>Your chat now goes to <white>global</white>."
+  team-gone: "<gray>You no longer have a team: your chat went back to global."
+  spectator-tag: "<dark_gray>[Spectator] "
+
+prompt:
+  cancelled: "<gray>Cancelled."
+
+team:
+  randomize-remaining-none: "<yellow>There are no players without a team to shuffle."
+  randomized-remaining: "<gold>{player} split the <white>{count}</white> missing players into teams."
+  invite-denied: "<gray>You declined the invite."
+  invite-denied-leader: "<red>{player} declined your invite."
+  cleared: "<yellow>All teams were deleted."
+  deleted: "<yellow>You deleted the team {tag}<yellow>."
+  deleted-member: "<yellow>{player} deleted the team {tag}<yellow>."
+  admin-not-found: "<red>Team or player <white>{team}</white> not found."
+  admin-player-not-found: "<red>Player <white>{player}</white> not found."
+  admin-not-playing: "<red><white>{player}</white> is not playing this game."
+  grouped: "<green>Team built: {tag} <gray>({players})"
+  moved: "<green>Team {tag} <green>is now: <white>{players}</white>"
+  mode-to-chosen: "<yellow>The team mode is now <white>CHOSEN</white> so this team is kept at start."
+  name: "Team {id}"
+  red: "Red"
+  blue: "Blue"
+  created: "<green>You created {tag}<green>. Invite with /team invite <player>."
+  already-in-team: "<red>You are already in a team."
+  not-leader: "<red>Only the team leader can invite."
+  full: "<red>Your team is full."
+  target-has-team: "<red>{player} already has a team."
+  invited: "<green>You invited {player}."
+  invite-received: "<yellow>{player} invited you to <white>{team}</white>. <click:run_command:'/team accept'><hover:show_text:'<green>Join the team'><green><bold>[ACCEPT]</bold></green></hover></click> <click:run_command:'/team deny'><hover:show_text:'<red>Decline'><red><bold>[DECLINE]</bold></red></hover></click>"
+  no-invite: "<red>You have no invites or the team is full."
+  joined: "<green>{player} joined {team}."
+  left: "<gray>You left {team}."
+  no-team: "<red>You don't have a team."
+  list-header: "<yellow>Teams (<white>{count}</white>):"
+  list-line: " {tag} <gray>» <white>{players}"
+  list-empty: "<gray>There are no teams yet."
+  not-chosen-mode: "<red>Chosen teams are only available in CHOSEN mode."
+  locked: "<red>The game already started: only staff can change teams (/team juntar, /team mover, /team eliminar)."
+  randomize-lobby-only: "<red>Teams are shuffled in the lobby, before starting."
+  randomize-ffa: "<red>There are no teams in FFA: change the team mode (/uhc config) to RANDOM, CHOSEN or RED_VS_BLUE."
+  randomize-ffa-switched: "<yellow>It was FFA: the team mode is now <white>RANDOM</white> (teams of <white>{size}</white>)."
+  randomize-few: "<red>At least 2 players are needed to build teams."
+  randomized: "<gold>{player} shuffled the teams: <white>{count}</white> teams."
+  chat-format: "{tag} <aqua>{player}</aqua><gray>: <white>{message}"
+  chat-spy: "<dark_gray>[Spy] {tag} <dark_gray>{player}: {message}"
+
+scenario:
+  enabled: "<green>Scenario enabled: <white>{scenario}"
+  disabled: "<red>Scenario disabled: <white>{scenario}"
+  unknown: "<red>Unknown scenario: {scenario}"
+  incompatible-ffa: "<red>The <white>{scenario}</white> scenario requires team mode (change team-mode before enabling it)."
+  incompatible-armored-mobs: "<red>Armored Mobs and Armored Mobs+ cannot be enabled at the same time."
+  incompatible: "<red>This scenario is incompatible with <white>{other}</white>. Disable it first."
+  list-on: "<green>● <white>{scenario}</white> <dark_gray>({id})"
+  list-off: "<red>● <gray>{scenario}</gray> <dark_gray>({id})"
+  oak-only:
+    name: "Oak Only"
+    desc:
+      - "<gray>All logs drop as oak logs"
+      - "<gray>(and saplings as oak saplings)."
+  cobble-only:
+    name: "Cobble Only"
+    desc:
+      - "<gray>Granite, diorite, andesite, deepslate"
+      - "<gray>and tuff drop as cobblestone."
+  no-strength-2:
+    name: "No Strength II"
+    desc:
+      - "<gray>Strength II can't be brewed or drunk."
+      - "<gray>Strength I works as usual."
+  no-trades:
+    name: "No Trades"
+    desc:
+      - "<gray>Villagers can't be traded with."
+  cutclean:
+    name: "Cutclean"
+    desc:
+      - "<gray>Ores drop smelted and meat comes cooked."
+      - "<gray>Optional: auto pickup and XP"
+      - "<gray>for mining sand."
+  triple-ores:
+    name: "Triple Ores"
+    desc:
+      - "<gray>Ores drop three times as much."
+  vein-miner:
+    name: "Vein Miner"
+    desc:
+      - "<gray>Mines a whole ore vein at once."
+      - "<gray>Sneak to mine just one."
+  diamondless:
+    name: "Diamondless"
+    desc:
+      - "<gray>Diamond ore drops no diamonds."
+  blood-diamonds:
+    name: "Blood Diamonds"
+    desc:
+      - "<gray>Every diamond ore mined costs"
+      - "<gray>one heart (it can kill you)."
+    hurt: "<red>You took direct damage from mining a diamond!</red>"
+  timber:
+    name: "Timber"
+    desc:
+      - "<gray>Breaking a log fells the whole tree"
+      - "<gray>(logs above and below, plus its leaves)."
+  hasty-boys:
+    name: "Hasty Boys"
+    desc:
+      - "<gray>Tools come enchanted with Efficiency,"
+      - "<gray>Unbreaking and Fortune"
+      - "<gray>(configurable levels)."
+  fireless:
+    name: "Fireless"
+    desc:
+      - "<gray>Immune to fire and lava."
+  anti-burn:
+    name: "AntiBurn"
+    desc:
+      - "<gray>Dropped items don't burn"
+      - "<gray>in fire or lava."
+  bleeding-sweets:
+    name: "Bleeding Sweets"
+    desc:
+      - "<gray>Each kill gives rewards to the killer"
+      - "<gray>(configurable in the settings)."
+  no-clean:
+    name: "No Clean"
+    desc:
+      - "<gray>After a kill, 30 seconds of"
+      - "<gray>protection from players."
+  dragon-rush:
+    name: "DragonRush"
+    desc:
+      - "<gray>Whoever kills the dragon wins."
+      - "<gray>Portal at 0,0 with missing eyes."
+  uhc-meetup:
+    name: "UHC Meetup"
+    desc:
+      - "<gray>Everyone starts with a BuildUHC kit."
+      - "<gray>Pick or create kits with <white>/uhc kit</white>"
+      - "<gray>(right click the scenario)."
+  time-bomb:
+    name: "TimeBomb"
+    desc:
+      - "<gray>When you die, your items go into"
+      - "<gray>a chest that explodes after 30 seconds."
+  death-chest:
+    name: "DeathChest"
+    desc:
+      - "<gray>When you die, your items and head go"
+      - "<gray>into a chest on top of a gold block."
+      - "<gray>Optional: it explodes after X seconds"
+      - "<gray>(TimeBomb)."
+  team-revive:
+    name: "Team Revive"
+    desc:
+      - "<gray>Craft a Revival Crystal to"
+      - "<gray>revive an eliminated teammate."
+  anonymous:
+    name: "Anonymous"
+    desc:
+      - "<gray>Hides player identities, nametags"
+      - "<gray>and health during the game."
+  anvilless:
+    name: "Anvilless"
+    desc:
+      - "<gray>Disables crafting and using"
+      - "<gray>anvils during the game."
+  armored-mobs:
+    name: "Armored Mobs"
+    desc:
+      - "<gray>Hostile mobs spawn equipped"
+      - "<gray>with upgraded armor and weapons."
+  armored-mobs-plus:
+    name: "Armored Mobs+"
+    desc:
+      - "<gray>Hostile mobs with enchanted diamond"
+      - "<gray>armor and Resistance I for players."
+  backpacks:
+    name: "Team Inventory"
+    desc:
+      - "<gray>Shared team inventory: anyone"
+      - "<gray>on the team opens it with /ti."
+  bandits:
+    name: "Bandits"
+    desc:
+      - "<gray>Melee PvP hits have a chance to"
+      - "<gray>steal an item from the rival."
+  battle-siren:
+    name: "Battle Siren"
+    desc:
+      - "<gray>Triggers a sound and visual alarm"
+      - "<gray>when enemies are nearby in PvP."
+  best-pve:
+    name: "Best PvE"
+    desc:
+      - "<gray>Gain extra hearts while avoiding damage;"
+      - "<gray>getting a kill puts you back on the list."
+  beta-zombies:
+    name: "Beta Zombies"
+    desc:
+      - "<gray>Zombies drop feathers on death"
+      - "<gray>like in Minecraft Beta."
+  calculator:
+    name: "Calculator"
+    desc:
+      - "<gray>Solve math expressions in chat"
+      - "<gray>to earn item rewards."
+  chicken:
+    name: "Chicken"
+    desc:
+      - "<gray>Start with half a heart and a"
+      - "<gray>Notch apple in your inventory."
+  chicken-fight:
+    name: "Chicken Fight"
+    desc:
+      - "<gray>Knockback without lethal damage between"
+      - "<gray>teammates and chickens spawned on kills."
+  loot-llamas:
+    name: "Loot Llamas"
+    desc:
+      - "<gray>Killing a llama spawns a chest"
+      - "<gray>at its death location with random loot."
+  love-at-first-sight:
+    name: "Love at First Sight"
+    desc:
+      - "<gray>When two players without a full team hit"
+      - "<gray>each other, they team up. They glow and see"
+      - "<gray>the distance when a partner is near."
+  no-fall:
+    name: "No Fall"
+    desc:
+      - "<gray>Players take no fall damage,"
+      - "<gray>regardless of the height."
+  permaglow:
+    name: "Permaglow"
+    desc:
+      - "<gray>Whenever a player dies, glowing effect"
+      - "<gray>toggles on/off for all alive players."
+  permakill:
+    name: "Permakill"
+    desc:
+      - "<gray>Whenever a player dies, the world time"
+      - "<gray>alternates between day and night."
+  player-swap:
+    name: "Player Swap"
+    desc:
+      - "<gray>Every 5 minutes, two players"
+      - "<gray>swap their locations."
+  poltergeist:
+    name: "Poltergeist"
+    desc:
+      - "<gray>Players remain invisible until PvP starts,"
+      - "<gray>then receive a normal invisibility potion."
+  preamblees-grave-robbers:
+    name: "Preamblee's Grave Robbers"
+    desc:
+      - "<gray>Upon death, a desert pyramid spawns"
+      - "<gray>with loot distributed in its 4 chests."
+  risky-retrieval:
+    name: "Risky Retrieval"
+    desc:
+      - "<gray>Mined gold, diamonds and ancient debris"
+      - "<gray>go to Ender Chests at X:±40, Z:±40."
+  secret-teams:
+    name: "Secret Teams"
+    desc:
+      - "<gray>Team colors and /team list are hidden."
+      - "<gray>Players only know their own teammates."
+  skyblock-grave-robbers:
+    name: "Skyblock Grave Robbers"
+    desc:
+      - "<gray>Upon death, a floating Skyblock island"
+      - "<gray>spawns with player loot in a chest."
+  sky-high:
+    name: "Sky High"
+    desc:
+      - "<gray>After PvP starts, staying below Y=100"
+      - "<gray>deals half a heart every 30 seconds."
+      - "<gray>Jump Boost and an infinite stack of dirt."
+  unbreakable:
+    name: "Unbreakable"
+    desc:
+      - "<gray>Tools, weapons and armors do not lose"
+      - "<gray>durability when used."
+  upgrades:
+    name: "Upgrades"
+    desc:
+      - "<gray>Each kill upgrades one level of an"
+      - "<gray>enchantment on a random item in inventory."
+  unscramble:
+    name: "Unscramble"
+    desc:
+      - "<gray>Unscramble the Minecraft word in chat"
+      - "<gray>to earn a golden apple."
+  webcage:
+    name: "Webcage"
+    desc:
+      - "<gray>Upon death, surrounding air, water and"
+      - "<gray>lava blocks turn into cobwebs."
+  x-marks-the-spot:
+    name: "X Marks the Spot"
+    desc:
+      - "<gray>Rename a map with a player's name in an anvil"
+      - "<gray>to reveal their current coordinates."
+  rewarding-longshots:
+    name: "Rewarding Longshots"
+    desc:
+      - "<gray>Landing a long shot may grant a random"
+      - "<gray>reward (configurable chance)."
+  mystery-scenarios:
+    name: "Mystery Scenarios"
+    desc:
+      - "<gray>Active scenarios remain hidden during"
+      - "<gray>the game for players to discover."
+    hidden-title: "<gold><bold>Mystery Scenarios"
+    hidden-lore:
+      - "<gray>Active scenarios are hidden."
+      - "<gray>Discover them as you play!"
+  krenzinator:
+    name: "Krenzinator"
+    desc:
+      - "<gray>Craft diamonds from 9 redstone blocks."
+      - "<gray>Horses disabled; diamond swords cost health."
+  gapple-roulette:
+    name: "Gapple Roulette"
+    desc:
+      - "<gray>Eating a golden apple applies a random"
+      - "<gray>effect (positive, negative or both)."
+  fireball:
+    name: "Fireball"
+    desc:
+      - "<gray>Arrow projectiles shot by players are"
+      - "<gray>replaced with Ghast fireballs."
+  cupid:
+    name: "Cupid"
+    desc:
+      - "<gray>Hitting a player with an arrow or trident"
+      - "<gray>restores 1% of your health."
+  chump-charity:
+    name: "Chump Charity"
+    desc:
+      - "<gray>Every 10 minutes, the player with the lowest"
+      - "<gray>health receives a golden apple."
+  barebones:
+    name: "BareBones"
+    desc:
+      - "<gray>No enchanting, anvils, golden apples or Nether."
+      - "<gray>Ores drop iron; dying drops configurable loot."
+  encyclopedia:
+    name: "Encyclopedia"
+    desc:
+      - "<gray>Crafting books or bookshelves grants"
+      - "<gray>experience points."
+  superheroes:
+    name: "SuperHeroes"
+    desc:
+      - "<gray>Each player receives a permanent unique"
+      - "<gray>superpower at the start of the game."
+  switcheroo:
+    name: "Switcheroo"
+    desc:
+      - "<gray>Hitting an opponent with a projectile swaps"
+      - "<gray>positions with them."
+    swapped: "<light_purple>You swapped locations with <white>{player}</white>!</light_purple>"
+  fallout:
+    name: "Fallout"
+    desc:
+      - "<gray>After some time, the surface is contaminated"
+      - "<gray>with deadly radiation (Y > 60)."
+    warning: "<red><bold>Fallout Radiation!</bold> Descend below Y={y} to protect yourself.</red>"
+  gone-fishing:
+    name: "Gone Fishing"
+    desc:
+      - "<gray>Legendary rod with Luck 250, 64 anvils and 20"
+      - "<gray>levels. Fishing yields books with one or more"
+      - "<gray>enchantments and enchanted bows."
+    kit-received: "<aqua>You received your Legendary Fishing Rod, 64 anvils, and 20 XP levels!</aqua>"
+  cobweb-limit:
+    name: "Cobweb Limit"
+    desc:
+      - "<gray>Each player can carry at most a"
+      - "<gray>set number of cobwebs in their inventory."
+  limited-enchants:
+    name: "Limited Enchants"
+    desc:
+      - "<gray>Enchantments have a maximum level"
+      - "<gray>(Sharpness, Protection, Power...)."
+  banned-enchants:
+    name: "Banned Enchants"
+    desc:
+      - "<gray>The host picks which enchantments are"
+      - "<gray>banned or capped (right click)."
+  lunge-nerf:
+    name: "Lunge Nerf"
+    desc:
+      - "<gray>The Lunge dash of spears"
+      - "<gray>has a cooldown."
+  mace-ban:
+    name: "Mace Ban"
+    desc:
+      - "<gray>The mace doesn't exist: it can't be"
+      - "<gray>crafted, picked up or used."
+  wind-charge-limit:
+    name: "Wind Charge Limit"
+    desc:
+      - "<gray>Each player can throw at most a"
+      - "<gray>set number of wind charges."
+  no-bookshelves:
+    name: "No Bookshelves"
+    desc:
+      - "<gray>Bookshelves don't exist: they can't be crafted"
+      - "<gray>or placed, so enchanting stays at low levels."
+  notchless:
+    name: "Notchless"
+    desc:
+      - "<gray>Notch apples can't be eaten."
+  golden-heads:
+    name: "Golden Heads"
+    desc:
+      - "<gray>Golden heads from kills. Right click:"
+      - "<gray>head on a fence, regeneration, absorption,"
+      - "<gray>Notch apples and natural regeneration."
+  mace:
+    name: "Mace"
+    desc:
+      - "<gray>The mace is allowed. Right click:"
+      - "<gray>nerf, density, breach and enchantments."
+  combat-log:
+    name: "Combat Log"
+    desc:
+      - "<gray>If someone logs out while fighting, an NPC"
+      - "<gray>stays behind that can be killed (or they die)."
+      - "<gray>Right click: combat time and NPC."
+  friendly-fire:
+    name: "Friendly Fire"
+    desc:
+      - "<gray>Teammates can hit"
+      - "<gray>each other."
+  to-nether:
+    name: "To Nether"
+    desc:
+      - "<gray>The meetup is played in the Nether: when"
+      - "<gray>the meetup starts everyone is taken there."
+      - "<gray>Right click: when and dimension settings."
+  to-end:
+    name: "To End"
+    desc:
+      - "<gray>The meetup is played on the End island: when"
+      - "<gray>the meetup starts everyone is taken there."
+      - "<gray>Right click: when and dimension settings."
+  apple-rate:
+    name: "Apple Rate"
+    desc:
+      - "<gray>Chance of apples, golden apples and Notch"
+      - "<gray>apples from leaves. Right click:"
+      - "<gray>percentages and whether all leaves count."
+  sculk-nerf:
+    name: "Sculk Nerf"
+    desc:
+      - "<gray>Less XP from sculk and nerfed Ancient City"
+      - "<gray>loot (Notch apples, diamond leggings"
+      - "<gray>and regeneration potions)."
+  light-anvil:
+    name: "Light Anvil"
+    desc:
+      - "<gray>Anvils are crafted with 6 iron ingots and"
+      - "<gray>1 iron block in the middle, and don't wear out."
+  explosive-nerf:
+    name: "Explosive Nerf"
+    desc:
+      - "<gray>End crystals, anchors, beds and TNT minecarts"
+      - "<gray>deal less damage. TNT and creepers: vanilla."
+  shieldless:
+    name: "Shieldless"
+    desc:
+      - "<gray>Shields don't exist: they can't be"
+      - "<gray>crafted, used or picked up."
+  flower-power:
+    name: "Flower Power"
+    desc:
+      - "<gray>Breaking a flower drops a random item."
+      - "<gray>Optional: starting flower kit."
+  diamond-limit:
+    name: "Diamond Limit"
+    desc:
+      - "<gray>Each player can only get up to a"
+      - "<gray>set number of diamonds (configurable)."
+      - "<gray>Each kill gives extra diamonds."
+
+preset:
+  list: "<gray>Presets: <white>{presets}"
+  unknown: "<red>Preset {preset} doesn't exist."
+  lobby-only: "<red>Presets are loaded in the lobby, before starting the game."
+  loaded: "<gold>{player} loaded preset <white>{preset}</white>."
+  invalid-name: "<red>Invalid name: up to 24 letters, numbers, - or _ (no spaces)."
+  saved: "<green>Preset <white>{preset}</white> saved with the current settings and scenarios."
+  overwritten: "<green>Preset <white>{preset}</white> replaced with the current settings and scenarios."
+  save-failed: "<red>presets.yml could not be saved. Check the console."
+  deleted: "<gray>Preset <white>{preset}</white> deleted."
+  ask-name: "<yellow>Type the preset name in chat <gray>(or <white>cancel</white>)."
+  saved-description: "Saved by {player} on {date}"
+
+star:
+  name: "<gold><bold>Game settings</bold> <gray>(right click)"
+  lore:
+    - "<gray>See the active scenarios"
+    - "<gray>and the rules of this game."
+
+menu:
+  close: "<red>Close"
+  previous: "<yellow>« Previous page"
+  next: "<yellow>Next page »"
+  back: "<yellow>« Back"
+  team:
+    title: "<gold><bold>Team Management</bold></gold>"
+    mode: "<gold><bold>Mode: <white>{mode}</white>"
+    mode-lore:
+      - "<gray>FFA: everyone for themselves."
+      - "<gray>Chosen teams: each player builds theirs."
+      - "<gray>Random: the host shuffles with the hopper."
+      - "<gray>Red vs Blue: two big teams."
+    mode-click: "<yellow>Click: next mode · Right click: previous"
+    size: "<aqua><bold>Size: <white>{size}</white> per team"
+    size-lore:
+      - "<gray>Maximum players per team."
+    size-click: "<yellow>Click: +1 · Right click: -1"
+    leader: "<gray>Leader: <white>{player}"
+    members: "<gray>Members ({count}/{max}):"
+    member-line: "  <dark_gray>•</dark_gray> <yellow>{player}"
+    leave-click: "<red>Click to leave the team"
+    create: "<green><bold>Create team"
+    create-lore:
+      - "<gray>Found a team and become its leader."
+      - "<gray>Then invite from below."
+    no-create:
+      started:
+        name: "<red>Game in progress"
+        lore:
+          - "<gray>Teams can't be built anymore."
+          - "<gray>Staff can use <white>/team juntar</white>."
+      ffa:
+        name: "<yellow><bold>FFA mode"
+        lore:
+          - "<gray>Everyone for themselves."
+          - "<gray>The host can switch to teams with the"
+          - "<gray>mode button or <white>Shuffle teams</white>."
+      random:
+        name: "<yellow><bold>Random teams"
+        lore:
+          - "<gray>The host builds the teams with"
+          - "<gray><white>Shuffle teams</white>."
+      red-vs-blue:
+        name: "<yellow><bold>Red vs Blue"
+        lore:
+          - "<gray>Players are split in two teams at start."
+    yours: "<green>✔ This is your team"
+    join-click: "<yellow>Click to join (you have an invite)"
+    need-invite: "<gray>The leader has to invite you"
+    full: "<red>Team full"
+    invite: "<yellow>Invite {player}"
+    invite-lore:
+      - "<gray>Click to invite them to your team."
+    staff-ingame: "<light_purple><bold>Teams mid-game (staff)"
+    staff-ingame-lore:
+      - "<white>/team juntar <p1> <p2></white> <gray>builds a team"
+      - "<white>/team mover <player> <team></white> <gray>moves them"
+      - "<white>/team eliminar <team></white> <gray>deletes it"
+      - "<gray>Right click a team: edit it (move, add, style, delete)"
+    randomize: "<gold><bold>Shuffle teams"
+    randomize-lore:
+      - "<gray>Randomly splits everyone online"
+      - "<gray>into teams of the chosen size."
+      - "<gray>Each team gets its own color."
+    randomize-remaining: "<yellow><bold>Shuffle the missing players"
+    randomize-remaining-lore:
+      - "<gray>Teams already built are kept."
+      - "<gray>Players without a team fill teams"
+      - "<gray>with room and the rest build new teams."
+    randomize-lore-ffa:
+      - "<gray>You're in FFA: every player stays solo,"
+      - "<gray>with their own color and icon."
+      - "<gray>For teams, change the mode with the button above."
+    clear: "<red><bold>Delete all teams"
+    clear-lore:
+      - "<gray>Disbands every team."
+      - "<red>Shift + click to confirm"
+    clear-confirm: "<yellow>To delete all teams <white>Shift + click</white> the bucket."
+  main:
+    title: "<dark_gray>UHC game"
+    scenarios: "<gold><bold>Scenarios"
+    scenarios-lore:
+      - "<gray>Active: <white>{count}"
+      - "<yellow>Click to view"
+    config: "<aqua><bold>Settings"
+    config-lore:
+      - "<gray>Apple rate, timers, border,"
+      - "<gray>potions and more."
+      - "<yellow>Click to view"
+  scenarios:
+    title: "<dark_gray>Active scenarios"
+    title-admin: "<dark_gray>Scenarios (staff)"
+    item-name: "<gold>{scenario}"
+    vanilla: "<green><bold>Vanilla+"
+    vanilla-lore:
+      - "<gray>No special scenarios are active."
+    state-on: "<green>● Enabled"
+    state-off: "<red>● Disabled"
+    toggle-hint: "<yellow>Click to toggle"
+    toggle-left: "<yellow>Left Click: Toggle State</yellow>"
+    configure-right: "<gold><bold>Right Click: Configure Settings ⚙</bold></gold>"
+    item-name-on: "<color:#08992E>✅ {scenario}"
+    item-name-off: "<color:#E01616>❌ {scenario}"
+    category-line: "<dark_gray>Category: {category}"
+    category-count: "<gray>{active} active of {total}"
+    incompatible: "<red>✖ Can't be used together with {other}"
+    needs-teams: "<yellow>⚑ Requires a team mode"
+    has-settings: "<aqua>⚙ Has its own settings"
+    click-enable: "<yellow>Left click: <green>enable"
+    click-disable: "<yellow>Left click: <red>disable"
+    active-summary: "<gold><bold>Active scenarios: <white>{count}"
+    filter-all: "<gray>Showing: <white>all"
+    filter-active: "<gray>Showing: <green>active only"
+    filter-lore:
+      - "<yellow>Click to change the filter"
+  config:
+    title: "<dark_gray>Settings"
+    title-admin: "<dark_gray>Settings (staff)"
+    item-name: "<aqua>{option}"
+    value: "<gray>Value: <white>{value}"
+    open-scenarios: "<gold>Edit scenarios"
+    open-presets: "<gold>Presets"
+    open-presets-lore:
+      - "<gray>Saved settings"
+      - "<gray>(long UHC, short, meetup...)."
+    reset: "<red>Restore defaults"
+    reset-lore:
+      - "<gray>Sets the rules and scenarios back"
+      - "<gray>to the values in config.yml."
+      - "<yellow>Shift + click to confirm"
+    reset-confirm: "<yellow>To restore, <white>shift + click</white>."
+    live-info: "<aqua>Rules of this game"
+    live-info-lore:
+      - "<gray>Changes apply to the current game"
+      - "<gray>(or the one being set up) and are"
+      - "<gray>not saved: when it ends, everything"
+      - "<gray>goes back to the defaults."
+    category-title: "<dark_gray>Settings » {category}"
+    category-title-admin: "<dark_gray>Staff » {category}"
+    summary-line: "<gray>{option}: <white>{value}"
+    open-category: "<yellow>Click for details"
+    category:
+      times:
+        name: "<aqua><bold>Times"
+        desc: ["<gray>When things happen: PvP,", "<gray>final heal and meetup."]
+      border:
+        name: "<green><bold>Border"
+        desc: ["<gray>Map size and how it", "<gray>closes during meetup."]
+      dimensions:
+        name: "<dark_red><bold>Dimensions"
+        desc: ["<gray>Nether and End: whether they are enabled", "<gray>and when they close (minute or border)."]
+      healing:
+        name: "<gold><bold>Healing"
+        desc: ["<gray>Golden heads, Notch apples", "<gray>and natural regeneration."]
+      resources:
+        name: "<red><bold>Resources"
+        desc: ["<gray>Apple rate and flint rate."]
+      potions:
+        name: "<light_purple><bold>Potions"
+        desc: ["<gray>Potion types, disabled effects", "<gray>and Strength II."]
+      mace:
+        name: "<dark_aqua><bold>Mace"
+        desc: ["<gray>Allow it, nerf it and cap", "<gray>each enchantment level."]
+      villagers:
+        name: "<dark_green><bold>Villagers"
+        desc: ["<gray>Trades, prices and enchanted books."]
+      combat:
+        name: "<red><bold>Combat"
+        desc: ["<gray>Combat logging, pearls,", "<gray>digging down and revives."]
+      spectators:
+        name: "<gray><bold>Spectators"
+        desc: ["<gray>Who can spectate, their chat", "<gray>and whether they see inventories."]
+      teams:
+        name: "<white><bold>Teams"
+        desc: ["<gray>Solo or teams, size,", "<gray>friendly fire and inventories."]
+      game:
+        name: "<dark_purple><bold>Game"
+        desc: ["<gray>Practice arena, combat", "<gray>version and test mode."]
+      apples:
+        name: "<red><bold>Apple Rate"
+        desc: ["<gray>Apples from leaves."]
+      sculk:
+        name: "<dark_aqua><bold>Sculk Nerf"
+        desc: ["<gray>Sculk XP and Ancient City loot."]
+      match:
+        name: "<dark_purple><bold>Game"
+        desc: ["<gray>Mobs, locator bar, spectators,", "<gray>HUD, arena, version and test mode."]
+    hint-bool: "<yellow>Click to toggle"
+    hint-int: "<yellow>Left +, right -, shift x10"
+    hint-double: "<yellow>Left +, right -, shift x10"
+    hint-choice: "<yellow>Click to change"
+    hint-list: "<yellow>Click to see how to edit it by command"
+    hint-duration: "<yellow>Left +1 min, right -1 min, shift x10"
+    hint-submenu: "<yellow>Click to edit"
+    hint-submenu-view: "<yellow>Click to view"
+    item-name-value: "<aqua>{option}<dark_gray>: <white>{value}"
+    current: "<gray>Now: <white>{value}"
+    warn: "<gold>⚠ {text}"
+    explain-line: "<gray>» {text}"
+    choice-current: "<green>▶ {name}</green> <gray>— {desc}"
+    choice-other: "<dark_gray>   {name} — {desc}"
+    controls-bool: "<yellow>Click</yellow> <gray>to turn on or off"
+    controls-choice: "<yellow>Left click</yellow> <gray>next option · </gray><yellow>Right click</yellow> <gray>previous"
+    controls-number: "<green>Left click +{step}</green> <dark_gray>|</dark_gray> <red>Right click -{step}</red>"
+    controls-number-shift: "<gray>Hold <white>Shift</white> to change by <white>{big}</white>"
+    controls-editor: "<yellow>Click</yellow> <gray>to open the editor"
+    controls-view-only: "<dark_gray>Only staff can change this"
+    summary-name: "<gold><bold>What does this mean?"
+    summary-generic:
+      - "<gray>Hover each option to see what"
+      - "<gray>it does and how to change it."
+    quick-summary-name: "<gold><bold>Game summary"
+    timeline-title: "<gold><bold>Game timeline"
+    timeline-line: "<yellow>{time}</yellow> <dark_gray>»</dark_gray> <white>{text}"
+    timeline-detail: "<gray>      {text}"
+    timeline-start-time: "Start"
+    timeline:
+      final-nether: "Go to Nether: everyone goes to the Nether"
+      final-end: "Go to End: everyone goes to the End"
+      start: "The game starts"
+      pvp: "PvP turns on"
+      pvp-start: "PvP is on from the start"
+      final-heal: "Final heal for everyone"
+      late-scatter: "Late joining closes"
+      meetup: "Meetup starts (the border moves)"
+      nether-close: "The Nether closes"
+      end-close: "The End closes"
+    meetup-detail:
+      gradual: "The border shrinks from {from} to {to} blocks in ≈{duration}"
+      jumps: "The border jumps: {jumps}"
+      tp_center: "Everyone goes to the center with a {to}-block border"
+      jump-item: "+{minute}m → {size}"
+      no-jumps: "no jumps set"
+    border-summary:
+      now: "At the start the map is {size}×{size} blocks"
+      range: "Play area goes from {min} to {max} on X and Z"
+      meetup: "At meetup ({time}):"
+      outside-damage: "Outside the border you lose {hearts}❤ per second"
+      outside-tp: "Outside the border you get teleported inside"
+      final: "In the end the area is {size}×{size} blocks"
+    explain:
+      sculk-xp: "Sculk gives {percent}% of its normal experience."
+      sculk-none: "Sculk gives no experience."
+      sculk-full: "Sculk gives its normal experience."
+      ancient-on: "Notch apples, diamond leggings and regeneration potions in ancient cities follow their percentage."
+      ancient-item: "Appears {percent}% of the times it normally would."
+      ancient-item-none: "Never appears in ancient city chests."
+      ancient-item-full: "Appears like in vanilla (no nerf)."
+      ancient-item-nerf-off: "Normal loot: the ancient city nerf is disabled."
+      ancient-off: "Ancient city chests have their normal loot."
+      head-pole-on: "Heads are placed on a Nether fence where the player died."
+      head-pole-off: "Heads drop as an item with the dead player's items."
+      team-custom-on: "Each team leader picks color, icon and name with /team estilo."
+      team-custom-off: "Only staff can change team colors, icons and names."
+      actionbar-on: "The action bar with the time is shown."
+      actionbar-off: "No action bar: the time is shown on the scoreboard."
+      ironman-on: "Paperman (first damage) and Ironman (last undamaged) are announced."
+      ironman-off: "Ironman and Paperman are not announced."
+      apple-all-on: "Every leaf drops apples with the same apple rate."
+      apple-all-off: "Only oak and dark oak leaves drop apples."
+      bossbar-on: "The top bar with the time is shown."
+      bossbar-off: "No bar is shown at the top of the screen."
+      final-dimension-meetup: "Everyone is taken there when meetup starts ({time})."
+      final-dimension-time: "Everyone is taken there at {time}."
+      pvp-time: "PvP turns on {time} after the start."
+      pvp-time-zero: "Fighting is allowed from the first second."
+      meetup-time: "Meetup starts at {time} and the border begins to move."
+      final-heal-on: "At {time} everyone is fully healed."
+      final-heal-off: "There is no final heal."
+      final-heal-time: "The final heal happens at {time}."
+      late-scatter-pvp: "Late players can join until PvP ({time})."
+      late-scatter-zero: "Nobody can join once the game started."
+      late-scatter-time: "Late players can join during the first {time}."
+      border-initial: "The map goes from {min} to {max} on X and Z."
+      border-final: "After meetup the area is {size}×{size} blocks."
+      border-speed: "With these values the border takes ≈{duration} to close."
+      border-jumps: "Jumps: {jumps}"
+      border-damage: "Outside the border you lose {hearts}❤ per second."
+      border-damage-zero: "Being outside the border deals no damage."
+      border-teleport-on: "If you end up outside, you get teleported inside (no damage)."
+      border-teleport-off: "If you end up outside, you take border damage."
+      border-center: "The border is centered at X {x}, Z {z}."
+      team-size: "Each team can have up to {size} players."
+      friendly-fire-on: "Teammates CAN hurt each other."
+      friendly-fire-off: "Teammates can NOT hurt each other."
+      team-inventory-view-on: "Alive players can see teammates' inventory and team inventory with /inv <name> and /ti <name>."
+      team-inventory-view-off: "Nobody can see a teammate's inventory."
+      spectator-inventory-view-on: "Right-click an alive player = see their inventory and armor (Shift = team inventory). Also /inv <name>."
+      spectator-inventory-view-off: "Spectators can't see inventories."
+      combat-log-seconds: "Fighting puts you 'in combat' for {seconds}s; logging out during that time is punished."
+      combat-log-zero: "Logging out is never considered combat logging."
+      combat-log-npc-on: "If someone combat-logs, a killable dummy of them stays behind."
+      combat-log-npc-off: "If someone combat-logs, they are eliminated instantly."
+      pearl-damage: "Each ender pearl takes {hearts}❤."
+      pearl-damage-zero: "Ender pearls deal no damage."
+      anti-dig-down-on: "You can't dig straight down more than {max} blocks in a row."
+      anti-dig-down-off: "Digging straight down is unlimited."
+      dig-down-max: "Limit: {max} blocks straight down."
+      revive-protection: "After /revive: Resistance V and Fire Resistance for {seconds}s."
+      revive-protection-zero: "No protection effects after reviving."
+      spectator-chat-on: "Alive players don't read spectator chat."
+      spectator-chat-off: "Everyone reads spectator chat."
+      arena-on: "Players can practice PvP in the lobby with /arena."
+      arena-off: "The practice arena is closed."
+      game-version: "Combat and crafting rules from {version} are used."
+      developer-on: "Test mode: the game doesn't end by itself."
+      developer-off: "Normal game."
+    warn-text:
+      head-pole-no-heads: "Unused: golden heads are disabled."
+      head-pole-death-chest: "With Death Chest enabled the head goes inside the chest, not on the fence."
+      ancient-nerf-off: "Unused: the ancient city nerf is disabled."
+      apple-vanilla: "Unused: the apple rate is vanilla. Pick a percentage."
+      final-overworld: "Unused: the game ends in the Overworld."
+      final-nether-off: "The Nether is disabled: enable it in this same category."
+      final-end-off: "The End is disabled: enable it in this same category."
+      final-heal-off: "Unused: final heal is off."
+      not-gradual: "Only used with the Gradual meetup mode."
+      not-jumps: "Only used with the Jumps meetup mode."
+      border-tp: "Unused: Border TP is on."
+      final-bigger: "The final border is bigger than the initial one."
+      needs-teams: "Unused in FFA mode (no teams)."
+      team-size-rvb: "In Red vs Blue teams have no size limit."
+      dig-off: "Unused: Anti Dig-Down is off."
+      npc-no-window: "Unused: combat time is 0."
+      meetup-before-pvp: "Meetup starts before PvP."
+    choice-desc:
+      final-dimension:
+        overworld: "the game ends in the normal world"
+        nether: "everyone goes to the Nether and fights there"
+        end: "everyone goes to the End island and fights there"
+      meetup-mode:
+        gradual: "the border slowly shrinks to its final size"
+        jumps: "the border shrinks instantly at chosen minutes"
+        tp_center: "everyone is teleported to the center"
+      team-mode:
+        ffa: "free for all, no teams"
+        chosen: "everyone builds their team with /team"
+        random: "the host shuffles random teams"
+        red_vs_blue: "two big teams: red and blue"
+      spectators:
+        never: "only staff can spectate"
+        after_border: "dead players spectate once the border closes"
+        always: "dead players can always spectate"
+      strength-mode:
+        nerf: "Strength deals less damage"
+        disabled: "Strength can't be used"
+        vanilla: "Strength works as usual"
+    jumps-editor:
+      title: "<dark_gray>Border jumps editor"
+      entry-name: "<yellow>Jump {index}: <white>minute +{minute}</white> → <white>{size} blocks"
+      entry-lore:
+        - "<gray>At <white>{minute} min</white> after meetup starts,"
+        - "<gray>the border becomes <white>{size}×{size}</white>."
+        - ""
+        - "<green>Left / right click: <white>±1 minute"
+        - "<aqua>Shift + left / right: <white>±50 blocks"
+        - "<red>Q key: delete this jump"
+      add: "<green><bold>+ Add jump"
+      add-lore:
+        - "<gray>Adds a jump 5 minutes after the"
+        - "<gray>last one, at half its size."
+      help: "<yellow>How does it work?"
+      help-lore:
+        - "<gray>With the <white>Jumps</white> meetup mode the border"
+        - "<gray>changes size instantly at each minute"
+        - "<gray>listed (counted from meetup start)."
+        - "<gray>Players left outside are teleported in."
+  effects:
+    title: "<dark_gray>Potion effects"
+    title-admin: "<dark_gray>Staff » Potion effects"
+    key: "<dark_gray>{key}"
+    enabled: "<green>● Enabled"
+    disabled: "<red>● Disabled"
+    toggle-hint: "<yellow>Click to toggle"
+    enable-all: "<green>Enable all"
+    info: "<aqua>Disabled effects"
+    info-lore:
+      - "<gray>Disabled: <white>{count}"
+      - "<gray>Not applied when they come from a potion"
+      - "<gray>(drinkable, splash, lingering or arrow)."
+  books:
+    title: "<dark_gray>Book caps"
+    title-admin: "<dark_gray>Staff » Book caps"
+    limit: "<gray>Cap: <white>{value}"
+    uses-global: "general"
+    vanilla-max: "<dark_gray>Vanilla max: {max}"
+    global: "<aqua>General cap: <white>{value}"
+    hint:
+      - "<yellow>Left +1, right -1"
+      - "<yellow>Shift + click: use the general cap"
+  presets:
+    title: "<dark_gray>Presets"
+    item-name: "<gold><bold>{preset}"
+    description: "<gray>{text}"
+    summary-times: "<gray>PvP <white>{pvp}</white> · Meetup <white>{meetup}"
+    summary-border: "<gray>Border <white>{initial}</white> → <white>{final}</white> <dark_gray>({mode})"
+    summary-teams: "<gray>Teams: <white>{teams}"
+    summary-scenarios: "<gray>Scenarios: <white>{scenarios}"
+    unchanged: "unchanged"
+    load-hint: "<yellow>Left click: load"
+    load-lobby-only: "<red>Only loads in the lobby"
+    delete-hint: "<red>Shift + right click: delete"
+    empty: "<gray>No saved presets"
+    save: "<green><bold>Save current settings"
+    save-lore:
+      - "<gray>Saves the current rules and"
+      - "<gray>scenarios under a name (via chat)."
+  panel:
+    announcements: "<light_purple><bold>Announcements"
+    announcements-lore:
+      - "<gray>Edit or disable the PvP, meetup,"
+      - "<gray>border closed and winner announcements."
+    finish: "<green><bold>Finish game"
+    finish-lore:
+      - "<gray>Sends everyone back to the lobby now."
+    title: "<dark_gray>Host panel"
+    status: "<gold><bold>Game status"
+    status-lore:
+      - "<gray>Phase: <white>{state}"
+      - "<gray>Time: <white>{time}"
+      - "<gray>Alive: <white>{alive}</white> · Online: <white>{online}"
+      - "<gray>Host: <white>{host}"
+      - "<gray>World: <white>{world}"
+      - "<gray>Border: <white>{border}</white> · Scenarios: <white>{scenarios}"
+      - "<yellow>Click to refresh"
+    paused: "paused"
+    world-ready: "ready"
+    world-not-ready: "needs creating (/uhc world create)"
+    start: "<green><bold>Start game"
+    start-lore:
+      - "<gray>Validates everything, builds"
+      - "<gray>the teams and scatters."
+    force-start: "<yellow><bold>Force start"
+    started: "<gray>Game in progress"
+    pause: "<gold><bold>Pause"
+    resume: "<green><bold>Resume"
+    pause-unavailable: "<gray>Pause (only in game)"
+    cancel: "<red><bold>Cancel game"
+    cancel-lore:
+      - "<gray>Kicks everyone with the Discord link"
+      - "<gray>and enables the whitelist."
+      - "<yellow>Shift + click to confirm"
+    confirm-shift: "<yellow>To confirm, <white>shift + click</white>."
+    host: "<aqua><bold>Become host"
+    host-lore:
+      - "<gray>Current host: <white>{host}"
+    config: "<aqua><bold>Settings"
+    scenarios: "<gold><bold>Scenarios"
+    scenarios-lore:
+      - "<gray>Active: <white>{count}"
+    presets: "<gold><bold>Presets"
+    teams: "<white><bold>Shuffle teams"
+    teams-lore:
+      - "<gray>Mode: <white>{mode}</white> · Size: <white>{size}"
+      - "<gray>Teams built: <white>{count}"
+      - "<yellow>Click: /team randomize"
+    world: "<green><bold>World"
+    world-lore:
+      - "<yellow>Left: go to uhc_world"
+      - "<yellow>Right: back to the lobby"
+      - "<red>Shift + click: create a new world"
+    vanish-on: "<gray>Vanish: <green>enabled"
+    vanish-off: "<gray>Vanish: <red>disabled"
+    alerts: "<yellow>Alerts"
+    alerts-lore:
+      - "<gray>Fights (Battle Siren): <white>{fights}"
+      - ""
+      - "<yellow>Left click <gray>x-ray · <yellow>right <gray>fights"
+    whitelist-on: "<gray>Whitelist: <green>enabled"
+    whitelist-off: "<gray>Whitelist: <red>disabled"
+    revive: "<light_purple><bold>Revive player"
+    revive-lore:
+      - "<gray>Eliminated and online: <white>{count}"
+    spectate: "<aqua><bold>Spectate"
+    help: "<yellow><bold>Command help"
+    devmode-on: "<gold><bold>Developer Mode: <green>Enabled"
+    devmode-off: "<gold><bold>Developer Mode: <red>Disabled"
+    devmode-lore:
+      - "<gray>Testing match without automatic victory."
+      - "<gray>Forces PvP at 10s and Meetup at 60s."
+      - "<yellow>Click to toggle"
+    custom-recipes: "<gold><bold>Custom Recipes"
+    custom-recipes-lore:
+      - "<gray>Configured recipes: <white>{count}"
+      - "<yellow>Click to open editor"
+  revive:
+    title: "<dark_gray>Revive player"
+    item-name: "<yellow>{player}"
+    item-lore:
+      - "<gray>Kills: <white>{kills}"
+      - "<gray>Destination: <white>{dest}"
+      - "<green>Left: with their inventory"
+      - "<red>Right: without inventory"
+    dest-button: "<aqua><bold>Respawn destination"
+    destination: "<aqua><bold>Respawn destination"
+    dest-death: "Death location"
+    dest-team: "Next to their team"
+    dest-scatter: "Random late scatter"
+    dest-lore:
+      - "<gray>Selected: <white>{dest}"
+      - "<yellow>Click to change destination"
+    destination-lore:
+      - "<gray>Selected: <white>{dest}"
+      - "<yellow>Click to change destination"
+    empty: "<gray>No eliminated players online"
+    not-playing: "<gray>Only while the game is being played"
+  craft:
+    title: "<dark_gray>Custom Game Crafts"
+    recipe-selected: "<yellow>Recipe: <white>{recipe}"
+    active-badge: "<green>✔ ACTIVE"
+    inactive-badge: "<red>✖ INACTIVE"
+    click-to-view: "<yellow>Click to view this craft"
+    crystal-name: "Revive Crystal"
+    golden-head-name: "Golden Head"
+    workbench-name: "<gold><bold>Virtual Crafting Table"
+    workbench-lore:
+      - "<gray>Open a real crafting table"
+      - "<gray>to craft items freely."
+      - "<yellow>Click to open table"
+    editor-name: "<green><bold>Recipe Manager"
+    editor-lore:
+      - "<gray>Create and edit custom recipes."
+      - "<yellow>Click to manage recipes"
+    edit-this-recipe: "<yellow>▶ Click to edit this recipe in the editor"
+    viewer-hint: "<gray>This menu is a recipe viewer. Use the <yellow>Virtual Crafting Table <gray>to craft items."
+  join:
+    title: "<dark_gray>Game in progress"
+    join: "<green><bold>Join the game"
+    join-lore:
+      - "<gray>You join with a late scatter."
+    closed: "<red>Joining closed"
+    closed-lore:
+      - "<gray>This game can no longer be joined."
+    spectate: "<aqua><bold>Spectate"
+    spectate-lore:
+      - "<gray>No inventories or coordinates."
+    spectate-lore-staff:
+      - "<gray>As staff, no restrictions."
+    spectate-closed: "<gray>Spectating unavailable"
+    spectate-closed-lore:
+      - "<gray>The host doesn't allow spectators"
+      - "<gray>right now."
+  cancel: "<red>Cancel"
+  customrecipes:
+    title: "<dark_gray>Custom Recipes"
+    item-name: "<gold>{name}"
+    item-lore:
+      - "<gray>ID: <white>{id}"
+      - "<gray>Type: <white>{type}"
+      - "<gray>Status: <white>{status}"
+      - "<yellow>Left click: Edit"
+      - "<yellow>Right click: Toggle active"
+      - "<yellow>Shift + right click: Duplicate"
+      - "<red>Shift + left click: Delete"
+    deleted: "<gray>Recipe <white>{id}</white> deleted."
+    duplicated: "<green>Recipe duplicated as <white>{id}</white>."
+    create: "<green><bold>+ Create New Recipe"
+    create-lore:
+      - "<gray>Creates a recipe with 3x3, 2x2 grid"
+      - "<gray>or shapeless form."
+  recipeeditor:
+    title: "<dark_gray>Recipe Editor"
+    prompt-rename: "<yellow>Type the new recipe name in chat (or 'cancel'):</yellow>"
+    name-updated: "<green>Recipe name updated to: <white>{name}</white></green>"
+    grid-item-lore:
+      - "<gray>Configured ingredient."
+      - "<yellow>Click with item to replace"
+      - "<red>Click with empty hand to clear"
+    grid-empty: "<gray>(Empty)"
+    grid-empty-lore:
+      - "<yellow>Click with an item to place here"
+    type: "<gold><bold>Type: <yellow>{type}"
+    type-lore:
+      - "<gray>3x3 Shaped, 2x2 Shaped or Shapeless."
+      - "<yellow>Click to switch recipe type"
+    arrow: "<yellow>➡ Result"
+    result-title: "<green><bold>Result"
+    result-lore:
+      - "<gray>Material: <white>{material}"
+      - "<gray>Amount: <white>{amount}"
+      - "<yellow>Click with item to change"
+      - "<yellow>Right click: -1 / Left click: +1"
+    clear: "<red><bold>Clear Grid"
+    clear-lore:
+      - "<gray>Clears all placed ingredients."
+    info-name: "<aqua><bold>{name}"
+    info-lore:
+      - "<gray>Identifier: <white>{id}"
+    save: "<green><bold>Save Recipe"
+    save-lore:
+      - "<gray>Registers and enables the recipe."
+    guide-name: "<gold><bold>Guide: How to place items?"
+    guide-lore:
+      - "<yellow>• Item on cursor:"
+      - "<gray>  Click any grid slot or result slot"
+      - "<gray>  to place that material."
+      - "<yellow>• Number keys (1-9):"
+      - "<gray>  Hover over a slot and press 1-9"
+      - "<gray>  to place an item from your hotbar."
+      - "<yellow>• Drag cursor:"
+      - "<gray>  Drag across the grid to paint slots."
+      - "<yellow>• Shift + Left Click in inventory:"
+      - "<gray>  Inserts the item into first empty grid slot."
+      - "<yellow>• Shift + Right Click in inventory:"
+      - "<gray>  Sets the item as recipe RESULT."
+      - "<yellow>• Empty hand click:"
+      - "<gray>  On grid: removes the ingredient."
+      - "<gray>  On result: adjusts the amount."
+    result-set: "<green>Item set as the recipe result!"
+    no-result: "<red>You must define a result item."
+    no-ingredients: "<red>You must place at least one ingredient."
+    saved: "<green>Recipe <white>{name}</white> saved successfully."
+
+hud:
+  below-name: "<red>❤"
+  no-host: "No host"
+  killboard-header: "<red>» Players"
+  killboard-alive: "<white>{player}"
+  killboard-dead: "<gray>{player}"
+  killboard-pve: "<green>» PvE"
+  top-line: "<yellow>{pos}. <white>{player} <gray>{kills}"
+  top-empty: "<dark_gray>{pos}. -"
+
+bossbar:
+  elapsed: "<yellow>Game time: <white>{time}"
+  paused: "<yellow><bold>PAUSED</bold> <gray>· <white>{time}"
+  finished: "<gold>Game over <gray>· <white>{time}"
+  countdown: "<green>Starting in <white>{seconds}"
+  preparing: "<yellow>Preparing the game..."
+  scattering: "<yellow>Scattering..."
+
+actionbar:
+  pvp: "<red>PvP in <white>{time}"
+  meetup: "<gold>Meetup in <white>{time}"
+  border: "<aqua>Border: <white>{size}"
+  paused: "<yellow>Game paused"
+
+phase:
+  lobby: "Lobby"
+  scattering: "Scatter"
+  frozen: "Preparing"
+  grace: "PvP"
+  pvp: "Border"
+  meetup: "Meetup"
+  finished: "Finished"
+
+config:
+  line: "<gray>{key}: <white>{value}"
+  updated: "<green>{key} = <white>{value}"
+  changed-broadcast: "<yellow>The host changed <white>{option}</white>: <white>{value}"
+  unknown-key: "<red>Unknown key. Use /uhc config list."
+  invalid-bool: "<red>Invalid value: use true or false."
+  invalid-number: "<red>Invalid number."
+  out-of-range: "<red>Out of range ({min} to {max})."
+  invalid-choice: "<red>Invalid option. Options: {choices}"
+  invalid-duration: "<red>Invalid time. Examples: 90s, 20m, 1h30m (a bare number means minutes)."
+  list-hint: "<yellow>This rule is edited by command: <white>/uhc config set {key} a,b,c</white> (or <white>none</white> to clear it)."
+  game-finished: "<red>The game is over: the rules go back to the defaults for the next one."
+  teams-locked: "<red>Teams are already built: mode and size can't change while the game is running."
+  version-locked: "<red>The game version can only be changed in the lobby, before starting."
+  already-happened: "<red>That already happened in this game: it can't be changed."
+  meetup-started: "<red>The meetup already started: this can't be changed."
+  reset-lobby-only: "<red>Rules are restored in the lobby, before starting."
+  reset-done: "<gold>{player} restored the rules and scenarios to their defaults."
+  reset-after-game: "<gray>Rules and scenarios went back to their defaults."
+
+value:
+  at-meetup: "When meetup starts"
+  enabled: "Enabled"
+  disabled: "Disabled"
+  vanilla: "Vanilla"
+  until-pvp: "Until PvP"
+  by-speed: "Automatic (from speed)"
+  no-limit: "No limit"
+  none: "None"
+  never: "Never"
+  forbidden: "Forbidden"
+  items: "{count} items"
+  choice:
+    heads: "Heads"
+    team: "Team only"
+    all: "Everyone"
+    overworld: "Overworld (normal)"
+    nether: "Nether"
+    end: "End"
+    gradual: "Gradual border"
+    jumps: "Border jumps"
+    tp_center: "Teleport to center"
+    nerf: "Nerfed"
+    disabled: "Disabled"
+    vanilla: "Vanilla"
+    ffa: "FFA"
+    chosen: "Chosen teams"
+    random: "Random teams"
+    red_vs_blue: "Red vs Blue"
+    never: "Staff only"
+    after_border: "When the border closes"
+    always: "Always"
+    "1.21": "1.21"
+    "1.20": "1.20"
+    "1.19": "1.19"
+    "1.18": "1.18"
+    "1.17": "1.17"
+    "1.16": "1.16"
+    "1.15": "1.15"
+    "1.14": "1.14"
+    "1.13": "1.13"
+
+unit:
+  nether-border-initial: " blocks"
+  dimension-deadline-seconds: " s"
+  sculk-xp-percent: "%"
+  mob-cap-percent: "%"
+  golden-apple-rate: "%"
+  notch-apple-rate: "%"
+  ancient-gapple-percent: "%"
+  ancient-leggings-percent: "%"
+  ancient-regen-percent: "%"
+  revive-protection-seconds: " s"
+  border-initial: " blocks"
+  border-final: " blocks"
+  border-speed: " blocks/s"
+  border-keep-closing-size: " blocks"
+  border-damage: " HP/s"
+  nether-close-border: " blocks"
+  end-close-border: " blocks"
+  apple-rate: "%"
+  flint-rate: "%"
+  golden-heads-regen-seconds: " s"
+  golden-heads-absorption-points: " pts"
+  golden-heads-absorption-seconds: " s"
+  ender-pearl-damage: " HP"
+  strength-nerf-percent: "%"
+  trades-price-increase: "%"
+  combat-log-seconds: " s"
+  dig-down-max: " blocks"
+  team-size: " players"
+
+option:
+  locator-style:
+    name: "Locator bar style"
+    desc:
+      - "<gray>Heads: a bar with each player's head."
+      - "<gray>Vanilla: Minecraft's own (dots, always"
+      - "<gray>shows everyone)."
+  locator-targets:
+    name: "Locator bar: who it shows"
+    desc:
+      - "<gray>Team only: just your teammates."
+      - "<gray>Everyone: every alive player."
+      - "<gray>(Heads style only)"
+  golden-apple-rate:
+    name: "Golden apples (leaves)"
+    desc:
+      - "<gray>Chance that a leaf drops"
+      - "<gray>a golden apple."
+  notch-apple-rate:
+    name: "Notch apples (leaves)"
+    desc:
+      - "<gray>Chance that a leaf drops"
+      - "<gray>a Notch apple."
+  locator-bar:
+    name: "Locator bar"
+    desc:
+      - "<gray>The bar that shows where other players"
+      - "<gray>are. Off: it's hidden in every"
+      - "<gray>world and dimension."
+  nether-border-initial:
+    name: "Nether starting border"
+    desc:
+      - "<gray>Size of the Nether border at the start."
+      - "<gray>-1 = 1/8 of the overworld (like coordinates)."
+      - "<gray>It shrinks in the same proportion as the overworld."
+  dimension-deadline-seconds:
+    name: "Time to reach the meetup dimension"
+    desc:
+      - "<gray>When the meetup border closes, seconds to"
+      - "<gray>go to the dimension where the meetup is played."
+      - "<gray>After that, anyone not there gets Wither III"
+      - "<gray>until they go back. -1 = disabled."
+  auto-return-after-game:
+    name: "Return to lobby automatically"
+    desc:
+      - "<gray>On: 30 s after the end everyone goes back"
+      - "<gray>to the lobby. Off: they stay where they are"
+      - "<gray>(for the photo) until <white>/uhc finalizar</white>."
+  end-slowmo:
+    name: "Slow motion at the end"
+    desc:
+      - "<gray>When the game ends the world goes"
+      - "<gray>in slow motion for 5 seconds."
+  pvp-time:
+    name: "When PvP turns on"
+    desc:
+      - "<gray>How long after the start players"
+      - "<gray>can hit each other."
+      - "<gray>0 = fighting allowed from the start."
+  meetup-time:
+    name: "When meetup starts"
+    desc:
+      - "<gray>When the border starts closing"
+      - "<gray>to bring players together."
+  meetup-mode:
+    name: "How the border closes"
+    desc:
+      - "<gray>What the border does when meetup starts."
+  final-heal:
+    name: "Final heal"
+    desc:
+      - "<gray>Fully heals everyone once,"
+      - "<gray>at the time chosen below."
+  final-heal-time:
+    name: "When the final heal happens"
+    desc:
+      - "<gray>Game time when everyone"
+      - "<gray>is fully healed."
+  late-scatter-time:
+    name: "Late joining"
+    desc:
+      - "<gray>Until when someone who connects"
+      - "<gray>after the start can still join."
+      - "<gray>'Until PvP' is the usual choice."
+  border-initial:
+    name: "Map size at start"
+    desc:
+      - "<gray>Side of the playable square at start."
+      - "<gray>E.g. 2000 = from -1000 to +1000."
+  border-final:
+    name: "Final border size"
+    desc:
+      - "<gray>Side of the square that remains"
+      - "<gray>once the border finishes closing."
+  border-center-x:
+    name: "Map center (X)"
+    desc:
+      - "<gray>X coordinate of the border center."
+      - "<gray>Usually 0."
+  border-center-z:
+    name: "Map center (Z)"
+    desc:
+      - "<gray>Z coordinate of the border center."
+      - "<gray>Usually 0."
+  border-speed:
+    name: "Border speed"
+    desc:
+      - "<gray>Blocks per second the border shrinks"
+      - "<gray>in Gradual mode."
+      - "<gray>Higher = closes faster."
+  border-damage:
+    name: "Damage outside the border"
+    desc:
+      - "<gray>How much health you lose per second"
+      - "<gray>while outside the border."
+  border-teleport:
+    name: "Border TP"
+    desc:
+      - "<gray>If you end up outside the border, you"
+      - "<gray>get teleported inside instead of damaged."
+  border-duration:
+    name: "Border duration"
+    desc:
+      - "<gray>Seconds the border takes to go from"
+      - "<gray>its initial to its final size at meetup."
+      - "<gray>No value = the speed is used."
+  border-keep-closing:
+    name: "Keep closing border"
+    desc:
+      - "<gray>When the border finishes closing, it"
+      - "<gray>keeps shrinking down to the closing size."
+  border-final-duration:
+    name: "Final border duration"
+    desc:
+      - "<gray>Seconds the second part (keep"
+      - "<gray>closing) takes to finish."
+  border-keep-closing-size:
+    name: "Closing size"
+    desc:
+      - "<gray>How small the border gets when it"
+      - "<gray>keeps closing."
+  border-jumps:
+    name: "Border jumps"
+    desc:
+      - "<gray>In Jumps mode: at which meetup minute"
+      - "<gray>and to which size the border jumps."
+  nether:
+    name: "Nether Dimension"
+    desc:
+      - "<gray>Enable or disable Nether access."
+      - "<gray>Disabling mid-game ejects all players."
+  nether-close-time:
+    name: "Nether Timed Closure"
+    desc:
+      - "<gray>Game minute when Nether portals lock."
+      - "<gray>Closes on whichever comes first: time or border."
+  nether-close-border:
+    name: "Nether Border Closure"
+    desc:
+      - "<gray>Overworld border diameter that"
+      - "<gray>triggers Nether evacuation."
+  end:
+    name: "The End Dimension"
+    desc:
+      - "<gray>Enable or disable End access."
+      - "<gray>Disabling mid-game ejects all players."
+  end-close-time:
+    name: "End Timed Closure"
+    desc:
+      - "<gray>Game minute when End portals lock."
+      - "<gray>With DragonRush, stays open while dragon lives."
+  end-close-border:
+    name: "End Border Closure"
+    desc:
+      - "<gray>Overworld border diameter that"
+      - "<gray>triggers End evacuation."
+  apple-rate:
+    name: "Apple Drop Rate"
+    desc:
+      - "<gray>Percentage chance of apple drops"
+      - "<gray>from leaves (-1 = vanilla)."
+  flint-rate:
+    name: "Flint Drop Rate"
+    desc:
+      - "<gray>Percentage chance of flint drops"
+      - "<gray>from gravel (-1 = vanilla)."
+  golden-heads:
+    name: "Golden Heads"
+    desc:
+      - "<gray>Killed players drop their heads,"
+      - "<gray>crafted with 8 gold into a Golden Head."
+  golden-heads-regen-seconds:
+    name: "Golden Head: Regen Duration"
+    desc:
+      - "<gray>Duration in seconds of the regeneration"
+      - "<gray>effect from consuming a Golden Head."
+  golden-heads-regen-level:
+    name: "Golden Head: Regen Tier"
+    desc:
+      - "<gray>Potion tier of the regeneration"
+      - "<gray>effect granted by a Golden Head."
+  golden-heads-absorption-points:
+    name: "Golden Head: Absorption Hearts"
+    desc:
+      - "<gray>Absorption health points granted"
+      - "<gray>(4 points = 2 golden hearts)."
+  golden-heads-absorption-seconds:
+    name: "Golden Head: Absorption Duration"
+    desc:
+      - "<gray>Duration in seconds of the"
+      - "<gray>absorption golden hearts."
+  notch-apples:
+    name: "Notch Apples (God Apples)"
+    desc:
+      - "<gray>Allow or forbid crafting and"
+      - "<gray>consuming enchanted golden apples."
+  natural-regen:
+    name: "Natural Regeneration"
+    desc:
+      - "<gray>Allow passive health regeneration"
+      - "<gray>from having a full food bar."
+  ender-pearl-damage:
+    name: "Ender pearl damage"
+    desc:
+      - "<gray>Health lost when you throw"
+      - "<gray>an ender pearl."
+  potions:
+    name: "Potions System"
+    desc:
+      - "<gray>Master toggle for potion brewing"
+      - "<gray>and consumption in game."
+  potions-drinkable:
+    name: "Drinkable Potions"
+    desc:
+      - "<gray>Allow or forbid drinkable potion bottles."
+  potions-splash:
+    name: "Splash Potions"
+    desc:
+      - "<gray>Allow or forbid throwing splash potions."
+  potions-lingering:
+    name: "Lingering Potions"
+    desc:
+      - "<gray>Allow or forbid using lingering potions."
+  potions-disabled-effects:
+    name: "Disabled Potion Effects"
+    desc:
+      - "<gray>List of individual potion effects blocked."
+  strength-2:
+    name: "Fuerza II"
+    desc:
+      - "<gray>If off, Strength II can't be brewed or drunk."
+  strength-mode:
+    name: "Strength Potion Mode"
+    desc:
+      - "<gray>Strength potion combat setting:"
+      - "<gray>Nerfed, disabled, or vanilla."
+  strength-nerf-percent:
+    name: "Strength Nerf Percentage"
+    desc:
+      - "<gray>Percentage of extra attack damage"
+      - "<gray>retained with Strength nerf."
+  mace:
+    name: "Mace (1.21+ Weapon)"
+    desc:
+      - "<gray>Allow or forbid mace crafting and combat."
+  mace-nerf:
+    name: "Competitive Mace Nerf"
+    desc:
+      - "<gray>Enforces maximum enchantment caps"
+      - "<gray>configured below."
+  mace-max-density:
+    name: "Mace: Max Density Tier"
+    desc:
+      - "<gray>Maximum allowed enchantment tier (0 = blocked)."
+  mace-max-breach:
+    name: "Mace: Max Breach Tier"
+    desc:
+      - "<gray>Maximum allowed enchantment tier (0 = blocked)."
+  mace-max-wind-burst:
+    name: "Mace: Max Wind Burst Tier"
+    desc:
+      - "<gray>Maximum allowed enchantment tier (0 = blocked)."
+  mace-max-smite:
+    name: "Mace: Max Smite Tier"
+    desc:
+      - "<gray>Maximum allowed enchantment tier (0 = blocked)."
+  mace-max-bane-of-arthropods:
+    name: "Mace: Max Bane of Arthropods"
+    desc:
+      - "<gray>Maximum allowed enchantment tier (0 = blocked)."
+  mace-max-fire-aspect:
+    name: "Mace: Max Fire Aspect Tier"
+    desc:
+      - "<gray>Maximum allowed enchantment tier (0 = blocked)."
+  trades:
+    name: "Villager Trading"
+    desc:
+      - "<gray>Allow or forbid trading with villagers."
+  trades-price-increase:
+    name: "Villager Price Surcharge"
+    desc:
+      - "<gray>Percentage markup on all item demands"
+      - "<gray>requested by villagers."
+  trades-max-book-level:
+    name: "Global Trade Book Level Cap"
+    desc:
+      - "<gray>Max enchantment tier for librarian trades"
+      - "<gray>(0 = no global cap)."
+  trades-book-level-limits:
+    name: "Individual Enchantment Caps"
+    desc:
+      - "<gray>Specific maximum tier limits"
+      - "<gray>per enchanted book trade."
+  trades-halved-exp:
+    name: "Halved Trading Experience"
+    desc:
+      - "<gray>Villager trades yield only 50%"
+      - "<gray>of normal experience points."
+  team-mode:
+    name: "Team mode"
+    desc:
+      - "<gray>Solo or teams, and how"
+      - "<gray>teams are formed."
+  team-size:
+    name: "Team size"
+    desc:
+      - "<gray>Maximum players per team."
+  combat-log:
+    name: "Combat Log"
+    desc:
+      - "<gray>Punishes players who log out while fighting."
+  friendly-fire:
+    name: "Friendly fire"
+    desc:
+      - "<gray>Whether teammates can"
+      - "<gray>hurt each other."
+  team-inventory-view:
+    name: "See teammates' inventory"
+    desc:
+      - "<gray>Lets alive players see their teammates'"
+      - "<gray>inventory and team inventory (/ti)"
+      - "<gray>with /inv <name>."
+  spectator-inventory-view:
+    name: "Spectators see inventories"
+    desc:
+      - "<gray>Spectators see an alive player's inventory"
+      - "<gray>and armor by right-clicking them"
+      - "<gray>(Shift + right click = their /ti)."
+      - "<gray>Also with /inv <name>."
+  combat-log-seconds:
+    name: "Combat time"
+    desc:
+      - "<gray>Seconds you stay 'in combat' after"
+      - "<gray>hitting or being hit. Logging out"
+      - "<gray>during that time counts as fleeing."
+  revive-protection-seconds:
+    name: "Revive protection"
+    desc:
+      - "<gray>Seconds of Resistance V and Fire"
+      - "<gray>Resistance after /revive. 0 = none."
+  combat-log-npc:
+    name: "Dummy on combat log (NPC)"
+    desc:
+      - "<gray>If someone logs out in combat:"
+      - "<gray>On = a killable dummy stays behind."
+      - "<gray>Off = they are eliminated."
+  anti-dig-down:
+    name: "Anti Dig-Down"
+    desc:
+      - "<gray>Stops players from digging straight"
+      - "<gray>down to hide or travel fast."
+  dig-down-max:
+    name: "Blocks down allowed"
+    desc:
+      - "<gray>How many blocks in a row can be"
+      - "<gray>dug straight down."
+  arena-enabled:
+    name: "Practice arena"
+    desc:
+      - "<gray>PvP arena to practice"
+      - "<gray>in the lobby (/arena)."
+  spectators:
+    name: "Who can spectate"
+    desc:
+      - "<gray>Whether dead players can stay"
+      - "<gray>and watch the game."
+  spectators-auto-join:
+    name: "Spectate on join"
+    desc:
+      - "<gray>Whoever joins during a game and"
+      - "<gray>isn't playing becomes a spectator"
+      - "<gray>(staff choose with /uhc spectate)."
+  mob-cap-percent:
+    name: "Mob cap"
+    desc:
+      - "<gray>Percentage of the vanilla mob limit"
+      - "<gray>in the game worlds."
+      - "<gray>Fewer mobs = less lag."
+  hostile-mobs:
+    name: "Hostile mobs"
+    desc:
+      - "<gray>Off: hostile mobs don't spawn"
+      - "<gray>(natural, spawners, patrols...)."
+      - "<gray>Scenario and command mobs still do."
+  spectator-chat-isolated:
+    name: "Isolated spectator chat"
+    desc:
+      - "<gray>When on, alive players don't read"
+      - "<gray>what spectators write."
+  game-version:
+    name: "Combat version"
+    desc:
+      - "<gray>Mimics an older version's combat"
+      - "<gray>(attack cooldown, shields, etc.)."
+  developer-mode:
+    name: "Test mode"
+    desc:
+      - "<gray>For testing: the game plays normally, but it"
+      - "<gray>doesn't count for stats and the win isn't"
+      - "<gray>posted on Discord."
+  final-dimension:
+    name: "Where the game ends"
+    desc:
+      - "<gray>Go to Nether / Go to End: at the chosen"
+      - "<gray>time, every alive player is taken to that"
+      - "<gray>dimension and the game ends there."
+  final-dimension-time:
+    name: "When to go there"
+    desc:
+      - "<gray>Time when every alive player is"
+      - "<gray>teleported to the Nether or the End."
+  hud-bossbar:
+    name: "Top bar (bossbar)"
+    desc:
+      - "<gray>Shows the bar at the top of the screen"
+      - "<gray>with the game time and phase."
+  hud-actionbar:
+    name: "HUD action bar"
+    desc:
+      - "<gray>Shows the time until PvP/meetup at the"
+      - "<gray>bottom. That info is already on the scoreboard."
+  ironman:
+    name: "Ironman and Paperman"
+    desc:
+      - "<gray>Announces in chat the first player to take"
+      - "<gray>damage (Paperman) and the last one (Ironman)."
+  apple-all-leaves:
+    name: "Apples from all leaves"
+    desc:
+      - "<gray>The apple rate applies equally to every"
+      - "<gray>leaf type (birch, jungle, cherry...), not just oak."
+  team-customization:
+    name: "Custom teams"
+    desc:
+      - "<gray>Leaders can pick their team's color,"
+      - "<gray>icon and name (/team estilo)."
+  sculk-xp-percent:
+    name: "Sculk XP"
+    desc:
+      - "<gray>Percentage of the normal experience"
+      - "<gray>sculk blocks give when mined."
+  ancient-city-nerf:
+    name: "Ancient City nerf"
+    desc:
+      - "<gray>Controls how often Notch apples, diamond leggings"
+      - "<gray>and regeneration potions appear (see below)."
+  ancient-gapple-percent:
+    name: "Ancient City: Notch apples"
+    desc:
+      - "<gray>% of the times a Notch apple stays"
+      - "<gray>in the chest (0 = never, 100 = normal)."
+  ancient-leggings-percent:
+    name: "Ancient City: diamond leggings"
+    desc:
+      - "<gray>% of the times diamond leggings stay"
+      - "<gray>in the chest (0 = never, 100 = normal)."
+  ancient-regen-percent:
+    name: "Ancient City: regeneration potions"
+    desc:
+      - "<gray>% of the times a regeneration potion"
+      - "<gray>stays in the chest (0 = never, 100 = normal)."
+  head-pole:
+    name: "Heads on fences"
+    desc:
+      - "<gray>When a player dies, their head is placed on a"
+      - "<gray>Nether fence. Breaking it drops the head"
+      - "<gray>and removes the fence."
+
+ore:
+  diamond: "diamond"
+  gold: "gold"
+  iron: "iron"
+  copper: "copper"
+  coal: "coal"
+  redstone: "redstone"
+  lapis: "lapis"
+  emerald: "emerald"
+  quartz: "quartz"
+  debris: "ancient debris"
+
+staff:
+  vanish-on: "<gray>Vanish <green>enabled</green>."
+  vanish-off: "<gray>Vanish <red>disabled</red>."
+  whitelist-on: "<gray>Whitelist <green>enabled</green>."
+  whitelist-off: "<gray>Whitelist <red>disabled</red>."
+  xray-on: "<gray>X-ray alerts <green>enabled</green>."
+  xray-off: "<gray>X-ray alerts <red>disabled</red>."
+  devmode-on: "<gold>Developer mode <green>enabled</green>."
+  devmode-off: "<gold>Developer mode <red>disabled</red>."
+  spectate-queued: "<gray>You will spectate the next game instead of playing."
+  spectate-dequeued: "<gray>You will play the next game."
+  left-game: "<gray><white>{player}</white> (staff) left the game to spectate. It does not count as a death."
+  spectate-alive: "<red>You are alive in the game: you can't spectate."
+  reloaded: "<green>Files reloaded. <gray>The rules in use didn't change (to go back to the defaults: /uhc config reset)."
+
+xray:
+  summary: "<dark_red>[X-Ray]</dark_red> <white>{player}</white> <gray>mined in the last {seconds}s: {ores} <dark_gray>({x} {y} {z})"
+  summary-ore: "<white>{count} {ore}</white> <dark_gray>(total {total})</dark_gray>"
+  summary-separator: "<gray>, "
+  alert: "<dark_red>[X-Ray]</dark_red> <white>{player}</white> <gray>mined {ore} ({total}) at {x} {y} {z}"
+
+status:
+  line: "<gray>State: <white>{state}</white> | Paused: <white>{paused}</white> | Host: <white>{host}</white> | World: <white>{world}</white> (ready: {ready}) | Alive: <white>{alive}</white> | Time: <white>{time}</white> | Border: <white>{border}</white> | Scenarios: <white>{scenarios}"
+  extra: "<gray>Restart after game: <white>{restart}</white> | Spectator coordinates: <white>{coords}</white> | TPS: <white>{tps}"
+  coords-hidden: "hidden (PacketEvents)"
+  coords-visible: "visible (PacketEvents missing)"
+
+state:
+  enabled: "<green>Enabled"
+  disabled: "<red>Disabled"
+
+staff-compass:
+  name: "<light_purple><bold>Host Panel</bold> <gray>(right click)"
+  lore:
+    - "<gray>Quick staff access"
+    - "<gray>to configure the game."
+
+permaglow:
+  enabled: "<gold>[Permaglow] <yellow>Glowing effect enabled for all players!"
+  disabled: "<gold>[Permaglow] <gray>Glowing effect disabled."
+
+permakill:
+  day: "<yellow>[Permakill] Time set to day!"
+  night: "<blue>[Permakill] Time set to night!"
+
+player-swap:
+  swap: "<light_purple>[Player Swap] <white>{player1}</white> and <white>{player2}</white> swapped locations."
+
+poltergeist:
+  revealed: "<light_purple>[Poltergeist] <gray>PvP has started! Initial invisibility has ended."
+
+risky-retrieval:
+  sent: "<gold>[Risky Retrieval] <gray>Your mined ores were deposited into the Ender Chests at ±40, ±40."
+  unbreakable: "<red>[Risky Retrieval] Risky Retrieval chests are unbreakable."
+  stored: "<gold>[Risky Retrieval] <gray>{item} was sent to your Risky Retrieval Ender Chest."
+
+secret-teams:
+  team-list-disabled: "<red>Team list is disabled (Secret Teams)."
+
+sky-high:
+  damage: "<red>[Sky High] You are below the height limit! Move up to avoid damage."
+
+unscramble:
+  question: "<gold>[Unscramble] <yellow>Unscramble the word: <white><bold>{word}</bold></white>!"
+  solved: "<green>[Unscramble] <white>{player}</white> unscrambled the word <white>{word}</white> and earned a golden apple!"
+  winner: "<green>[Unscramble] <white>{player}</white> unscrambled the word <white>{word}</white> and earned a golden apple!"
+  timeout: "<gray>[Unscramble] Time is up. The word was: <white>{word}</white>."
+
+x-marks-the-spot:
+  item-name: "<gold>Tracker: {player}"
+  revealed: "<gold>[X Marks the Spot] <white>{player}</white> is at X: {x}, Y: {y}, Z: {z} ({world})."
+  not-found: "<red>[X Marks the Spot] Player not found or offline."
+  cant-target-self: "<red>[X Marks the Spot] You cannot track yourself."
+
+barebones:
+  station-blocked: "<red>[BareBones] Enchanting tables and anvils are disabled."
+  nether-blocked: "<red>[BareBones] The Nether is disabled in this scenario."
+
+rewarding-longshots:
+  reward: "<green>[Rewarding Longshots] <white>{player}</white> landed a long shot ({distance}m) and received {reward}!"
+
+krenzinator:
+  sword-cost: "<red>[Krenzinator] Crafting a diamond sword cost you 1 heart."
+  horses-disabled: "<red>[Krenzinator] Horses are disabled."
+
+gapple-roulette:
+  effect: "<gold>[Gapple Roulette] <yellow>You received a mysterious effect: <white>{effect}</white>."
+
+cupid:
+  healed: "<light_purple>[Cupid] You restored 1% health for landing your projectile."
+
+chump-charity:
+  rewarded: "<gold>[Chump Charity] <white>{player}</white> had the lowest health and received a charity golden apple."
+  healed: "<gold>[Chump Charity] <yellow>You had the lowest health and were healed by {amount} hearts."
+
+love-at-first-sight:
+  distance: "<light_purple>❤ Possible partner <white>{blocks}</white> blocks away"
+  distance-near: "<light_purple><bold>❤ Possible partner nearby!</bold> <white>{blocks}</white> blocks"
+  paired: "<light_purple>[Love at First Sight] <white>{player1}</white> and <white>{player2}</white> fell in love and teamed up!"
+  secret-partner: "<light_purple>[Love at First Sight] You fell in love with <white>{partner}</white> and are now on the same team!"
+
+superheroes:
+  power-assigned: "<gold>[SuperHeroes] Your assigned superpower is: <yellow><bold>{power}</bold></yellow>!"
+  assigned: "<gold>[SuperHeroes] Your assigned superpower is: <yellow><bold>{power}</bold></yellow>!"
+
+upgrades:
+  upgraded: "<green>[Upgrades] <gray>Your kill upgraded your <white>{item}</white><gray>: it now has <yellow>{enchant}</yellow><gray>."
+
+encyclopedia:
+  duplicated: "<green>[Encyclopedia] Your enchanted book has been successfully duplicated!"
+  grindstone-blocked: "<red>[Encyclopedia] The grindstone is disabled in this scenario."
+
+combatlog:
+  spawned: "<red><bold>[CombatLog]</bold> <white>{player}</white> disconnected in combat. A vulnerable dummy spawned (<yellow>{seconds}s</yellow>).</red>"
+  spawned-disconnect: "<gold><bold>[Disconnect]</bold> <white>{player}</white> disconnected: a zombie with their loot stays for <yellow>{seconds}s</yellow>. If it is killed, they die."
+  resumed: "<green>You have reconnected. Your combat dummy was safely removed.</green>"
+  killed: "<red><bold>[CombatLog]</bold> The combat dummy of <white>{player}</white> was killed by <white>{killer}</white>.</red>"
+
+anti-dig-down:
+  warning: "<red><bold>You cannot dig straight down more than {max} blocks!</bold> Build a proper staircase.</red>"
+
+arena:
+  corner-set: "<green>Arena corner {n}: <white>{x}, {y}, {z}</white>. <gray>(mark the other with /arena pos1 or pos2)"
+  corner-worlds: "<red>Both corners must be in the same world."
+  area-set: "<green>Arena zone: <white>{x1}, {y1}, {z1}</white> → <white>{x2}, {y2}, {z2}</white> <gray>({size} in {world})"
+  area-usage: "<red>Usage: /arena set <x1> <z1> <x2> <z2></red> <gray>(full height) or <white>/arena set <x1> <y1> <z1> <x2> <y2> <z2></white>. Also: <white>/arena pos1</white> and <white>/arena pos2</white> standing on each corner."
+  area-cleared: "<yellow>The arena zone was removed (building there is no longer allowed)."
+  area-none: "<gray>The arena has no zone. Mark it with <white>/arena pos1</white> and <white>/arena pos2</white> or <white>/arena set <x1> <z1> <x2> <z2></white>."
+  spawn-outside: "<yellow>Note: the arena spawn is outside the zone. Set it inside with <white>/arena setspawn</white>."
+  edge: "<red>That's the edge of the arena"
+  only-in-lobby: "<red>The practice arena is only available in the pre-game lobby.</red>"
+  disabled: "<red>The practice arena is disabled in the settings.</red>"
+  already-in: "<yellow>You are already in the practice arena. Type /arena to leave.</yellow>"
+  joined: "<green>You entered the Pre-UHC Practice Arena. Type <yellow>/arena</yellow> to leave.</green>"
+  left: "<yellow>You left the Practice Arena.</yellow>"
+  kill: "<gray>[Arena] <yellow>{victim}</yellow> was eliminated by <green>{killer}</green>.</gray>"
+  evacuated: "<yellow>The arena was closed because the tournament is starting.</yellow>"
+  spawn-set: "<green>Arena spawn location set to your position.</green>"
+
+inventory-view:
+  title: "<dark_gray>{player}'s inventory"
+  title-backpack: "<dark_gray>{player}'s team inventory"
+  self: "<red>To see your own inventory just press E."
+  not-running: "<red>Inventories can only be viewed during the game."
+  target-dead: "<red>{player} is not alive in the game."
+  team-disabled: "<red>The host didn't enable viewing teammates' inventories."
+  not-teammate: "<red>{player} is not on your team."
+  spectator-disabled: "<red>The host didn't enable spectators viewing inventories."
+  offline: "<red>{player} disconnected"
+  empty-slot: "<gray>Empty"
+  empty-helmet: "<gray>No helmet"
+  empty-chestplate: "<gray>No chestplate"
+  empty-leggings: "<gray>No leggings"
+  empty-boots: "<gray>No boots"
+  empty-offhand: "<gray>Empty off hand"
+  stats-name: "<yellow>{player}"
+  stats-lore:
+    - "<gray>Health: <red>{health}❤</red>"
+    - "<gray>Level: <green>{level}</green>"
+    - "<gray>Food: <gold>{food}/20</gold>"
+  show-backpack: "<gold>View team inventory (/ti)"
+  ti-lore:
+    - "<gray>Stored items: <white>{count}"
+    - "<yellow>Click to see the team inventory"
+  show-inventory: "<gold>View inventory"
+  live: "<gray>Updates every second"
+
+shieldless:
+  blocked: "<red>[Shieldless] Shields are disabled."
+
+scoreboard:
+  ffa: "<gray>FFA (solo)"
+  none: "N/A"
+  remaining:
+    lobby: "Waiting to start"
+    preparing: "Preparing..."
+    finished: "Finished"
+    paused: "Paused"
+    pvp: "PvP in {time}"
+    meetup: "Meetup in {time}"
+    border-moving: "Border closing"
+    border-closed: "Border closed"
+
+ironman:
+  remaining: "<gray><green>{left}</green> <gray>players left without taking damage for the <aqua>Ironman</aqua>."
+  paperman: "<red><bold>💔 PAPERMAN:</bold> <white>{player}</white> <gray>was the first to take damage. <green>{left}</green> <gray>left for <aqua>Ironman</aqua>."
+  lost: "<gold>💔 <white>{player}</white> <gray>took damage. <green>{left}</green> <gray>left for <aqua>Ironman</aqua>."
+  ironman: "<aqua><bold>🛡 IRONMAN:</bold> <white>{player}</white> <gray>is the last player who hasn't taken damage."
+
+diamond-limit:
+  kill-reward: "<aqua>💎 +{amount} diamonds for the kill"
+  progress: "<aqua>💎 Diamonds: <white>{mined}/{limit}"
+  reached: "<yellow>[Diamond Limit] You reached the limit of <white>{limit}</white> diamonds."
+  blocked: "<red>💎 You already reached the {limit} diamond limit"
+
+team-style:
+  title: "<dark_gray>Customize team"
+  open: "<light_purple><bold>Customize team"
+  open-lore:
+    - "<gray>Pick your team's color,"
+    - "<gray>icon and name."
+    - "<yellow>Click to open"
+  staff-hint: "<light_purple>Right click: edit (members, style, delete)"
+  preview-lore:
+    - "<gray>Color: <white>{color}"
+    - "<gray>Icon: <white>{icon}"
+    - "<gray>Name: <white>{name}"
+  colors-header: "<yellow><bold>Colors »"
+  colors-header-lore:
+    - "<gray>Pick the team color."
+    - "<gray>Gray ones are taken by another team."
+  icons-header: "<yellow><bold>Icons »"
+  icons-header-lore:
+    - "<gray>Pick the team icon."
+    - "<gray>The color only applies to the icon: [★] Player"
+  current: "<green>✔ Current"
+  used: "<red>Taken by another team"
+  click-color: "<yellow>Click to use this color"
+  click-icon: "<yellow>Click to use this icon"
+  rename: "<yellow><bold>Rename"
+  rename-lore:
+    - "<gray>Current name: <white>{name}"
+    - "<gray>Up to 16 characters."
+    - "<yellow>Click and type it in chat"
+  rename-prompt: "<yellow>Type the new team name in chat (or <white>cancel</white>):"
+  renamed: "<green>The team is now called <white>{name}</white>."
+  random: "<aqua><bold>Random"
+  random-lore:
+    - "<gray>Picks a free color and"
+    - "<gray>icon at random."
+  changed: "<green>Your team is now {tag}"
+  disabled: "<red>The host disabled team customization."
+  only-lobby: "<red>Teams can only be customized in the lobby, before the start."
+  bad-color: "<red>Invalid color. Use a code like <white>#FF5555</white> or a name like <white>red</white>, <white>gold</white>, <white>aqua</white>."
+  color-used: "<red>Another team already uses that color."
+  bad-icon: "<red>Invalid icon: it must be a single symbol, like <white>★</white>."
+  icon-used: "<red>Another team already uses that icon."
+  icon-not-allowed: "<red>That icon isn't on the list. Use <white>/team estilo</white> to see the available ones."
+  bad-name: "<red>The name must be 1 to 16 characters long."
+  name-used: "<red>There's already a team with that name."
+
+kt:
+  header: "<gold><bold>🗡 KT — Game top kills"
+  line: " {pos} <white>{name}</white> <gray>— <red>{kills}</red> kills"
+  line-dead: " {pos} <gray><st>{name}</st> — <red>{kills}</red> kills"
+  you: "<dark_gray>» <gray>Your kills: <white>{kills}"
+  empty: "<gray>Nobody has made a kill yet this game."
+
+discord:
+  no-webhook: "<yellow>To post it straight to your Discord, set the channel webhook: <white>/uhc discord webhook <link></white> <gray>(Discord » Channel settings » Integrations » Webhooks » Copy URL)"
+  usage-webhook: "<red>Usage: /uhc discord webhook <link> (host channel) or /uhc discord webhookwins <link> (wins channel)"
+  webhook-set: "<green>Webhook saved. Test it with <white>/uhc discord test</white>."
+  webhook-invalid: "<red>That link doesn't look like a Discord webhook (it must start with https://discord.com/api/webhooks/)."
+  webhook-sent: "<green>✔ Posted to Discord <gray>({parts} message/s)."
+  webhook-error: "<red>Couldn't post to Discord: <white>{error}"
+  no-result: "<red>No game has finished yet. Use this once there's a winner."
+  win-ready: "<green>Results for <white>UHC {number}</white> ready for Discord."
+  win-saved: "<gray>Also saved to <white>plugins/UHC/discord-win.md</white>. Edit the format in <white>discord-win-template.md</white>. To really mention someone: <white>/uhc discord link <player> <Discord id></white>."
+  usage-link: "<red>Usage: /uhc discord link <player> <Discord id> <gray>(or <white>remove</white> instead of the id)"
+  usage-number: "<yellow>The next game will be <white>UHC {number}</white>. To change it: <white>/uhc discord numero <n></white>"
+  bad-id: "<red>That's not a Discord id: it's 17 to 19 digits (Discord → right click the user → Copy ID, with developer mode on)."
+  linked: "<green>{player} is now linked to <white><@{id}></white> in the templates."
+  unlinked: "<gray>{player} is no longer linked; templates will show @{player}."
+  number-set: "<green>The next game will be <white>UHC {number}</white>."
+  bad-number: "<red>It must be a number, for example <white>/uhc discord numero 52</white>."
+  ready: "<green>Discord template ready <gray>({chars} characters)."
+  copy-button: "<aqua><bold>[📋 Click to copy the template]</bold></aqua> <gray>and paste it in Discord with Ctrl+V"
+  saved: "<gray>It was also saved to <white>plugins/UHC/discord-uhc.md</white>. Edit the format in <white>discord-template.md</white>."
+  too-long: "<yellow>Heads up: it has {chars} characters and Discord allows 2000 per message (4000 with Nitro). To shorten it, replace <white>{scenarios}</white> with <white>{scenario-names}</white> in discord-template.md."
+  error: "<red>Couldn't build the template: {error}"
+  word-yes: "Yes"
+  word-no: "No"
+  from-start: "From the start"
+  tp-center: "TP to center"
+  blocks-per-second: "blocks/s"
+  border-tp: "Teleports you inside"
+  all-leaves: "(all leaves)"
+  closes-at: "closes at"
+  closes-border: "closes at border"
+  vanilla: "Vanilla (no scenarios)"
+
+team-admin:
+  delete: "<red><bold>Delete team</bold>"
+  delete-lore:
+    - "<gray>Disbands the team. In the lobby its"
+    - "<gray>members end up with no team; mid-game"
+    - "<gray>each one keeps playing solo."
+    - ""
+    - "<red>Shift + click to confirm"
+  delete-confirm: "<yellow>To delete the team <white>Shift + click</white> the TNT."
+
+endgame:
+  held: "<gold>🏆 The game is over. <gray>Everyone stays here for the photo: an admin uses <white>/uhc finalizar</white> to return to the lobby."
+  not-finished: "<red>The game hasn't finished yet."
+  returning: "<green>Returning to the lobby..."
+
+compass:
+  no-teleport: "<red>The compass doesn't teleport during the game."
+
+kits:
+  arena-classic-name: "Practice (iron)"
+  selected-arena: "<green>The arena uses the kit <white>{kit}</white>."
+  selected-arena-classic: "<green>The arena uses the usual practice kit (iron)."
+  classic-name: "Classic (scenarios.yml)"
+  menu:
+    current-arena: "<aqua><bold>Arena kit: <white>{kit}"
+    current-lore-arena:
+      - "<gray>Players get it when they join"
+      - "<gray>/arena and every time they die there."
+    kit-selected-arena: "<green>✔ This is the arena kit"
+    kit-select-arena: "<yellow>Click: use it in the arena"
+    classic-arena: "<white><bold>Practice kit"
+    classic-arena-lore:
+      - "<gray>The usual one: iron, Sharpness I sword,"
+      - "<gray>bow, rod, 3 golden apples."
+      - "<yellow>Click: use it in the arena"
+    classic-arena-lore-selected:
+      - "<gray>The usual one: iron, Sharpness I sword,"
+      - "<gray>bow, rod, 3 golden apples."
+      - "<green>✔ This is the arena kit"
+    target-meetup: "<aqua><bold>Choosing: UHC Meetup kit"
+    target-arena: "<red><bold>Choosing: arena kit"
+    target-lore:
+      - "<gray>Click to switch between the"
+      - "<gray>UHC Meetup kit and the arena kit."
+    new: "<green><bold>Create new kit"
+    new-lore:
+      - "<gray>Clears your inventory (without the lobby"
+      - "<gray>star and compass) to build the kit."
+      - "<gray>Then: Save my inventory as a kit."
+    finish: "<aqua><bold>Finish building kits"
+    finish-lore:
+      - "<gray>Clears your inventory and gives back"
+      - "<gray>the lobby star and compass."
+    title: "<dark_aqua><bold>UHC Meetup kits"
+    current: "<aqua><bold>Game kit: <white>{kit}"
+    current-lore-on:
+      - "<gray>Every player gets it when they spawn."
+    current-lore-off:
+      - "<gray>Every player gets it when they spawn."
+      - "<red>Note: the UHC Meetup scenario is disabled."
+    kit-name: "<yellow><bold>{kit}"
+    kit-items: "<gray>Items: <white>{count}"
+    kit-armor: "<gray>Armor (helmet→boots): <white>{armor}"
+    kit-selected: "<green>✔ This is the kit for this game"
+    kit-select: "<yellow>Click: use it in the game"
+    kit-actions:
+      - "<gray>Right click: view the kit"
+      - "<gray>Shift + click: load it into your inventory (to edit)"
+      - "<gray>Shift + right click: delete"
+    save: "<green><bold>Save my inventory as a kit"
+    save-lore:
+      - "<gray>Build the kit in your inventory (hotbar,"
+      - "<gray>armor and offhand included) and save it."
+      - "<gray>Using the name of an existing kit"
+      - "<gray>replaces it (that's how you edit a kit)."
+    classic: "<white><bold>Classic kit"
+    classic-lore:
+      - "<gray>The kit written in scenarios.yml."
+      - "<yellow>Click: use it in the game"
+    classic-lore-selected:
+      - "<gray>The kit written in scenarios.yml."
+      - "<green>✔ This is the kit for this game"
+    help: "<aqua><bold>How do I edit a kit?"
+    help-lore:
+      - "<gray>New: <white>Create new kit</white> button."
+      - "<white>1.</white> <gray>Shift + click the kit: it loads"
+      - "<gray>   into your inventory."
+      - "<white>2.</white> <gray>Change whatever you want (creative"
+      - "<gray>   mode makes it easier)."
+      - "<white>3.</white> <gray>Save my inventory as a kit, with"
+      - "<gray>   the same name."
+  preview:
+    title: "<dark_aqua>Kit: {kit}"
+    icon: "<yellow><bold>Kit icon"
+    icon-lore:
+      - "<gray>Hold an item in your hand and"
+      - "<gray>click here to use it as the icon."
+  save-prompt: "<yellow>Type the kit name in chat (letters, numbers, - and _). <gray>«cancel» = don't save"
+  bad-name: "<red>Invalid name: use letters, numbers, - or _ (up to 24)."
+  empty-inventory: "<red>Your inventory is empty: build the kit first."
+  saved: "<green>Kit <white>{kit}</white> saved."
+  updated: "<green>Kit <white>{kit}</white> updated."
+  selected: "<green>This game uses the kit <white>{kit}</white>."
+  selected-classic: "<green>This game uses the classic kit (scenarios.yml)."
+  loaded: "<green>You loaded the kit <white>{kit}</white> into your inventory. <gray>Edit it and save it with the same name."
+  cant-load-playing: "<red>You can't load a kit while you're playing."
+  delete-confirm: "<yellow>To delete the kit <white>{kit}</white> Shift + right click again."
+  deleted: "<red>Kit <white>{kit}</white> deleted."
+  not-found: "<red>The kit <white>{kit}</white> doesn't exist. <gray>See the list with /uhc kit lista"
+  icon-changed: "<green>You changed the icon of the kit <white>{kit}</white>."
+  icon-hint: "<yellow>Hold the item you want as the icon and click again."
+  list: "<gray>Kits: <white>{kits}"
+  usage: "<gray>Usage: <yellow>/uhc kit <lista|dar|nuevo|guardar|terminar|usar|cargar|borrar|clasico> [name]"
+  new-started: "<green>Inventory cleared to build a new kit. <gray>Add whatever you want (creative mode makes it easier) and save it with <yellow>/uhc kit guardar <name></yellow> or from <yellow>/uhc kit</yellow>. When done: <yellow>/uhc kit terminar</yellow>"
+  finished: "<gray>Done: your inventory was cleared and the lobby items are back."
+  not-editing: "<red>You're not building any kit."
+  received: "<green>You received the kit <white>{kit}</white>."
+  given: "<green>Kit <white>{kit}</white> given to <white>{player}</white> <gray>({count})."
+  everyone: "everyone alive"
+  usage-give: "<gray>Usage: <yellow>/uhc kit dar <player|todos> [kit]</yellow> <gray>(no kit = the game kit)"
+
+cobweb-limit:
+  progress: "<gray>🕸 Cobwebs: <white>{used}/{limit}"
+  blocked: "<red>🕸 You can only carry {limit} cobwebs"
+
+limited-enchants:
+  capped: "<yellow>✦ Enchantments capped to the game's maximum level"
+
+banned-enchants:
+  capped: "<yellow>✦ Banned enchantments were removed or lowered"
+
+lunge-nerf:
+  used: "<aqua>➹ Lunge used: <white>{seconds}s</white> cooldown"
+  cooldown: "<red>➹ Lunge on cooldown: <white>{seconds}s"
+
+arena-item:
+  name: "<red><bold>Practice arena</bold> <gray>(right click)"
+  lore:
+    - "<gray>Practice PvP while the game"
+    - "<gray>starts. To leave: <white>/arena</white>"
+
+mace-ban:
+  blocked: "<red>⚒ The mace is banned in this game"
+
+wind-charge-limit:
+  progress: "<gray>🌀 Wind charges: <white>{used}/{limit}"
+  blocked: "<red>🌀 You already used your {limit} wind charges"
+
+team-edit:
+  title: "<dark_aqua><bold>Edit team: {team}"
+  move-title: "<dark_aqua><bold>Move {player}"
+  add-title: "<dark_aqua><bold>Add to {team}"
+  header-lore:
+    - "<gray>Click a player: move them to another team."
+    - "<gray>Right click: make them leader."
+  leader: "<gold>★ Leader"
+  online: "<green>Online"
+  offline: "<gray>Offline"
+  click-move: "<yellow>Click: move to another team"
+  click-leader: "<yellow>Right click: make leader"
+  leader-set: "<green><white>{player}</white> is now the team leader."
+  add: "<green><bold>Add player"
+  add-lore:
+    - "<gray>Add an online player to this"
+    - "<gray>team (takes them out of theirs)."
+  click-here: "<yellow>Click: move them to this team"
+  new-team: "<green><bold>New team"
+  new-team-lore:
+    - "<gray>Creates a new team with only them."
+  no-team: "<red><bold>No team"
+  no-team-lore:
+    - "<gray>Removes them from their team (lobby only)."
+  now-in: "Now in"
+  without-team: "<gray>No team"
+  click-add: "<yellow>Click: add them to the team"
+  moved: "<green><white>{player}</white> moved to team <white>{team}</white>."
+  removed: "<yellow><white>{player}</white> has no team now."
+  gone: "<red>This team no longer exists."
+
+no-bookshelves:
+  blocked: "<red>📚 Bookshelves are banned in this game"
+
+restart:
+  confirm: "<yellow>Restart the server? Type <white>/uhc restart confirm</white> to confirm."
+  confirm-running: "<red>A game is running.</red> <yellow>Restarting will lose it. To do it anyway: <white>/uhc restart confirm</white>"
+  now: "<red><bold>The server restarts in 3 seconds</bold> <gray>(requested by {player})."
+
+alerts:
+  state-on: "on"
+  state-off: "off"
+  status-fights: "<gray>Fight alerts: <white>{state}"
+  status-xray: "<gray>X-ray alerts: <white>{state}"
+  status-team-chat: "<gray>See team chats: <white>{state}"
+  team-chat-on: "<gray>You now see team chats <green>(on)</green>."
+  team-chat-off: "<gray>You no longer see team chats <red>(off)</red>."
+  usage: "<gray>Usage: <yellow>/uhc alertas fights [on|off]"
+  usage-admin: "<gray>Usage: <yellow>/uhc alertas <peleas|chat|todas> [on|off]"
+  fights-on: "<gray>Fight alerts <green>enabled</green>."
+  fights-off: "<gray>Fight alerts <red>disabled</red>."
+  hover-player: "<yellow>Click to go to <white>{player}"
+  hover-fight: "<yellow>Click to go to <white>{x}, {y}, {z}"
+  tp-usage: "<red>Usage: /uhc tp <x> <y> <z> [world]"
+  tp-world: "<red>That world doesn't exist or isn't a game world."

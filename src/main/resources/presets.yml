@@ -1,0 +1,46 @@
+# ============================================================
+#  UHC — configuraciones guardadas (presets)
+#  Se cargan desde /uhc config (botón Presets) o con /uhc preset load <nombre>.
+#  Cada preset solo necesita las reglas que cambia: el resto sale de la sección
+#  game de config.yml. Si un preset tiene "scenarios", deja activos exactamente esos;
+#  si no la tiene, los scenarios no se tocan.
+#  Los presets guardados desde el juego (/uhc preset save) traen todas las reglas.
+# ============================================================
+
+presets:
+  corto:
+    description: "UHC corto: PvP 15m, meetup 35m, borde 2000"
+    icon: CLOCK
+    settings:
+      pvp-time: 15m
+      meetup-time: 35m
+      final-heal-time: 10m
+      border-initial: 2000
+      border-final: 100
+      border-speed: 1.5
+    scenarios: [cutclean]
+  largo:
+    description: "UHC largo: PvP 45m, meetup 1h30m, borde 5000"
+    icon: COMPASS
+    settings:
+      pvp-time: 45m
+      meetup-time: 1h30m
+      final-heal-time: 30m
+      border-initial: 5000
+      border-final: 100
+      border-speed: 1.0
+    scenarios: []
+  meetup:
+    description: "Meetup: kit de BuildUHC, PvP desde el inicio, borde 300"
+    icon: DIAMOND_SWORD
+    settings:
+      pvp-time: 0s
+      meetup-time: 1m
+      final-heal: false
+      late-scatter-time: -1
+      border-initial: 300
+      border-final: 50
+      border-speed: 0.5
+      nether: false
+      end: false
+    scenarios: [uhc-meetup]

@@ -1,0 +1,101 @@
+{
+  "version": 3,
+  "ip": "atlasmc.kinetic.host",
+  "lobby": {
+    "title": {
+      "title": "<bold>ATLAS UHC",
+      "animated": true,
+      "colors": [
+        "gold",
+        "yellow"
+      ],
+      "steps": 30
+    },
+    "lines": [
+      "",
+      " <#5E7EFF>👥 Jugadores: <white><online-players>/<max-players>",
+      "",
+      " <#A6F52F>♛ Host:",
+      " <white>→ <game-host>",
+      "",
+      " <#FFC30D><bold>ATLASMC.KINETIC.HOST"
+    ]
+  },
+  "game": {
+    "title": {
+      "title": "<bold>ATLAS UHC",
+      "animated": true,
+      "colors": [
+        "gold",
+        "yellow"
+      ],
+      "steps": 25
+    },
+    "player-health-display": "  → <white><player-name>: <red><player-health><status-symbol>",
+    "max-players-health-to-display": 4,
+    "skip-dead-players": true,
+    "symbols": {
+      "alive": "❤",
+      "dead": "<gray>☠",
+      "disconnected": "<#DBDBDB>✖"
+    },
+    "lines": [
+      "",
+      " <#6DE50B>✦ Parte: <white><game-state>",
+      " <white>→ <remaining-state-time>",
+      "",
+      " <#59D5FF>❑ Worldborder:",
+      " <white>→ ±<world-border> ʙʟ.",
+      "",
+      " <#F74E2D>🕒 Tiempo Jugado:",
+      " <white>→ <game-time>",
+      "",
+      " <#9466FF>👤 Tu Equipo: <white><team:'<team-id>':'<alive>/<members> ᴠɪᴠᴏꜱ':'<gray>Sin equipo'>",
+      "",
+      " <#FFC30D><bold>ATLASMC.KINETIC.HOST"
+    ]
+  },
+  "end": {
+    "title": {
+      "title": "<bold>ATLAS UHC",
+      "animated": true,
+      "colors": [
+        "gold",
+        "yellow"
+      ],
+      "steps": 25
+    },
+    "lines": [
+      "",
+      " <#FFEE36>🥇 Ganador:",
+      " <white>→ <winner-team>",
+      "",
+      " <#B8CBE0>🛡 Ironman:",
+      " <white>→ <ironman>",
+      "",
+      " <#FF3B3B>💔 Paperman:",
+      " <white>→ <paperman>",
+      "",
+      " <#94FFFF>🗡 KT (Top Kills):",
+      " <white>→ <top-kills>",
+      "",
+      " <#FFC30D><bold>ATLASMC.KINETIC.HOST"
+    ]
+  },
+  "tab": {
+    "header": [
+      "",
+      "<gradient:gold:yellow>✧･ﾟ: ✧･ﾟ: <bold>ATLAS MC</bold> :･ﾟ✧ :･ﾟ✧</gradient>",
+      ""
+    ],
+    "footer": [
+      "",
+      "<#7CFC9A><bold>FOUNDER:",
+      "<gray>| <white>Sreturnsx</white> |",
+      "",
+      "<gray>Jugadores: <white><online-players>/<max-players></white> <dark_gray>·</dark_gray> Ping: <white><ping>ms",
+      "<#FFC30D><bold>ATLASMC.KINETIC.HOST",
+      ""
+    ]
+  }
+}
