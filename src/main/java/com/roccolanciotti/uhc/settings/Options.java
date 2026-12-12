@@ -89,8 +89,9 @@ public final class Options {
    public static final Option TRADES_MAX_BOOK_LEVEL = Option.integer("trades-max-book-level", 0, 0, 10, 1, Material.BOOKSHELF);
    public static final Option TRADES_BOOK_LIMITS = Option.list("trades-book-level-limits", List.of(), Material.ENCHANTED_BOOK);
    public static final Option TRADES_HALVED_EXP = Option.bool("trades-halved-exp", false, Material.EXPERIENCE_BOTTLE);
-   public static final Option TEAM_MODE = Option.choice("team-mode", "FFA", List.of("FFA", "CHOSEN", "RANDOM", "RED_VS_BLUE"), Material.WHITE_BANNER);
+   public static final Option TEAM_MODE = Option.choice("team-mode", "FFA", List.of("FFA", "CHOSEN", "RANDOM", "RED_VS_BLUE", "CAPTAINS"), Material.WHITE_BANNER);
    public static final Option TEAM_SIZE = Option.integer("team-size", 2, 2, 50, 1, Material.PLAYER_HEAD);
+   public static final Option CAPTAINS_TEAMS = Option.integer("captains-teams", 2, 2, 20, 1, Material.GOLDEN_HELMET);
    public static final Option TEAM_INVENTORY_VIEW = Option.bool("team-inventory-view", false, Material.CHEST);
    public static final Option SPECTATOR_INVENTORY_VIEW = Option.bool("spectator-inventory-view", true, Material.ENDER_EYE);
    public static final Option TEAM_CUSTOMIZATION = Option.bool("team-customization", true, Material.LOOM);
@@ -216,6 +217,7 @@ public final class Options {
          TRADES_HALVED_EXP,
          TEAM_MODE,
          TEAM_SIZE,
+         CAPTAINS_TEAMS,
          FRIENDLY_FIRE,
          TEAM_CUSTOMIZATION,
          TEAM_INVENTORY_VIEW,

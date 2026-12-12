@@ -28,7 +28,7 @@ public enum OptionCategory {
          Options.BORDER_CENTER_Z
       )
    ),
-   TEAMS("teams", Material.WHITE_BANNER, List.of(Options.TEAM_MODE, Options.TEAM_SIZE, Options.TEAM_CUSTOMIZATION, Options.FRIENDLY_FIRE, Options.TEAM_INVENTORY_VIEW)),
+   TEAMS("teams", Material.WHITE_BANNER, List.of(Options.TEAM_MODE, Options.TEAM_SIZE, Options.CAPTAINS_TEAMS, Options.TEAM_CUSTOMIZATION, Options.FRIENDLY_FIRE, Options.TEAM_INVENTORY_VIEW)),
    COMBAT("combat", Material.IRON_SWORD, List.of(Options.COMBAT_LOG_SECONDS, Options.COMBAT_LOG_NPC)),
    DIMENSIONS(
       "dimensions",
