@@ -1,5 +1,5 @@
 name: UHC
-version: '1.11.0'
+version: '1.12.0'
 main: com.roccolanciotti.uhc.UHCPlugin
 api-version: '1.21'
 author: Rocco Lanciotti
@@ -49,7 +49,7 @@ commands:
     aliases: [tl, teamlocation]
   stats:
     description: Estadísticas globales (también con la tecla G de Acciones rápidas)
-    usage: /stats [jugador|top]
+    usage: /stats [jugador|buscar|general|top]
     aliases: [estadisticas, est]
   c:
     description: Activa o desactiva el chat de equipo (todo lo que escribas va a tu equipo)
