@@ -245,6 +245,39 @@ public final class HostMenu extends Menu {
          this.refresh();
       });
 
+      // 40 · Capitanes (modo de equipos CAPTAINS)
+      boolean capt = s.choice(Options.TEAM_MODE).equals("CAPTAINS");
+      int captTeams = s.integer(Options.CAPTAINS_TEAMS);
+      int captChosen = this.plugin.captains() != null ? this.plugin.captains().chosenCaptains().size() : 0;
+      this.set(40, new ItemBuilder(Material.GOLDEN_HELMET)
+         .name(t("<gold> » Capitanes: " + (capt ? "<green>Activado" : "<red>Desactivado")))
+         .lore(lines(
+            "<gray>» Equipos: <white>" + captTeams,
+            "<gray>» Capitanes elegidos: <white>" + captChosen + "/" + captTeams + " <gray>(el resto al azar)",
+            "",
+            "<gray>» <b><yellow>Click Izquierdo</yellow> " + (capt ? "<red>Desactivar</red>" : "<green>Activar</green>") + "</b>",
+            "<gray>» <b><yellow>Click Derecho</yellow></b> <white>+1 equipo",
+            "<gray>» <b><yellow>Shift + Click Derecho</yellow></b> <white>-1 equipo",
+            "<gray>» <b><yellow>Shift + Click Izquierdo</yellow></b> <white>elegir capitanes",
+            "",
+            "<yellow>(?) <gray>Al empezar, cada capitán elige de a un",
+            "<gray>jugador por turno desde un menú. Cuando se",
+            "<gray>elige al último, empieza el scatter."))
+         .glow(capt)
+         .hideAll().build(), e -> {
+         if (e.isShiftClick() && e.isLeftClick()) {
+            new com.roccolanciotti.uhc.team.CaptainsDraft.SetupMenu(this.plugin, this.viewer, this, this.plugin.captains()).open();
+            return;
+         } else if (e.isRightClick()) {
+            this.change(Options.CAPTAINS_TEAMS, Math.max(2, Math.min(20, captTeams + (e.isShiftClick() ? -1 : 1))));
+         } else {
+            this.change(Options.TEAM_MODE, capt ? "RANDOM" : "CAPTAINS");
+         }
+
+         this.click();
+         this.refresh();
+      });
+
       // 30 · Final Heal (clic izq. activa, clic der. cambia cuándo llega)
       boolean fh = s.bool(Options.FINAL_HEAL);
       int fhTime = s.integer(Options.FINAL_HEAL_TIME);

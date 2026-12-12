@@ -28,7 +28,7 @@ import org.bukkit.entity.Player;
 public final class TeamMenu extends Menu {
    private static final int[] TEAM_SLOTS = new int[]{10, 11, 12, 13, 14, 15, 16, 19, 20, 21, 22, 23, 24, 25, 28, 29, 30, 31, 32, 33, 34};
    private static final int[] INVITE_SLOTS = new int[]{38, 39, 40, 41, 42};
-   private static final List<String> MODES = List.of("FFA", "CHOSEN", "RANDOM", "RED_VS_BLUE");
+   private static final List<String> MODES = List.of("FFA", "CHOSEN", "RANDOM", "RED_VS_BLUE", "CAPTAINS");
    private int page = 0;
 
    public TeamMenu(UHCPlugin plugin, Player viewer, Menu parent) {
