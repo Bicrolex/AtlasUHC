@@ -263,6 +263,8 @@ public final class UHCPlugin extends JavaPlugin {
       this.ironman.start();
       this.stats = new com.roccolanciotti.uhc.stats.StatsService(this);
       this.stats.start();
+      this.captains = new com.roccolanciotti.uhc.team.CaptainsDraft(this);
+      this.captains.start();
       new com.roccolanciotti.uhc.hud.SpectatorCoords(this).start();
       this.mace.start();
       this.getServer().getOnlinePlayers().forEach(this.game::sendToLobby);
@@ -503,6 +505,12 @@ public final class UHCPlugin extends JavaPlugin {
    }
 
    private com.roccolanciotti.uhc.stats.StatsService stats;
+
+   private com.roccolanciotti.uhc.team.CaptainsDraft captains;
+
+   public com.roccolanciotti.uhc.team.CaptainsDraft captains() {
+      return this.captains;
+   }
 
    public com.roccolanciotti.uhc.stats.StatsService stats() {
       return this.stats;
