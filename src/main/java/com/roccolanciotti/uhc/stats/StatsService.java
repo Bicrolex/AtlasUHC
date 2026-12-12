@@ -10,6 +10,7 @@ import io.papermc.paper.registry.data.dialog.ActionButton;
 import io.papermc.paper.registry.data.dialog.DialogBase;
 import io.papermc.paper.registry.data.dialog.action.DialogAction;
 import io.papermc.paper.registry.data.dialog.body.DialogBody;
+import io.papermc.paper.registry.data.dialog.input.DialogInput;
 import io.papermc.paper.registry.data.dialog.type.DialogType;
 import java.io.File;
 import java.io.IOException;
@@ -17,6 +18,10 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 import java.util.List;
 import java.util.Locale;
 import java.util.UUID;
@@ -26,22 +31,33 @@ import org.bukkit.Bukkit;
 import org.bukkit.OfflinePlayer;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.Material;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 
 /**
- * Estadísticas globales de cada jugador (stats.yml): asesinatos, partidas jugadas, ironmans y papermans,
- * más el Top Killers. Se ven con la tecla de Acciones rápidas (G) o con /stats.
+ * Estadísticas globales (stats.yml). Por jugador: kills, muertes, arma favorita, ironmans, papermans,
+ * manzanas de oro consumidas y mejor compañero. Generales del server: totales, mejor dúo, récord y Top Killers. Se ven con la tecla de Acciones rápidas (G) o con /stats.
  * Las partidas en Modo Pruebas no cuentan.
  */
 public final class StatsService implements Listener {
    public static final Key MENU = Key.key("uhc", "menu");
    public static final Key MY = Key.key("uhc", "stats");
    public static final Key TOP = Key.key("uhc", "top");
+   public static final Key GENERAL = Key.key("uhc", "general");
+   public static final Key SEARCH = Key.key("uhc", "search");
+   public static final Key SEARCH_GO = Key.key("uhc", "search_go");
+   private static final String VIEW = "ver/";
    private final UHCPlugin plugin;
    private final File file;
    private YamlConfiguration yaml;
+   // datos de la partida en curso (se guardan solo si la partida termina y no es de prueba)
+   private final Map<UUID, Integer> pDeaths = new HashMap<>();
+   private final Map<UUID, Integer> pGapples = new HashMap<>();
+   private final Map<UUID, Map<String, Integer>> pWeapons = new HashMap<>();
 
    public StatsService(UHCPlugin plugin) {
       this.plugin = plugin;
@@ -52,6 +68,39 @@ public final class StatsService implements Listener {
       this.yaml = YamlConfiguration.loadConfiguration(this.file);
       Bukkit.getPluginManager().registerEvents(this, this.plugin);
       this.installDatapack();
+   }
+
+   // ---------------- seguimiento durante la partida ----------------
+
+   public void onGameStart() {
+      this.pDeaths.clear();
+      this.pGapples.clear();
+      this.pWeapons.clear();
+   }
+
+   /** Un participante murió; killer puede ser null (PvE, desconexión...). */
+   public void onDeath(UUID victim, Player killer) {
+      this.pDeaths.merge(victim, 1, Integer::sum);
+      if (killer != null && !killer.getUniqueId().equals(victim)) {
+         Material m = killer.getInventory().getItemInMainHand().getType();
+         String w = m == null || m.isAir() ? "FIST" : m.name();
+         this.pWeapons.computeIfAbsent(killer.getUniqueId(), k -> new HashMap<>()).merge(w, 1, Integer::sum);
+      }
+   }
+
+   @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+   public void onConsume(PlayerItemConsumeEvent e) {
+      Material m = e.getItem().getType();
+      if (m != Material.GOLDEN_APPLE && m != Material.ENCHANTED_GOLDEN_APPLE) {
+         return;
+      }
+
+      try {
+         if (this.plugin.game().state().running() && this.plugin.game().isAlive(e.getPlayer().getUniqueId())) {
+            this.pGapples.merge(e.getPlayer().getUniqueId(), 1, Integer::sum);
+         }
+      } catch (Throwable ignored) {
+      }
    }
 
    // ---------------- datos ----------------
@@ -65,25 +114,79 @@ public final class StatsService implements Listener {
       return this.yaml.getInt("players." + u + "." + key, 0);
    }
 
+   private void add(ConfigurationSection s, String key, int n) {
+      if (n != 0) {
+         s.set(key, s.getInt(key) + n);
+      }
+   }
+
    /** Al terminar una partida (que no sea de prueba). */
    public void recordGame(List<PlayerData> players, UUID paperman, UUID ironman) {
+      Map<UUID, Integer> killsThisGame = new HashMap<>();
       for (PlayerData d : players) {
          ConfigurationSection s = this.sec(d.uuid());
          s.set("name", d.name());
-         s.set("games", s.getInt("games") + 1);
-         s.set("kills", s.getInt("kills") + d.kills());
+         this.add(s, "games", 1);
+         this.add(s, "kills", d.kills());
+         this.add(s, "deaths", this.pDeaths.getOrDefault(d.uuid(), 0));
+         this.add(s, "gapples", this.pGapples.getOrDefault(d.uuid(), 0));
+         if (d.kills() > s.getInt("best-game")) {
+            s.set("best-game", d.kills());
+         }
+
+         Map<String, Integer> w = this.pWeapons.get(d.uuid());
+         if (w != null) {
+            w.forEach((k, v) -> this.add(s, "weapons." + k, v));
+         }
+
+         killsThisGame.put(d.uuid(), d.kills());
+      }
+
+      // compañeros: partidas jugadas juntos y kills sumadas en equipo
+      Set<Object> seen = new HashSet<>();
+      for (PlayerData d : players) {
+         com.roccolanciotti.uhc.team.Team t = null;
+         try {
+            t = this.plugin.teams().teamOf(d.uuid());
+         } catch (Throwable ignored) {
+         }
+
+         if (t == null || !seen.add(t)) {
+            continue;
+         }
+
+         List<UUID> mates = new ArrayList<>();
+         for (UUID m : new ArrayList<>(t.members())) {
+            if (killsThisGame.containsKey(m)) {
+               mates.add(m);
+            }
+         }
+
+         int teamKills = 0;
+         for (UUID m : mates) {
+            teamKills += killsThisGame.get(m);
+         }
+
+         for (UUID a : mates) {
+            for (UUID b : mates) {
+               if (!a.equals(b)) {
+                  ConfigurationSection s = this.sec(a);
+                  this.add(s, "mates." + b + ".games", 1);
+                  this.add(s, "mates." + b + ".kills", teamKills);
+               }
+            }
+         }
       }
 
       if (paperman != null) {
-         ConfigurationSection s = this.sec(paperman);
-         s.set("papermans", s.getInt("papermans") + 1);
+         this.add(this.sec(paperman), "papermans", 1);
       }
 
       if (ironman != null) {
-         ConfigurationSection s = this.sec(ironman);
-         s.set("ironmans", s.getInt("ironmans") + 1);
+         this.add(this.sec(ironman), "ironmans", 1);
       }
 
+      this.onGameStart();
       this.save();
    }
 
@@ -93,6 +196,14 @@ public final class StatsService implements Listener {
       } catch (IOException ex) {
          this.plugin.getLogger().warning("No se pudo guardar stats.yml: " + ex.getMessage());
       }
+   }
+
+   private String nameOf(String uuid) {
+      return this.yaml.getString("players." + uuid + ".name", "?");
+   }
+
+   private static String safe(String s) {
+      return s == null ? "?" : s.replace("<", "").replace(">", "");
    }
 
    private record Row(String name, int kills) {
@@ -114,6 +225,80 @@ public final class StatsService implements Listener {
       return rows.subList(0, Math.min(n, rows.size()));
    }
 
+   /** Arma con más kills del jugador ("—" si no tiene). */
+   private String favoriteWeapon(UUID u) {
+      ConfigurationSection w = this.yaml.getConfigurationSection("players." + u + ".weapons");
+      if (w == null) {
+         return "—";
+      }
+
+      String best = null;
+      int max = 0;
+      for (String k : w.getKeys(false)) {
+         if (w.getInt(k) > max) {
+            max = w.getInt(k);
+            best = k;
+         }
+      }
+
+      return best == null ? "—" : weaponName(best) + " <gray>(" + max + ")</gray>";
+   }
+
+   /** Compañero con más kills sumadas jugando juntos (desempate: más partidas). */
+   private String bestMate(UUID u) {
+      ConfigurationSection m = this.yaml.getConfigurationSection("players." + u + ".mates");
+      if (m == null) {
+         return "—";
+      }
+
+      String best = null;
+      int bk = -1;
+      int bg = -1;
+      for (String k : m.getKeys(false)) {
+         int kills = m.getInt(k + ".kills");
+         int games = m.getInt(k + ".games");
+         if (kills > bk || kills == bk && games > bg) {
+            best = k;
+            bk = kills;
+            bg = games;
+         }
+      }
+
+      return best == null ? "—" : safe(this.nameOf(best)) + " <gray>(" + bg + " partidas, " + bk + " kills)</gray>";
+   }
+
+   static String weaponName(String mat) {
+      if (mat.equals("FIST")) {
+         return "Puño";
+      }
+
+      String[][] tools = {{"_SWORD", "Espada"}, {"_AXE", "Hacha"}, {"_SPEAR", "Lanza"}, {"_PICKAXE", "Pico"}, {"_SHOVEL", "Pala"}, {"_HOE", "Azada"}};
+      String[][] mats = {{"WOODEN", "madera"}, {"STONE", "piedra"}, {"COPPER", "cobre"}, {"IRON", "hierro"}, {"GOLDEN", "oro"}, {"DIAMOND", "diamante"}, {"NETHERITE", "netherite"}};
+      for (String[] t : tools) {
+         if (mat.endsWith(t[0])) {
+            String m = mat.substring(0, mat.length() - t[0].length());
+            for (String[] mm : mats) {
+               if (mm[0].equals(m)) {
+                  return t[1] + " de " + mm[1];
+               }
+            }
+
+            return t[1];
+         }
+      }
+
+      switch (mat) {
+         case "BOW": return "Arco";
+         case "CROSSBOW": return "Ballesta";
+         case "TRIDENT": return "Tridente";
+         case "MACE": return "Maza";
+         case "FISHING_ROD": return "Caña de pescar";
+         default:
+            String s = mat.toLowerCase(Locale.ROOT).replace('_', ' ');
+            return Character.toUpperCase(s.charAt(0)) + s.substring(1);
+      }
+   }
+
    // ---------------- diálogos ----------------
 
    private static Component t(String mini) {
@@ -124,28 +309,119 @@ public final class StatsService implements Listener {
       return ActionButton.builder(t(label)).width(200).action(DialogAction.customClick(action, null)).build();
    }
 
-   public void openMenu(Player p) {
+   private static final String TITLE = "<gradient:#FEE679:#E5BF18><b>ATLAS UHC</b></gradient>";
+
+   private List<ActionButton> menuButtons() {
+      return List.of(
+         this.button("<yellow>📊 Mis estadísticas", MY),
+         this.button("<aqua>🔎 Buscar jugador", SEARCH),
+         this.button("<green>🌍 Estadísticas generales", GENERAL),
+         this.button("<gold>🏆 Top Killers", TOP)
+      );
+   }
+
+   private void show(Player p, String title, String body, List<ActionButton> buttons) {
       p.showDialog(Dialog.create(b -> b.empty()
-         .base(DialogBase.builder(t("<gradient:#FEE679:#E5BF18><b>ATLAS UHC</b></gradient>")).externalTitle(t("Estadísticas UHC"))
-            .body(List.of(DialogBody.plainMessage(t("<gray>¿Qué querés ver?</gray>"))))
-            .build())
-         .type(DialogType.multiAction(List.of(this.button("<yellow>📊 Mis estadísticas", MY), this.button("<gold>🏆 Top Killers", TOP))).columns(1).build())));
+         .base(DialogBase.builder(t(title)).externalTitle(t("Estadísticas UHC")).body(List.of(DialogBody.plainMessage(t(body), 280))).build())
+         .type(DialogType.multiAction(buttons).columns(1).build())));
+   }
+
+   public void openMenu(Player p) {
+      this.show(p, TITLE, "<gray>¿Qué querés ver?</gray>", this.menuButtons());
    }
 
    public void openStats(Player viewer, UUID target, String targetName) {
+      if (!this.yaml.isConfigurationSection("players." + target)) {
+         this.show(viewer, "<gradient:#FEE679:#E5BF18><b>Estadísticas</b></gradient>",
+            "<white><b>" + safe(targetName) + "</b></white>\n\n<gray>Este jugador todavía no jugó ninguna partida.</gray>",
+            List.of(this.button("<aqua>🔎 Buscar otro", SEARCH), this.button("<gray>← Volver", MENU)));
+         return;
+      }
+
       int games = this.get(target, "games");
       int kills = this.get(target, "kills");
-      String avg = games > 0 ? String.format(Locale.ROOT, "%.2f", kills / (double)games) : "0";
-      List<DialogBody> body = List.of(DialogBody.plainMessage(t(
-         "<white><b>" + targetName.replace("<", "") + "</b></white>\n\n"
-            + "<red>⚔ Asesinatos: <white>" + kills + "</white></red>\n"
-            + "<aqua>🎮 Partidas jugadas: <white>" + games + "</white></aqua>\n"
-            + "<gray>  (" + avg + " asesinatos por partida)</gray>\n"
-            + "<gold>🛡 Ironmans: <white>" + this.get(target, "ironmans") + "</white></gold>\n"
-            + "<yellow>📄 Papermans: <white>" + this.get(target, "papermans") + "</white></yellow>"), 260));
-      viewer.showDialog(Dialog.create(b -> b.empty()
-         .base(DialogBase.builder(t("<gradient:#FEE679:#E5BF18><b>Estadísticas</b></gradient>")).body(body).build())
-         .type(DialogType.multiAction(List.of(this.button("<gold>🏆 Top Killers", TOP), this.button("<gray>← Volver", MENU))).columns(1).build())));
+      int deaths = this.get(target, "deaths");
+      String kd = String.format(Locale.ROOT, "%.2f", kills / (double)Math.max(1, deaths));
+      String body = "<white><b>👤 " + safe(targetName) + "</b></white>\n\n"
+         + "<red>⚔ Kills: <white>" + kills + "</white></red>\n"
+         + "<dark_red>☠ Muertes: <white>" + deaths + "</white></dark_red> <gray>(K/D " + kd + ")</gray>\n"
+         + "<light_purple>🗡 Arma favorita: <white>" + this.favoriteWeapon(target) + "</white></light_purple>\n"
+         + "<gold>🛡 Ironmans: <white>" + this.get(target, "ironmans") + "</white></gold>\n"
+         + "<yellow>📄 Papermans: <white>" + this.get(target, "papermans") + "</white></yellow>\n"
+         + "<#FFD24A>🍎 Manzanas de oro consumidas: <white>" + this.get(target, "gapples") + "</white></#FFD24A>\n"
+         + "<green>🤝 Mejor compañero: <white>" + this.bestMate(target) + "</white></green>\n"
+         + "<aqua>🎮 Partidas jugadas: <white>" + games + "</white></aqua>\n"
+         + "<gray>🔥 Récord en una partida: <white>" + this.get(target, "best-game") + " kills</white></gray>";
+      this.show(viewer, "<gradient:#FEE679:#E5BF18><b>Estadísticas</b></gradient>", body,
+         List.of(this.button("<aqua>🔎 Buscar otro jugador", SEARCH), this.button("<gray>← Volver", MENU)));
+   }
+
+   public void openGeneral(Player viewer) {
+      int kills = 0;
+      int deaths = 0;
+      int papermans = 0;
+      int ironmans = 0;
+      int players = 0;
+      String recordName = null;
+      int record = 0;
+      String duo = "—";
+      int duoKills = -1;
+      int duoGames = 0;
+      ConfigurationSection all = this.yaml.getConfigurationSection("players");
+      if (all != null) {
+         for (String k : all.getKeys(false)) {
+            ConfigurationSection s = all.getConfigurationSection(k);
+            if (s == null) {
+               continue;
+            }
+
+            players++;
+            kills += s.getInt("kills");
+            deaths += s.getInt("deaths");
+            papermans += s.getInt("papermans");
+            ironmans += s.getInt("ironmans");
+            if (s.getInt("best-game") > record) {
+               record = s.getInt("best-game");
+               recordName = s.getString("name", "?");
+            }
+
+            ConfigurationSection m = s.getConfigurationSection("mates");
+            if (m != null) {
+               for (String other : m.getKeys(false)) {
+                  int dk = m.getInt(other + ".kills");
+                  int dg = m.getInt(other + ".games");
+                  if (dk > duoKills || dk == duoKills && dg > duoGames) {
+                     duoKills = dk;
+                     duoGames = dg;
+                     duo = safe(s.getString("name", "?")) + " & " + safe(this.nameOf(other));
+                  }
+               }
+            }
+         }
+      }
+
+      StringBuilder top = new StringBuilder();
+      List<Row> rows = this.topKillers(3);
+      String[] medals = {"#FFD700", "#C0C0C0", "#CD7F32"};
+      for (int i = 0; i < rows.size(); i++) {
+         top.append("\n  <color:").append(medals[i]).append(">#").append(i + 1).append(" ").append(safe(rows.get(i).name()))
+            .append("</color> <gray>— ").append(rows.get(i).kills()).append(" kills</gray>");
+      }
+
+      if (rows.isEmpty()) {
+         top.append(" <gray>—</gray>");
+      }
+
+      String body = "<white><b>🌍 Datos generales del server</b></white>\n\n"
+         + "<red>⚔ Kills totales: <white>" + kills + "</white></red>\n"
+         + "<dark_red>☠ Muertes totales: <white>" + deaths + "</white></dark_red>\n"
+         + "<green>🤝 Mejor dúo: <white>" + duo + (duoKills > 0 ? " <gray>(" + duoKills + " kills juntos)</gray>" : "") + "</white></green>\n"
+         + "<yellow>📄 Papermans: <white>" + papermans + "</white></yellow>\n"
+         + "<gold>🛡 Ironmans: <white>" + ironmans + "</white></gold>\n"
+         + "<gray>🔥 Récord en una partida: <white>" + (recordName == null ? "—" : record + " kills (" + safe(recordName) + ")") + "</white></gray>\n"
+         + "<aqua>👥 Jugadores registrados: <white>" + players + "</white></aqua>\n\n"
+         + "<gold>🏆 Kill top:</gold>" + top;
+      this.show(viewer, TITLE, body, List.of(this.button("<gold>🏆 Top Killers completo", TOP), this.button("<gray>← Volver", MENU)));
    }
 
    public void openTop(Player viewer) {
@@ -159,17 +435,74 @@ public final class StatsService implements Listener {
       for (int i = 0; i < top.size(); i++) {
          Row r = top.get(i);
          String color = i < 3 ? medals[i] : "#FFFFFF";
-         sb.append("<color:").append(color).append(">#").append(i + 1).append("  ").append(r.name().replace("<", "")).append("</color>")
+         sb.append("<color:").append(color).append(">#").append(i + 1).append("  ").append(safe(r.name())).append("</color>")
             .append(" <gray>— <red>").append(r.kills()).append(" kills</red></gray>");
          if (i < top.size() - 1) {
             sb.append("\n");
          }
       }
 
-      Component body = t(sb.toString());
-      viewer.showDialog(Dialog.create(b -> b.empty()
-         .base(DialogBase.builder(t("<gradient:#FEE679:#E5BF18><b>🏆 Top Killers</b></gradient>")).body(List.of(DialogBody.plainMessage(body, 260))).build())
-         .type(DialogType.multiAction(List.of(this.button("<yellow>📊 Mis estadísticas", MY), this.button("<gray>← Volver", MENU))).columns(1).build())));
+      this.show(viewer, "<gradient:#FEE679:#E5BF18><b>🏆 Top Killers</b></gradient>", sb.toString(),
+         List.of(this.button("<green>🌍 Estadísticas generales", GENERAL), this.button("<gray>← Volver", MENU)));
+   }
+
+   /** Diálogo con un campo de texto para escribir el nombre. */
+   public void openSearch(Player p, String error) {
+      String body = error == null ? "<gray>Escribí el nombre del jugador (o parte del nombre).</gray>" : error;
+      ActionButton go = ActionButton.builder(t("<green>🔎 Buscar")).width(150).action(DialogAction.customClick(SEARCH_GO, null)).build();
+      ActionButton back = ActionButton.builder(t("<gray>← Volver")).width(150).action(DialogAction.customClick(MENU, null)).build();
+      p.showDialog(Dialog.create(b -> b.empty()
+         .base(DialogBase.builder(t("<gradient:#FEE679:#E5BF18><b>🔎 Buscar jugador</b></gradient>")).externalTitle(t("Estadísticas UHC"))
+            .body(List.of(DialogBody.plainMessage(t(body), 280)))
+            .inputs(List.of(DialogInput.text("jugador", t("Jugador")).width(250).maxLength(16).build()))
+            .build())
+         .type(DialogType.confirmation(go, back))));
+   }
+
+   private void search(Player p, String query) {
+      String q = query == null ? "" : query.trim();
+      if (q.isEmpty()) {
+         this.openSearch(p, "<red>Escribí un nombre.</red>");
+         return;
+      }
+
+      String ql = q.toLowerCase(Locale.ROOT);
+      List<String[]> matches = new ArrayList<>();
+      ConfigurationSection all = this.yaml.getConfigurationSection("players");
+      if (all != null) {
+         for (String k : all.getKeys(false)) {
+            String n = all.getString(k + ".name", "");
+            if (n.equalsIgnoreCase(q)) {
+               this.openStats(p, UUID.fromString(k), n);
+               return;
+            }
+
+            if (n.toLowerCase(Locale.ROOT).contains(ql)) {
+               matches.add(new String[]{k, n});
+            }
+         }
+      }
+
+      if (matches.size() == 1) {
+         this.openStats(p, UUID.fromString(matches.get(0)[0]), matches.get(0)[1]);
+         return;
+      }
+
+      if (matches.isEmpty()) {
+         this.openSearch(p, "<red>No encontré a nadie con «" + safe(q) + "» que haya jugado una partida.</red>");
+         return;
+      }
+
+      matches.sort((a, b) -> a[1].compareToIgnoreCase(b[1]));
+      List<ActionButton> buttons = new ArrayList<>();
+      for (String[] m : matches.subList(0, Math.min(12, matches.size()))) {
+         buttons.add(this.button("<white>👤 " + safe(m[1]), Key.key("uhc", VIEW + m[0].toLowerCase(Locale.ROOT))));
+      }
+
+      buttons.add(this.button("<aqua>🔎 Buscar de nuevo", SEARCH));
+      buttons.add(this.button("<gray>← Volver", MENU));
+      this.show(p, "<gradient:#FEE679:#E5BF18><b>🔎 Resultados</b></gradient>",
+         "<gray>Hay " + matches.size() + " jugadores con «" + safe(q) + "»" + (matches.size() > 12 ? " (muestro 12)" : "") + ". Elegí uno:</gray>", buttons);
    }
 
    @EventHandler
@@ -178,8 +511,21 @@ public final class StatsService implements Listener {
          return;
       }
 
-      Player p = conn.getPlayer();
       Key id = e.getIdentifier();
+      if (!id.namespace().equals("uhc")) {
+         return;
+      }
+
+      Player p = conn.getPlayer();
+      String typed = null;
+      if (id.equals(SEARCH_GO)) {
+         try {
+            typed = e.getDialogResponseView() != null ? e.getDialogResponseView().getText("jugador") : null;
+         } catch (Throwable ignored) {
+         }
+      }
+
+      String q = typed;
       Bukkit.getScheduler().runTask(this.plugin, () -> {
          if (id.equals(MENU)) {
             this.openMenu(p);
@@ -187,21 +533,40 @@ public final class StatsService implements Listener {
             this.openStats(p, p.getUniqueId(), p.getName());
          } else if (id.equals(TOP)) {
             this.openTop(p);
+         } else if (id.equals(GENERAL)) {
+            this.openGeneral(p);
+         } else if (id.equals(SEARCH)) {
+            this.openSearch(p, null);
+         } else if (id.equals(SEARCH_GO)) {
+            this.search(p, q);
+         } else if (id.value().startsWith(VIEW)) {
+            try {
+               UUID u = UUID.fromString(id.value().substring(VIEW.length()));
+               this.openStats(p, u, this.nameOf(u.toString()));
+            } catch (IllegalArgumentException ignored) {
+            }
          }
       });
    }
 
-   /** /stats [jugador|top] */
+   /** /stats [jugador|top|general|buscar] */
    public void command(Player p, String[] args) {
       if (args.length == 0) {
-         this.openStats(p, p.getUniqueId(), p.getName());
+         this.openMenu(p);
       } else if (args[0].equalsIgnoreCase("top")) {
          this.openTop(p);
+      } else if (args[0].equalsIgnoreCase("general") || args[0].equalsIgnoreCase("generales")) {
+         this.openGeneral(p);
+      } else if (args[0].equalsIgnoreCase("buscar")) {
+         if (args.length > 1) {
+            this.search(p, args[1]);
+         } else {
+            this.openSearch(p, null);
+         }
+      } else if (args[0].equalsIgnoreCase("yo") || args[0].equalsIgnoreCase("me")) {
+         this.openStats(p, p.getUniqueId(), p.getName());
       } else {
-         @SuppressWarnings("deprecation")
-         OfflinePlayer op = Bukkit.getOfflinePlayer(args[0]);
-         String name = this.yaml.getString("players." + op.getUniqueId() + ".name", args[0]);
-         this.openStats(p, op.getUniqueId(), name);
+         this.search(p, args[0]);
       }
    }
 
@@ -229,6 +594,8 @@ public final class StatsService implements Listener {
             + "\"columns\":1,"
             + "\"actions\":["
             + "{\"label\":{\"text\":\"📊 Mis estadísticas\",\"color\":\"yellow\"},\"width\":200,\"action\":{\"type\":\"minecraft:custom\",\"id\":\"uhc:stats\"}},"
+            + "{\"label\":{\"text\":\"🔎 Buscar jugador\",\"color\":\"aqua\"},\"width\":200,\"action\":{\"type\":\"minecraft:custom\",\"id\":\"uhc:search\"}},"
+            + "{\"label\":{\"text\":\"🌍 Estadísticas generales\",\"color\":\"green\"},\"width\":200,\"action\":{\"type\":\"minecraft:custom\",\"id\":\"uhc:general\"}},"
             + "{\"label\":{\"text\":\"🏆 Top Killers\",\"color\":\"gold\"},\"width\":200,\"action\":{\"type\":\"minecraft:custom\",\"id\":\"uhc:top\"}}"
             + "]}";
          String tag = "{\"values\":[\"uhc:menu\"]}";
