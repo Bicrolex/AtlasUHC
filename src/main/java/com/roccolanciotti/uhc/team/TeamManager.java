@@ -542,7 +542,7 @@ public final class TeamManager {
       Collections.shuffle(shuffled);
       // En RANDOM los equipos que se armaron antes de empezar se respetan siempre (antes se mezclaban)
       boolean premade = mode.equals("RANDOM") && this.teams.values().stream().anyMatch(t -> t.members().stream().filter(players::contains).count() >= 2);
-      boolean keep = mode.equals("CHOSEN") || premade || this.randomized && (mode.equals("RANDOM") || mode.equals("RED_VS_BLUE") || mode.equals("FFA"));
+      boolean keep = mode.equals("CHOSEN") || mode.equals("CAPTAINS") || premade || this.randomized && (mode.equals("RANDOM") || mode.equals("RED_VS_BLUE") || mode.equals("FFA"));
       if (keep) {
          for (Team t : new ArrayList<>(this.teams.values())) {
             t.members().removeIf(m -> !players.contains(m));
@@ -573,7 +573,7 @@ public final class TeamManager {
                Team target = this.teams
                   .values()
                   .stream()
-                  .filter(tx -> existing.contains(tx.id()) && (mode.equals("RED_VS_BLUE") || tx.size() < size)
+                  .filter(tx -> existing.contains(tx.id()) && (mode.equals("RED_VS_BLUE") || mode.equals("CAPTAINS") || tx.size() < size)
                      && (!mode.equals("RANDOM") || fill || this.randomized))
                   .min(Comparator.comparingInt(Team::size))
                   .orElse(null);
@@ -626,7 +626,7 @@ public final class TeamManager {
 
    public Team addLateJoiner(UUID player, String mode, int size, Predicate<Team> eligible) {
       Team target = null;
-      if (mode.equals("RED_VS_BLUE")) {
+      if (mode.equals("RED_VS_BLUE") || mode.equals("CAPTAINS")) {
          target = this.teams.values().stream().filter(eligible).min(Comparator.comparingInt(Team::size)).orElse(null);
       } else if (!mode.equals("FFA")) {
          target = this.teams.values().stream().filter(t -> t.size() < size).filter(eligible).min(Comparator.comparingInt(Team::size)).orElse(null);
