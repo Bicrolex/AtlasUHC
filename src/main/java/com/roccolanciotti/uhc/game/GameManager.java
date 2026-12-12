@@ -308,6 +308,9 @@ public final class GameManager {
          if (!errors.isEmpty()) {
             this.msg().send(sender, "validate.header", "count", String.valueOf(errors.size()));
             errors.forEach(e -> sender.sendMessage(Component.text(" - ").append(e)));
+         } else if ("CAPTAINS".equals(s.choice(Options.TEAM_MODE)) && this.plugin.captains() != null && !this.plugin.captains().consumeCompleted()) {
+            // Modo capitanes: primero se eligen los equipos por turnos; al terminar vuelve a llamar a start()
+            this.plugin.captains().begin(sender, candidates.stream().<UUID>map(OfflinePlayer::getUniqueId).toList());
          } else {
             this.paused = false;
             if (this.plugin.arena() != null) {
