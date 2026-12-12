@@ -436,6 +436,10 @@ public final class GameManager {
 
    private void beginGame() {
       this.state = GameState.GRACE;
+      if (this.plugin.stats() != null) {
+         this.plugin.stats().onGameStart();
+      }
+
       this.clock.start();
       this.countdownEndMillis = -1L;
       this.msg().broadcast("game.started", "pvp", Durations.display(this.settings().integer(Options.PVP_TIME)));
@@ -1049,6 +1053,10 @@ public final class GameManager {
          }
 
          Player vp = Bukkit.getPlayer(victim);
+         if (this.plugin.stats() != null) {
+            this.plugin.stats().onDeath(victim, k != null ? Bukkit.getPlayer(killer) : null);
+         }
+
          if (k != null) {
             k.addKill();
             Player kp = Bukkit.getPlayer(killer);
@@ -1124,6 +1132,10 @@ public final class GameManager {
          this.refreshAliveView();
          this.deathLocations.put(victimId, deathLoc.clone());
          PlayerData k = null;
+         if (this.plugin.stats() != null) {
+            this.plugin.stats().onDeath(victimId, killer);
+         }
+
          if (killer != null) {
             k = this.players.get(killer.getUniqueId());
             if (k != null) {
