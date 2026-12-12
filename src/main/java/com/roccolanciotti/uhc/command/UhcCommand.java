@@ -61,6 +61,7 @@ public final class UhcCommand implements CommandExecutor, TabCompleter {
    private static final List<String> SECTION_ORDER = List.of("partida", "reglas", "mundo", "jugadores", "staff");
    private static final List<String> SUBS = List.of(
       "game",
+      "captains",
       "help",
       "panel",
       "start",
@@ -424,6 +425,10 @@ public final class UhcCommand implements CommandExecutor, TabCompleter {
                   } else {
                      this.m().send(sender, "player-only");
                   }
+                  break;
+               case "captains":
+               case "capitanes":
+                  this.captainsCommand(sender, rest);
                   break;
                case "win":
                case "ganador":
@@ -1083,6 +1088,7 @@ public final class UhcCommand implements CommandExecutor, TabCompleter {
             case "game" -> filter(List.of("host", "start", "end"), args[1]);
                case "whitelist", "dev", "devmode" -> filter(List.of("on", "off"), args[1]);
                case "alertas", "alerts" -> filter(List.of("peleas", "chat", "todas"), args[1]);
+               case "captains", "capitanes" -> filter(List.of("menu", "add", "remove", "list", "clear", "start", "cancel"), args[1]);
                case "win", "ganador" -> {
                   List<String> names = new ArrayList<>();
                   for (java.util.UUID u : this.plugin.game().aliveUuids()) {
@@ -1205,5 +1211,57 @@ public final class UhcCommand implements CommandExecutor, TabCompleter {
    static List<String> filter(List<String> options, String prefix) {
       String p = prefix.toLowerCase(Locale.ROOT);
       return options.stream().filter(o -> o.toLowerCase(Locale.ROOT).startsWith(p)).collect(Collectors.toList());
+   }
+
+   /** /uhc captains [menu|add|remove|list|clear|start|cancel] */
+   private void captainsCommand(CommandSender sender, String[] rest) {
+      com.roccolanciotti.uhc.team.CaptainsDraft d = this.plugin.captains();
+      String pre = this.m().raw("prefix");
+      String op = rest.length > 0 ? rest[0].toLowerCase(Locale.ROOT) : "menu";
+      switch (op) {
+         case "menu" -> {
+            if (sender instanceof Player p) {
+               new com.roccolanciotti.uhc.team.CaptainsDraft.SetupMenu(this.plugin, p, null, d).open();
+            } else {
+               d.status(sender);
+            }
+         }
+         case "add", "agregar", "remove", "quitar" -> {
+            if (rest.length < 2) {
+               sender.sendMessage(Text.parse(pre + "<red>Uso: /uhc captains " + op + " <jugador>"));
+               return;
+            }
+
+            Player t = Bukkit.getPlayerExact(rest[1]);
+            if (t == null) {
+               sender.sendMessage(Text.parse(pre + "<red>Ese jugador no está conectado."));
+               return;
+            }
+
+            boolean add = op.equals("add") || op.equals("agregar");
+            boolean has = d.chosenCaptains().contains(t.getUniqueId());
+            if (add && !has) {
+               d.toggleChosen(t.getUniqueId());
+            } else if (!add && has) {
+               d.toggleChosen(t.getUniqueId());
+            }
+
+            sender.sendMessage(Text.parse(pre + (add ? "<green>" + t.getName() + " va a ser capitán." : "<yellow>" + t.getName() + " ya no es capitán.")));
+         }
+         case "list", "lista" -> d.status(sender);
+         case "clear", "limpiar" -> {
+            d.chosenCaptains().clear();
+            sender.sendMessage(Text.parse(pre + "<yellow>Se quitaron los capitanes elegidos (se van a sortear)."));
+         }
+         case "start", "empezar" -> {
+            if (!"CAPTAINS".equals(this.plugin.game().settings().choice(com.roccolanciotti.uhc.settings.Options.TEAM_MODE))) {
+               sender.sendMessage(Text.parse(pre + "<red>El modo de equipos no es Capitanes. Activalo en /uhc panel o con /uhc config set team-mode CAPTAINS."));
+            } else {
+               this.plugin.game().start(sender);
+            }
+         }
+         case "cancel", "cancelar" -> d.cancel(sender);
+         default -> sender.sendMessage(Text.parse(pre + "<red>Uso: /uhc captains [menu|add|remove|list|clear|start|cancel]"));
+      }
    }
 }
