@@ -5,7 +5,7 @@
 # ============================================================
 
 # File version: if the plugin ships a newer one, it replaces this file and keeps a .bak copy
-messages-version: 64
+messages-version: 65
 
 prefix: "<gradient:#FEE679:#E5BF18>UHC ➣</gradient> "
 
@@ -1367,6 +1367,7 @@ menu:
         chosen: "everyone builds their team with /team"
         random: "the host shuffles random teams"
         red_vs_blue: "two big teams: red and blue"
+        captains: "captains pick their players in turns"
       spectators:
         never: "only staff can spectate"
         after_border: "dead players spectate once the border closes"
@@ -1723,6 +1724,7 @@ value:
     chosen: "Chosen teams"
     random: "Random teams"
     red_vs_blue: "Red vs Blue"
+    captains: "Captains"
     never: "Staff only"
     after_border: "When the border closes"
     always: "Always"
@@ -2093,6 +2095,11 @@ option:
     name: "Team size"
     desc:
       - "<gray>Maximum players per team."
+  captains-teams:
+    name: "Captains: number of teams"
+    desc:
+      - "<gray>How many captains (and teams)"
+      - "<gray>there are in Captains mode."
   combat-log:
     name: "Combat Log"
     desc:

@@ -1,5 +1,5 @@
 name: UHC
-version: '1.12.0'
+version: '1.13.0'
 main: com.roccolanciotti.uhc.UHCPlugin
 api-version: '1.21'
 author: Rocco Lanciotti

@@ -5,7 +5,7 @@
 # ============================================================
 
 # Versión del archivo: si el plugin trae una más nueva, reemplaza este archivo y deja una copia .bak
-messages-version: 64
+messages-version: 65
 
 prefix: "<gradient:#FEE679:#E5BF18>UHC ➣</gradient> "
 
@@ -1379,6 +1379,7 @@ menu:
         chosen: "cada uno arma su equipo con /team"
         random: "el host mezcla equipos al azar"
         red_vs_blue: "dos equipos grandes: rojo y azul"
+        captains: "capitanes eligen a sus jugadores por turnos"
       spectators:
         never: "solo el staff puede espectar"
         after_border: "los muertos espectan cuando el borde cierra"
@@ -1737,6 +1738,7 @@ value:
     chosen: "Equipos elegidos"
     random: "Equipos al azar"
     red_vs_blue: "Rojo vs Azul"
+    captains: "Capitanes"
     never: "Solo el staff"
     after_border: "Cuando cierra el borde"
     always: "Siempre"
@@ -2108,6 +2110,11 @@ option:
     desc:
       - "<gray>Cantidad máxima de jugadores"
       - "<gray>por equipo."
+  captains-teams:
+    name: "Capitanes: cantidad de equipos"
+    desc:
+      - "<gray>Cuántos capitanes (y equipos) hay"
+      - "<gray>en el modo Capitanes."
   combat-log:
     name: "Combat Log"
     desc:

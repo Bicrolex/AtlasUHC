@@ -153,6 +153,13 @@ advancements:
 #  Los líderes los pueden cambiar con /team estilo (si el host lo permite
 #  en Configuración » Equipos). Colores: #RRGGBB o nombre (red, gold, aqua...).
 # ------------------------------------------------------------
+
+# Modo de equipos "Capitanes" (team-mode CAPTAINS)
+captains:
+  # Segundos que tiene cada capitán para elegir (si no elige, se elige uno al azar)
+  pick-seconds: 30
+  # true = orden en serpiente (1,2,3,3,2,1...); false = siempre 1,2,3,1,2,3...
+  snake: false
 teams:
   # Host Menu → Randomizar Equipos. true (Fill) = completa los equipos que ya existen con los que faltan;
   # false = arma todos los equipos de cero
