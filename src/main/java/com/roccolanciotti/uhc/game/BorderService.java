@@ -258,7 +258,9 @@ public final class BorderService {
       this.checkDeadline(s, nowMillis);
 
       this.checkDimensions(s, nowMillis / 1000L);
-      if (s.bool(Options.BORDER_TELEPORT)) {
+      // Borde TP solo mientras el borde se está cerrando: cuando terminó de cerrar
+      // (y durante "seguir cerrando") ya no teletransporta, el borde hace daño normal.
+      if (s.bool(Options.BORDER_TELEPORT) && !this.closed && !this.keepClosingStarted) {
          this.teleportOutsiders();
       }
    }

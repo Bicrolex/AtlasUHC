@@ -439,6 +439,7 @@ public final class GameManager {
 
    private void beginGame() {
       this.state = GameState.GRACE;
+      this.choseSpectate.clear();
       if (this.plugin.stats() != null) {
          this.plugin.stats().onGameStart();
       }
@@ -1730,8 +1731,25 @@ public final class GameManager {
     * Pregunta al que entró con la partida empezada si quiere jugar (late scatter) o espectar.
     * Con el ingreso tardío cerrado, el botón de jugar pasa a ser "pedir late scatter" al staff.
     */
+   /** Los que ya eligieron espectar en esta partida: no pueden volver a elegir Late Scatter (ni saliendo y entrando). */
+   private final java.util.Set<UUID> choseSpectate = new java.util.HashSet<>();
+
    public void promptLateJoiner(Player p) {
       if (!this.state.running() || this.players.containsKey(p.getUniqueId())) {
+         return;
+      }
+
+      if (this.choseSpectate.contains(p.getUniqueId())) {
+         // ya eligió espectar: vuelve directo a espectador, sin menú
+         Bukkit.getScheduler().runTaskLater(this.plugin, () -> {
+            if (p.isOnline() && this.state.running() && !this.players.containsKey(p.getUniqueId()) && p.getGameMode() != GameMode.SPECTATOR) {
+               if (this.canSpectate(p)) {
+                  this.makeSpectator(p);
+               }
+
+               this.msg().send(p, "late.already-chose-spectate");
+            }
+         }, 20L);
          return;
       }
 
@@ -1763,6 +1781,10 @@ public final class GameManager {
       } else if (!this.canSpectate(p)) {
          this.msg().send(p, "spectate.not-allowed");
       } else {
+         if (d == null && !p.hasPermission("uhc.admin")) {
+            this.choseSpectate.add(p.getUniqueId());
+         }
+
          this.makeSpectator(p);
       }
    }
@@ -1776,6 +1798,8 @@ public final class GameManager {
          this.msg().send(p, "late.not-running");
       } else if (d != null) {
          this.msg().send(p, d.alive() ? "late.already-playing" : "late.already");
+      } else if (this.choseSpectate.contains(p.getUniqueId())) {
+         this.msg().send(p, "late.already-chose-spectate");
       } else if (this.lateJoinOpen()) {
          this.lateJoin(p);
       } else {
