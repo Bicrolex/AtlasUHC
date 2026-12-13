@@ -5,7 +5,7 @@
 # ============================================================
 
 # File version: if the plugin ships a newer one, it replaces this file and keeps a .bak copy
-messages-version: 65
+messages-version: 66
 
 prefix: "<gradient:#FEE679:#E5BF18>UHC ➣</gradient> "
 
@@ -476,6 +476,7 @@ late:
   available: "<green>A game is running: use the star to join."
   closed: "<red>Late joining is closed."
   already: "<red>You already took part in this game."
+  already-chose-spectate: "<red>You already chose to spectate this game: you can't join as Late Scatter. <gray>(Only staff can add you with /uhc ls)"
   joined: "<green>{player} joined the game."
   prompt-open: "<gold>A game is running. <gray>Do you want to play or spectate?</gray> <click:run_command:'/jugar'><hover:show_text:'<green>Join the game (late scatter)'><green><bold>[PLAY]</bold></green></hover></click> <click:run_command:'/espectar'><hover:show_text:'<aqua>Watch the game as a spectator'><aqua><bold>[SPECTATE]</bold></aqua></hover></click>"
   prompt-open-no-spec: "<gold>A game is running. <gray>You can still join:</gray> <click:run_command:'/jugar'><hover:show_text:'<green>Join the game (late scatter)'><green><bold>[PLAY]</bold></green></hover></click>"

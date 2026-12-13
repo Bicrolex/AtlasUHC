@@ -5,7 +5,7 @@
 # ============================================================
 
 # Versión del archivo: si el plugin trae una más nueva, reemplaza este archivo y deja una copia .bak
-messages-version: 65
+messages-version: 66
 
 prefix: "<gradient:#FEE679:#E5BF18>UHC ➣</gradient> "
 
@@ -480,6 +480,7 @@ late:
   available: "<green>Hay una partida en curso: usá la estrella para unirte."
   closed: "<red>El ingreso tardío está cerrado."
   already: "<red>Ya participaste en esta partida."
+  already-chose-spectate: "<red>Ya elegiste espectear en esta partida: no podés entrar como Late Scatter. <gray>(Solo el staff puede meterte con /uhc ls)"
   joined: "<green>{player} se unió a la partida."
   prompt-open: "<gold>Hay una partida en curso. <gray>¿Querés jugar o espectar?</gray> <click:run_command:'/jugar'><hover:show_text:'<green>Entrar a la partida (late scatter)'><green><bold>[JUGAR]</bold></green></hover></click> <click:run_command:'/espectar'><hover:show_text:'<aqua>Mirar la partida como espectador'><aqua><bold>[ESPECTAR]</bold></aqua></hover></click>"
   prompt-open-no-spec: "<gold>Hay una partida en curso. <gray>Todavía podés entrar:</gray> <click:run_command:'/jugar'><hover:show_text:'<green>Entrar a la partida (late scatter)'><green><bold>[JUGAR]</bold></green></hover></click>"
