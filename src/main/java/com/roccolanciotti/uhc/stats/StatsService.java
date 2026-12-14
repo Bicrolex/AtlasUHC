@@ -58,6 +58,10 @@ public final class StatsService implements Listener {
    private final Map<UUID, Integer> pDeaths = new HashMap<>();
    private final Map<UUID, Integer> pGapples = new HashMap<>();
    private final Map<UUID, Map<String, Integer>> pWeapons = new HashMap<>();
+   /** Golpes dados por arma (para el "arma más usada"). */
+   private final Map<UUID, Map<String, Integer>> pWeaponUse = new HashMap<>();
+   /** Segundos jugados vivo en cada dimensión. */
+   private final Map<UUID, Map<String, Integer>> pDims = new HashMap<>();
 
    public StatsService(UHCPlugin plugin) {
       this.plugin = plugin;
@@ -67,7 +71,56 @@ public final class StatsService implements Listener {
    public void start() {
       this.yaml = YamlConfiguration.loadConfiguration(this.file);
       Bukkit.getPluginManager().registerEvents(this, this.plugin);
+      Bukkit.getScheduler().runTaskTimer(this.plugin, this::trackDimensions, 100L, 100L);
       this.installDatapack();
+   }
+
+   /** Cada 5 segundos suma tiempo a la dimensión donde está cada jugador vivo. */
+   private void trackDimensions() {
+      try {
+         if (!this.plugin.game().state().running()) {
+            return;
+         }
+
+         for (Player p : Bukkit.getOnlinePlayers()) {
+            if (this.plugin.game().isAlive(p.getUniqueId())) {
+               String dim = switch (p.getWorld().getEnvironment()) {
+                  case NETHER -> "NETHER";
+                  case THE_END -> "END";
+                  default -> "OVERWORLD";
+               };
+               this.pDims.computeIfAbsent(p.getUniqueId(), k -> new HashMap<>()).merge(dim, 5, Integer::sum);
+            }
+         }
+      } catch (Throwable ignored) {
+      }
+   }
+
+   /** Cada golpe cuerpo a cuerpo o proyectil de un jugador vivo cuenta como "uso" del arma que tiene en la mano. */
+   @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+   public void onHit(org.bukkit.event.entity.EntityDamageByEntityEvent e) {
+      Player attacker = null;
+      if (e.getDamager() instanceof Player p) {
+         attacker = p;
+      } else if (e.getDamager() instanceof org.bukkit.entity.Projectile pr && pr.getShooter() instanceof Player p) {
+         attacker = p;
+      }
+
+      if (attacker == null || !(e.getEntity() instanceof org.bukkit.entity.LivingEntity)) {
+         return;
+      }
+
+      try {
+         if (!this.plugin.game().state().running() || !this.plugin.game().isAlive(attacker.getUniqueId())) {
+            return;
+         }
+      } catch (Throwable ignored) {
+         return;
+      }
+
+      Material m = attacker.getInventory().getItemInMainHand().getType();
+      String w = m == null || m.isAir() ? "FIST" : m.name();
+      this.pWeaponUse.computeIfAbsent(attacker.getUniqueId(), k -> new HashMap<>()).merge(w, 1, Integer::sum);
    }
 
    // ---------------- seguimiento durante la partida ----------------
@@ -76,6 +129,8 @@ public final class StatsService implements Listener {
       this.pDeaths.clear();
       this.pGapples.clear();
       this.pWeapons.clear();
+      this.pWeaponUse.clear();
+      this.pDims.clear();
    }
 
    /** Un participante murió; killer puede ser null (PvE, desconexión...). */
@@ -137,6 +192,16 @@ public final class StatsService implements Listener {
          Map<String, Integer> w = this.pWeapons.get(d.uuid());
          if (w != null) {
             w.forEach((k, v) -> this.add(s, "weapons." + k, v));
+         }
+
+         Map<String, Integer> wu = this.pWeaponUse.get(d.uuid());
+         if (wu != null) {
+            wu.forEach((k, v) -> this.add(s, "weapon-use." + k, v));
+         }
+
+         Map<String, Integer> dims = this.pDims.get(d.uuid());
+         if (dims != null) {
+            dims.forEach((k, v) -> this.add(s, "dims." + k, v));
          }
 
          killsThisGame.put(d.uuid(), d.kills());
@@ -223,6 +288,57 @@ public final class StatsService implements Listener {
 
       rows.sort((a, b) -> Integer.compare(b.kills(), a.kills()));
       return rows.subList(0, Math.min(n, rows.size()));
+   }
+
+   /** Arma con la que más golpes dio (si no hay datos de golpes, la de más kills). */
+   private String mostUsedWeapon(UUID u) {
+      ConfigurationSection w = this.yaml.getConfigurationSection("players." + u + ".weapon-use");
+      if (w == null) {
+         return this.favoriteWeapon(u);
+      }
+
+      String best = null;
+      int max = 0;
+      int total = 0;
+      for (String k : w.getKeys(false)) {
+         total += w.getInt(k);
+         if (w.getInt(k) > max) {
+            max = w.getInt(k);
+            best = k;
+         }
+      }
+
+      return best == null ? "—" : weaponName(best) + " <gray>(" + Math.round(max * 100.0 / Math.max(1, total)) + "% de los golpes)</gray>";
+   }
+
+   /** Dimensión donde más tiempo pasó vivo. */
+   private String favoriteDimension(UUID u) {
+      ConfigurationSection d = this.yaml.getConfigurationSection("players." + u + ".dims");
+      if (d == null) {
+         return "—";
+      }
+
+      String best = null;
+      int max = 0;
+      int total = 0;
+      for (String k : d.getKeys(false)) {
+         total += d.getInt(k);
+         if (d.getInt(k) > max) {
+            max = d.getInt(k);
+            best = k;
+         }
+      }
+
+      if (best == null) {
+         return "—";
+      }
+
+      String name = switch (best) {
+         case "NETHER" -> "<red>Nether</red>";
+         case "END" -> "<light_purple>End</light_purple>";
+         default -> "<green>Overworld</green>";
+      };
+      return name + " <gray>(" + Math.round(max * 100.0 / Math.max(1, total)) + "% del tiempo)</gray>";
    }
 
    /** Arma con más kills del jugador ("—" si no tiene). */
@@ -345,13 +461,15 @@ public final class StatsService implements Listener {
       String body = "<white><b>👤 " + safe(targetName) + "</b></white>\n\n"
          + "<red>⚔ Kills: <white>" + kills + "</white></red>\n"
          + "<dark_red>☠ Muertes: <white>" + deaths + "</white></dark_red> <gray>(K/D " + kd + ")</gray>\n"
-         + "<light_purple>🗡 Arma favorita: <white>" + this.favoriteWeapon(target) + "</white></light_purple>\n"
-         + "<gold>🛡 Ironmans: <white>" + this.get(target, "ironmans") + "</white></gold>\n"
-         + "<yellow>📄 Papermans: <white>" + this.get(target, "papermans") + "</white></yellow>\n"
-         + "<#FFD24A>🍎 Manzanas de oro consumidas: <white>" + this.get(target, "gapples") + "</white></#FFD24A>\n"
-         + "<green>🤝 Mejor compañero: <white>" + this.bestMate(target) + "</white></green>\n"
          + "<aqua>🎮 Partidas jugadas: <white>" + games + "</white></aqua>\n"
-         + "<gray>🔥 Récord en una partida: <white>" + this.get(target, "best-game") + " kills</white></gray>";
+         + "<gold>🛡 Ironmans: <white>" + this.get(target, "ironmans") + "</white></gold>\n"
+         + "<yellow>📄 Papermans: <white>" + this.get(target, "papermans") + "</white></yellow>\n\n"
+         + "<light_purple>🗡 Arma más usada: <white>" + this.mostUsedWeapon(target) + "</white></light_purple>\n"
+         + "<light_purple>⚔ Arma con más kills: <white>" + this.favoriteWeapon(target) + "</white></light_purple>\n"
+         + "<dark_aqua>🌍 Dimensión más frecuente: <white>" + this.favoriteDimension(target) + "</white></dark_aqua>\n"
+         + "<#FFD24A>🍎 Manzanas de oro consumidas: <white>" + this.get(target, "gapples") + " en total</white></#FFD24A>\n"
+         + "<gray>🔥 Máximo de kills en una partida: <white>" + this.get(target, "best-game") + "</white></gray>\n"
+         + "<green>🤝 Mejor compañero en teams: <white>" + this.bestMate(target) + "</white></green>";
       this.show(viewer, "<gradient:#FEE679:#E5BF18><b>Estadísticas</b></gradient>", body,
          List.of(this.button("<aqua>🔎 Buscar otro jugador", SEARCH), this.button("<gray>← Volver", MENU)));
    }
