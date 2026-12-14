@@ -59,12 +59,19 @@ public final class Anonymous extends Scenario {
 
    // ---- Skin del disfraz: negra con un "?" en la cara ----
    private volatile ProfileProperty fallbackTexture;
+   private static final String DEFAULT_SKIN_VALUE = "ewogICJ0aW1lc3RhbXAiIDogMTczNTk1MDcwMTY5MSwKICAicHJvZmlsZUlkIiA6ICI5MWYwNGZlOTBmMzY0M2I1OGYyMGUzMzc1Zjg2ZDM5ZSIsCiAgInByb2ZpbGVOYW1lIiA6ICJTdG9ybVN0b3JteSIsCiAgInNpZ25hdHVyZVJlcXVpcmVkIiA6IHRydWUsCiAgInRleHR1cmVzIiA6IHsKICAgICJTS0lOIiA6IHsKICAgICAgInVybCIgOiAiaHR0cDovL3RleHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9kNmZhNGRkMDExYTBlMjJmY2M1OTk3N2E3ZGIwZjAxNDY0MjgwYjZjNDZkY2FkNDliY2NhNGUwYTJiZjI5ZWEwIiwKICAgICAgIm1ldGFkYXRhIiA6IHsKICAgICAgICAibW9kZWwiIDogInNsaW0iCiAgICAgIH0KICAgIH0KICB9Cn0=";
+   private static final String DEFAULT_SKIN_SIGNATURE = "nGgchLG+sjyjvodDUgK2TCJugnovMNz65C7W2iDkmgXbAfIaEilXJyHowOig4DlYeNMuDzzWdBhpBy0H7LNXxJal/h8d+fbWsFsCTidFHdPN6oSZX9JPynnmkQ+9lUq55S+W8bbAdTGh0SnyIxFhGi+ksGoYnuSU8GsJNDlFWC+H8tiduf2GuFKTnG2GwM/MfQWdb7/hPngTGQaTqlu7fvCKsPCSBGHqmkkWC5NpWdg+ez9/2hWXTw3ej+TErOAEZwCIsSNp2LiEcwlbx1YrjzwlMU1ydfOkfUwRIDumIN5tLRE/bekZ3py4+70H7xcyBoTcBwjYmk4suP5g79fiyE4BbZY4bv3CNALf94mcOCYQhvu6JfRNplzxintKMelVGtFZF6FPdbdN7Lf/F066B33mjlv72Vk19CcCQPyt0YxvHhNrwnzhLvc8+c16kjU1jm5TZsuBihHtQgeV7XJ5OT1DaxNJLnrW/QD2JMWqb3JEN7OVAsAaOcGDsKvL3PaFTRSnj29lwMUAPjcqvS9kKgxv9aQKPaIQZGwoWifo7v7JTMQgdJeT+eLySN2WlmSU5HSgA8XGOlEKknmrfuJ35pD03Otj4LpF8heJ8PpeOwQHSrAtrw8lcqfYcoqlXTYwc6TvempKBv2999HFmOqFkeIVer6/OrWEBvJ+1tHs6kk=";
    private volatile boolean fallbackLoading;
 
    /** Textura puesta en config.yml (anonymous.skin-value / skin-signature), sacada de mineskin.org. */
    private ProfileProperty configuredTexture() {
       String value = this.plugin.getConfig().getString("anonymous.skin-value", "");
       String sig = this.plugin.getConfig().getString("anonymous.skin-signature", "");
+      if (value == null || value.isBlank() || sig == null || sig.isBlank()) {
+         // skin por defecto del plugin: negra con un "?" en la cara
+         value = DEFAULT_SKIN_VALUE;
+         sig = DEFAULT_SKIN_SIGNATURE;
+      }
       return value != null && !value.isBlank() && sig != null && !sig.isBlank() ? new ProfileProperty("textures", value.trim(), sig.trim()) : null;
    }
 
