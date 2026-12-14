@@ -5,7 +5,7 @@
 # ============================================================
 
 # Versión del archivo: si el plugin trae una más nueva, reemplaza este archivo y deja una copia .bak
-messages-version: 66
+messages-version: 67
 
 prefix: "<gradient:#FEE679:#E5BF18>UHC ➣</gradient> "
 
@@ -2315,8 +2315,8 @@ xray:
 status:
   line: "<gray>Estado: <white>{state}</white> | Pausa: <white>{paused}</white> | Host: <white>{host}</white> | Mundo: <white>{world}</white> (listo: {ready}) | Vivos: <white>{alive}</white> | Tiempo: <white>{time}</white> | Borde: <white>{border}</white> | Scenarios: <white>{scenarios}"
   extra: "<gray>Reinicio al terminar: <white>{restart}</white> | Coordenadas de espectadores: <white>{coords}</white> | TPS: <white>{tps}"
-  coords-hidden: "ocultas (PacketEvents)"
-  coords-visible: "visibles (falta PacketEvents)"
+  coords-hidden: "ocultas"
+  coords-visible: "visibles (no se pudo ocultar)"
 
 state:
   enabled: "<green>Activada"

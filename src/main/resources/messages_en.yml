@@ -5,7 +5,7 @@
 # ============================================================
 
 # File version: if the plugin ships a newer one, it replaces this file and keeps a .bak copy
-messages-version: 66
+messages-version: 67
 
 prefix: "<gradient:#FEE679:#E5BF18>UHC ➣</gradient> "
 
@@ -2298,8 +2298,8 @@ xray:
 status:
   line: "<gray>State: <white>{state}</white> | Paused: <white>{paused}</white> | Host: <white>{host}</white> | World: <white>{world}</white> (ready: {ready}) | Alive: <white>{alive}</white> | Time: <white>{time}</white> | Border: <white>{border}</white> | Scenarios: <white>{scenarios}"
   extra: "<gray>Restart after game: <white>{restart}</white> | Spectator coordinates: <white>{coords}</white> | TPS: <white>{tps}"
-  coords-hidden: "hidden (PacketEvents)"
-  coords-visible: "visible (PacketEvents missing)"
+  coords-hidden: "hidden"
+  coords-visible: "visible (could not hide)"
 
 state:
   enabled: "<green>Enabled"
