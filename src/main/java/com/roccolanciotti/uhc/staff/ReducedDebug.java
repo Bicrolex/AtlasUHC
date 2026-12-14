@@ -1,42 +1,37 @@
 package com.roccolanciotti.uhc.staff;
 
 import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
+/**
+ * F3 reducido (sin coordenadas) por jugador. Se manda directo el paquete de estado de entidad
+ * del propio servidor (22 = ocultar, 23 = mostrar): no hace falta PacketEvents ni ningún otro plugin.
+ */
 public final class ReducedDebug {
    private static final int ENABLE = 22;
    private static final int DISABLE = 23;
    private static boolean available;
-   private static Method getApi;
-   private static Method getPlayerManager;
-   private static Method sendPacket;
-   private static Constructor<?> statusPacket;
+   private static Constructor<?> packetCtor;
+   private static Class<?> packetIface;
 
    private ReducedDebug() {
    }
 
    public static void init(JavaPlugin plugin) {
       available = false;
-      if (Bukkit.getPluginManager().getPlugin("packetevents") == null) {
-         plugin.getLogger().info("PacketEvents no está instalado: a los espectadores no se les pueden ocultar las coordenadas.");
-      } else {
-         try {
-            ClassLoader cl = plugin.getClass().getClassLoader();
-            Class<?> pe = Class.forName("com.github.retrooper.packetevents.PacketEvents", true, cl);
-            Class<?> wrapper = Class.forName("com.github.retrooper.packetevents.wrapper.PacketWrapper", true, cl);
-            Class<?> status = Class.forName("com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerEntityStatus", true, cl);
-            getApi = pe.getMethod("getAPI");
-            getPlayerManager = getApi.getReturnType().getMethod("getPlayerManager");
-            sendPacket = getPlayerManager.getReturnType().getMethod("sendPacket", Object.class, wrapper);
-            statusPacket = status.getConstructor(int.class, int.class);
-            available = true;
-            plugin.getLogger().info("PacketEvents detectado: los espectadores no verán coordenadas.");
-         } catch (LinkageError | ReflectiveOperationException var5) {
-            plugin.getLogger().warning("No se pudo usar PacketEvents (" + var5 + "): las coordenadas de los espectadores quedan visibles.");
-         }
+      try {
+         Class<?> entity = Class.forName("net.minecraft.world.entity.Entity");
+         Class<?> packet = Class.forName("net.minecraft.network.protocol.game.ClientboundEntityEventPacket");
+         packetCtor = packet.getConstructor(entity, byte.class);
+         packetIface = Class.forName("net.minecraft.network.protocol.Packet");
+         available = true;
+         plugin.getLogger().info("Coordenadas de espectadores: se ocultan en el F3 (integrado, sin plugins extra).");
+      } catch (LinkageError | ReflectiveOperationException ex) {
+         plugin.getLogger().warning("No se pudo preparar el F3 reducido (" + ex + "): las coordenadas de los espectadores quedan visibles.");
       }
    }
 
@@ -45,15 +40,31 @@ public final class ReducedDebug {
    }
 
    public static void set(Player p, boolean reduced) {
-      if (available && p.isOnline()) {
-         try {
-            Object packet = statusPacket.newInstance(p.getEntityId(), reduced ? 22 : 23);
-            Object manager = getPlayerManager.invoke(getApi.invoke(null));
-            sendPacket.invoke(manager, p, packet);
-         } catch (RuntimeException | ReflectiveOperationException var4) {
-            available = false;
-            Bukkit.getLogger().warning("[UHC] Falló el envío del F3 reducido; se desactiva: " + var4);
+      if (!available || !p.isOnline()) {
+         return;
+      }
+
+      try {
+         Object handle = p.getClass().getMethod("getHandle").invoke(p);
+         Field conn = null;
+         for (Class<?> c = handle.getClass(); c != null && conn == null; c = c.getSuperclass()) {
+            try {
+               conn = c.getDeclaredField("connection");
+            } catch (NoSuchFieldException ignored) {
+            }
          }
+
+         if (conn == null) {
+            throw new NoSuchFieldException("connection");
+         }
+
+         conn.setAccessible(true);
+         Object connection = conn.get(handle);
+         Method send = connection.getClass().getMethod("send", packetIface);
+         send.invoke(connection, packetCtor.newInstance(handle, (byte)(reduced ? ENABLE : DISABLE)));
+      } catch (RuntimeException | ReflectiveOperationException ex) {
+         available = false;
+         Bukkit.getLogger().warning("[UHC] Falló el envío del F3 reducido; se desactiva: " + ex);
       }
    }
 }
