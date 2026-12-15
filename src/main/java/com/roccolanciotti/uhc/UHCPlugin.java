@@ -86,6 +86,15 @@ public final class UHCPlugin extends JavaPlugin {
 
    public void onEnable() {
       this.saveDefaultConfig();
+      // Desde 1.15.0: sección de la API web de estadísticas (apagada por defecto)
+      if (!this.getConfig().isConfigurationSection("stats-api")) {
+         this.getConfig().set("stats-api.enabled", false);
+         this.getConfig().set("stats-api.port", 8085);
+         this.getConfig().set("stats-api.bind", "0.0.0.0");
+         this.getConfig().set("stats-api.token", "");
+         this.getConfig().set("stats-api.cors", true);
+         this.saveConfig();
+      }
       // Desde 1.9.0 el servidor ya no se reinicia solo al terminar la partida: lo hace un admin con /uhc restart.
       if (!this.getConfig().getBoolean("restart-migrated", false)) {
          this.getConfig().set("restart-after-game", false);
@@ -263,6 +272,8 @@ public final class UHCPlugin extends JavaPlugin {
       this.ironman.start();
       this.stats = new com.roccolanciotti.uhc.stats.StatsService(this);
       this.stats.start();
+      this.statsApi = new com.roccolanciotti.uhc.stats.StatsApi(this, this.stats);
+      this.statsApi.start();
       this.captains = new com.roccolanciotti.uhc.team.CaptainsDraft(this);
       this.captains.start();
       new com.roccolanciotti.uhc.hud.SpectatorCoords(this).start();
@@ -272,6 +283,10 @@ public final class UHCPlugin extends JavaPlugin {
    }
 
    public void onDisable() {
+      if (this.statsApi != null) {
+         this.statsApi.stop();
+      }
+
       com.roccolanciotti.uhc.game.EndGame.stopSlowmo();
       if (this.arena != null) {
          this.arena.clearAllPlaced();
@@ -507,6 +522,11 @@ public final class UHCPlugin extends JavaPlugin {
    private com.roccolanciotti.uhc.stats.StatsService stats;
 
    private com.roccolanciotti.uhc.team.CaptainsDraft captains;
+   private com.roccolanciotti.uhc.stats.StatsApi statsApi;
+
+   public com.roccolanciotti.uhc.stats.StatsApi statsApi() {
+      return this.statsApi;
+   }
 
    public com.roccolanciotti.uhc.team.CaptainsDraft captains() {
       return this.captains;
