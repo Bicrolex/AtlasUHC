@@ -35,3 +35,19 @@ Plugin de UHC para **Paper 26.3**, hecho para el servidor **ATLAS MC** (`atlasmc
 mvn package
 ```
 Necesita Java 25 y el repositorio de PaperMC (ya está en el `pom.xml`).
+
+## API web de estadísticas
+
+Desde la 1.15.0 el plugin puede servir las estadísticas en JSON (solo lectura).
+
+1. Abrí un puerto extra en tu host (en Kinetic: **Network → Network & Ports → Open Port**).
+2. En la consola: `uhc statsapi on <puerto>` (se guarda en `config.yml` → `stats-api`).
+3. Opcional: `uhc statsapi token <clave>` para pedir un token (`?token=...` o header `Authorization: Bearer ...`).
+
+| Endpoint | Descripción |
+|---|---|
+| `GET /api` | Índice |
+| `GET /api/player/{nombre\|uuid}` | Stats de un jugador (kills, muertes, K/D, arma más usada, dimensión más frecuente, manzanas de oro, récord, mejor compañero...) |
+| `GET /api/players` | Jugadores registrados |
+| `GET /api/top?by=kills&limit=10` | Ranking (`kills`, `deaths`, `games`, `ironmans`, `papermans`, `gapples`, `best-game`, `kd`) |
+| `GET /api/general` | Totales del servidor, mejor dúo, récord y top 3 |
