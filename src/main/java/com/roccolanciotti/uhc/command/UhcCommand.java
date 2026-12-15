@@ -62,6 +62,7 @@ public final class UhcCommand implements CommandExecutor, TabCompleter {
    private static final List<String> SUBS = List.of(
       "game",
       "captains",
+      "statsapi",
       "help",
       "panel",
       "start",
@@ -425,6 +426,10 @@ public final class UhcCommand implements CommandExecutor, TabCompleter {
                   } else {
                      this.m().send(sender, "player-only");
                   }
+                  break;
+               case "statsapi":
+               case "api":
+                  this.statsApiCommand(sender, rest);
                   break;
                case "captains":
                case "capitanes":
@@ -1088,6 +1093,7 @@ public final class UhcCommand implements CommandExecutor, TabCompleter {
             case "game" -> filter(List.of("host", "start", "end"), args[1]);
                case "whitelist", "dev", "devmode" -> filter(List.of("on", "off"), args[1]);
                case "alertas", "alerts" -> filter(List.of("peleas", "chat", "todas"), args[1]);
+               case "statsapi", "api" -> filter(List.of("on", "off", "status", "token"), args[1]);
                case "captains", "capitanes" -> filter(List.of("menu", "add", "remove", "list", "clear", "start", "cancel"), args[1]);
                case "win", "ganador" -> {
                   List<String> names = new ArrayList<>();
@@ -1262,6 +1268,58 @@ public final class UhcCommand implements CommandExecutor, TabCompleter {
          }
          case "cancel", "cancelar" -> d.cancel(sender);
          default -> sender.sendMessage(Text.parse(pre + "<red>Uso: /uhc captains [menu|add|remove|list|clear|start|cancel]"));
+      }
+   }
+
+   /** /uhc statsapi on <puerto> | off | status | token <clave|none> */
+   private void statsApiCommand(CommandSender sender, String[] rest) {
+      String pre = this.m().raw("prefix");
+      var api = this.plugin.statsApi();
+      String op = rest.length > 0 ? rest[0].toLowerCase(Locale.ROOT) : "status";
+      switch (op) {
+         case "on", "enable", "activar" -> {
+            if (rest.length > 1) {
+               try {
+                  int port = Integer.parseInt(rest[1]);
+                  if (port < 1 || port > 65535) {
+                     throw new NumberFormatException();
+                  }
+
+                  this.plugin.getConfig().set("stats-api.port", port);
+               } catch (NumberFormatException ex) {
+                  sender.sendMessage(Text.parse(pre + "<red>Puerto inválido."));
+                  return;
+               }
+            }
+
+            this.plugin.getConfig().set("stats-api.enabled", true);
+            this.plugin.saveConfig();
+            api.restart();
+            sender.sendMessage(Text.parse(pre + (api.running()
+               ? "<green>API de estadísticas activa en el puerto <white>" + api.port() + "</white>. Probá <white>http://<ip>:" + api.port() + "/api</white>"
+               : "<red>No se pudo abrir el puerto " + this.plugin.getConfig().getInt("stats-api.port") + " (mirá la consola).")));
+         }
+         case "off", "disable", "desactivar" -> {
+            this.plugin.getConfig().set("stats-api.enabled", false);
+            this.plugin.saveConfig();
+            api.stop();
+            sender.sendMessage(Text.parse(pre + "<yellow>API de estadísticas apagada."));
+         }
+         case "token" -> {
+            if (rest.length < 2) {
+               sender.sendMessage(Text.parse(pre + "<red>Uso: /uhc statsapi token <clave|none>"));
+               return;
+            }
+
+            this.plugin.getConfig().set("stats-api.token", rest[1].equalsIgnoreCase("none") ? "" : rest[1]);
+            this.plugin.saveConfig();
+            sender.sendMessage(Text.parse(pre + (rest[1].equalsIgnoreCase("none") ? "<yellow>La API ya no pide token." : "<green>Token guardado.")));
+         }
+         default -> {
+            String token = this.plugin.getConfig().getString("stats-api.token", "");
+            sender.sendMessage(Text.parse(pre + "<gold>API de estadísticas:</gold> " + (api.running() ? "<green>activa en el puerto " + api.port() : "<red>apagada")
+               + " <gray>| token: " + (token == null || token.isBlank() ? "no" : "sí") + "</gray>"));
+         }
       }
    }
 }
