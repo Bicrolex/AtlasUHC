@@ -165,6 +165,11 @@ public final class StatsService implements Listener {
       return s != null ? s : this.yaml.createSection("players." + u);
    }
 
+   /** Datos crudos de stats.yml (solo leer desde el hilo principal). */
+   YamlConfiguration yaml() {
+      return this.yaml;
+   }
+
    public int get(UUID u, String key) {
       return this.yaml.getInt("players." + u + "." + key, 0);
    }
