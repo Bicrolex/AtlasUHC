@@ -154,6 +154,18 @@ advancements:
 #  en Configuración » Equipos). Colores: #RRGGBB o nombre (red, gold, aqua...).
 # ------------------------------------------------------------
 
+
+# API web de estadísticas (JSON, solo lectura). Endpoints:
+#   /api, /api/player/<nombre|uuid>, /api/players, /api/top?by=kills&limit=10, /api/general
+# Necesita un puerto extra abierto en el host (en Kinetic: Network → agregar puerto/allocation).
+stats-api:
+  enabled: false
+  port: 8085
+  bind: "0.0.0.0"
+  # Si ponés un token, hay que mandarlo como ?token=... o con el header "Authorization: Bearer ..."
+  token: ""
+  # Permitir que páginas web de otros dominios la usen (CORS)
+  cors: true
 # Modo de equipos "Capitanes" (team-mode CAPTAINS)
 captains:
   # Segundos que tiene cada capitán para elegir (si no elige, se elige uno al azar)
