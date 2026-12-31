@@ -42,7 +42,7 @@ import org.bukkit.configuration.file.YamlConfiguration;
  */
 public final class StatsApi {
    private static final Gson GSON = new GsonBuilder().setPrettyPrinting().disableHtmlEscaping().create();
-   private static final List<String> TOP_KEYS = List.of("kills", "deaths", "games", "ironmans", "papermans", "gapples", "best-game", "kd");
+   private static final List<String> TOP_KEYS = List.of("elo", "pvp-damage", "best-damage", "kills", "deaths", "games", "ironmans", "papermans", "gapples", "best-game", "kd");
    private final UHCPlugin plugin;
    private final StatsService stats;
    private HttpServer server;
@@ -160,6 +160,7 @@ public final class StatsApi {
                   }
                }
                case "general" -> body = this.sync(this::general);
+               case "ranks" -> body = this.sync(this::ranks);
                default -> {
                   code = 404;
                   body = error("Endpoint desconocido. Mirá /api");
@@ -239,6 +240,7 @@ public final class StatsApi {
       eps.add("GET /api/players");
       eps.add("GET /api/top?by=kills&limit=10  (by: " + String.join(", ", TOP_KEYS) + ")");
       eps.add("GET /api/general");
+      eps.add("GET /api/ranks  (rangos de ELO y su ELO mínimo)");
       o.add("endpoints", eps);
       return o;
    }
@@ -326,7 +328,17 @@ public final class StatsApi {
       JsonObject o = new JsonObject();
       o.addProperty("uuid", uuid);
       o.addProperty("name", s.getString("name", "?"));
+      int elo = s.getInt("elo", EloService.START);
+      o.addProperty("elo", elo);
+      if (this.stats.elo() != null) {
+         o.addProperty("rank", this.stats.elo().rankOf(elo).name());
+      }
+
+      o.addProperty("eloLastChange", s.getInt("elo-last", 0));
+      o.addProperty("eloPeak", s.getInt("elo-peak", elo));
       o.addProperty("games", s.getInt("games"));
+      o.addProperty("pvpDamage", s.getInt("pvp-damage"));
+      o.addProperty("bestDamage", s.getInt("best-damage"));
       o.addProperty("kills", s.getInt("kills"));
       o.addProperty("deaths", s.getInt("deaths"));
       o.addProperty("kd", kd(s));
@@ -370,6 +382,24 @@ public final class StatsApi {
       return o;
    }
 
+   private JsonObject ranks() {
+      JsonArray arr = new JsonArray();
+      if (this.stats.elo() != null) {
+         for (EloService.Rank r : this.stats.elo().ranks()) {
+            JsonObject o = new JsonObject();
+            o.addProperty("name", r.name());
+            o.addProperty("minElo", r.min());
+            o.addProperty("color", r.color());
+            arr.add(o);
+         }
+      }
+
+      JsonObject o = new JsonObject();
+      o.addProperty("startElo", EloService.START);
+      o.add("ranks", arr);
+      return o;
+   }
+
    private JsonObject players() {
       JsonArray arr = new JsonArray();
       ConfigurationSection all = this.all();
@@ -402,8 +432,8 @@ public final class StatsApi {
                continue;
             }
 
-            double v = by.equals("kd") ? kd(s) : s.getInt(by);
-            if (v > 0) {
+            double v = by.equals("kd") ? kd(s) : by.equals("elo") ? s.getInt("elo", EloService.START) : s.getInt(by);
+            if (v > 0 && (!by.equals("elo") || s.getInt("games") > 0)) {
                rows.add(new R(k, s.getString("name", "?"), v));
             }
          }
@@ -417,6 +447,10 @@ public final class StatsApi {
          p.addProperty("rank", i + 1);
          p.addProperty("uuid", r.uuid());
          p.addProperty("name", r.name());
+         if (by.equals("elo") && this.stats.elo() != null) {
+            p.addProperty("rank", this.stats.elo().rankOf((int)r.value()).name());
+         }
+
          if (by.equals("kd")) {
             p.addProperty("value", r.value());
          } else {

@@ -40,13 +40,14 @@ import org.bukkit.event.Listener;
 
 /**
  * Estadísticas globales (stats.yml). Por jugador: kills, muertes, arma favorita, ironmans, papermans,
- * manzanas de oro consumidas y mejor compañero. Generales del server: totales, mejor dúo, récord y Top Killers. Se ven con la tecla de Acciones rápidas (G) o con /stats.
+ * manzanas de oro consumidas y mejor compañero. Generales del server: totales, mejor dúo, récord y Top Killers. Se ven con /stats.
  * Las partidas en Modo Pruebas no cuentan.
  */
 public final class StatsService implements Listener {
    public static final Key MENU = Key.key("uhc", "menu");
    public static final Key MY = Key.key("uhc", "stats");
    public static final Key TOP = Key.key("uhc", "top");
+   public static final Key TOP_ELO = Key.key("uhc", "top_elo");
    public static final Key GENERAL = Key.key("uhc", "general");
    public static final Key SEARCH = Key.key("uhc", "search");
    public static final Key SEARCH_GO = Key.key("uhc", "search_go");
@@ -72,7 +73,10 @@ public final class StatsService implements Listener {
       this.yaml = YamlConfiguration.loadConfiguration(this.file);
       Bukkit.getPluginManager().registerEvents(this, this.plugin);
       Bukkit.getScheduler().runTaskTimer(this.plugin, this::trackDimensions, 100L, 100L);
-      this.installDatapack();
+      this.elo = new EloService(this.plugin, this);
+      this.elo.start();
+      // Las estadísticas se abren con /stats (ya no con la tecla G): se quita el datapack viejo si quedó instalado
+      this.removeDatapack();
    }
 
    /** Cada 5 segundos suma tiempo a la dimensión donde está cada jugador vivo. */
@@ -125,7 +129,17 @@ public final class StatsService implements Listener {
 
    // ---------------- seguimiento durante la partida ----------------
 
+   private EloService elo;
+
+   public EloService elo() {
+      return this.elo;
+   }
+
    public void onGameStart() {
+      if (this.elo != null) {
+         this.elo.onGameStart();
+      }
+
       this.pDeaths.clear();
       this.pGapples.clear();
       this.pWeapons.clear();
@@ -190,6 +204,11 @@ public final class StatsService implements Listener {
          this.add(s, "kills", d.kills());
          this.add(s, "deaths", this.pDeaths.getOrDefault(d.uuid(), 0));
          this.add(s, "gapples", this.pGapples.getOrDefault(d.uuid(), 0));
+         int dmg = (int)Math.round(this.plugin.scenarios().damageTracker().dealt(d.uuid()));
+         this.add(s, "pvp-damage", dmg);
+         if (dmg > s.getInt("best-damage")) {
+            s.set("best-damage", dmg);
+         }
          if (d.kills() > s.getInt("best-game")) {
             s.set("best-game", d.kills());
          }
@@ -276,7 +295,7 @@ public final class StatsService implements Listener {
       return s == null ? "?" : s.replace("<", "").replace(">", "");
    }
 
-   private record Row(String name, int kills) {
+   public record Row(String name, int kills) {
    }
 
    public List<Row> topKillers(int n) {
@@ -436,6 +455,7 @@ public final class StatsService implements Listener {
       return List.of(
          this.button("<yellow>📊 Mis estadísticas", MY),
          this.button("<aqua>🔎 Buscar jugador", SEARCH),
+         this.button("<light_purple>⭐ Top ELO", TOP_ELO),
          this.button("<green>🌍 Estadísticas generales", GENERAL),
          this.button("<gold>🏆 Top Killers", TOP)
       );
@@ -463,7 +483,13 @@ public final class StatsService implements Listener {
       int kills = this.get(target, "kills");
       int deaths = this.get(target, "deaths");
       String kd = String.format(Locale.ROOT, "%.2f", kills / (double)Math.max(1, deaths));
+      int elo = this.elo != null ? this.elo.elo(target) : EloService.START;
+      int last = this.yaml.getInt("players." + target + ".elo-last", 0);
+      String eloLine = this.elo == null ? "" : "<light_purple>⭐ ELO: <white><b>" + elo + "</b></white></light_purple> <gray>(" + this.elo.rankMini(elo) + "<gray>)"
+         + (this.yaml.contains("players." + target + ".elo-last") ? " · última: " + (last >= 0 ? "<green>+" + last : "<red>" + last) : "") + "</gray>\n"
+         + "<gray>🏅 Puesto en el ranking: <white>#" + this.eloPosition(target) + "</white> · mejor ELO: <white>" + this.yaml.getInt("players." + target + ".elo-peak", elo) + "</white></gray>\n\n";
       String body = "<white><b>👤 " + safe(targetName) + "</b></white>\n\n"
+         + eloLine
          + "<red>⚔ Kills: <white>" + kills + "</white></red>\n"
          + "<dark_red>☠ Muertes: <white>" + deaths + "</white></dark_red> <gray>(K/D " + kd + ")</gray>\n"
          + "<aqua>🎮 Partidas jugadas: <white>" + games + "</white></aqua>\n"
@@ -473,6 +499,8 @@ public final class StatsService implements Listener {
          + "<light_purple>⚔ Arma con más kills: <white>" + this.favoriteWeapon(target) + "</white></light_purple>\n"
          + "<dark_aqua>🌍 Dimensión más frecuente: <white>" + this.favoriteDimension(target) + "</white></dark_aqua>\n"
          + "<#FFD24A>🍎 Manzanas de oro consumidas: <white>" + this.get(target, "gapples") + " en total</white></#FFD24A>\n"
+         + "<#FF6B6B>💥 Daño PvP total: <white>" + String.format(Locale.ROOT, "%.1f", this.get(target, "pvp-damage") / 2.0) + "❤</white> <gray>(mejor partida: "
+         + String.format(Locale.ROOT, "%.1f", this.get(target, "best-damage") / 2.0) + "❤)</gray></#FF6B6B>\n"
          + "<gray>🔥 Máximo de kills en una partida: <white>" + this.get(target, "best-game") + "</white></gray>\n"
          + "<green>🤝 Mejor compañero en teams: <white>" + this.bestMate(target) + "</white></green>";
       this.show(viewer, "<gradient:#FEE679:#E5BF18><b>Estadísticas</b></gradient>", body,
@@ -545,6 +573,58 @@ public final class StatsService implements Listener {
          + "<aqua>👥 Jugadores registrados: <white>" + players + "</white></aqua>\n\n"
          + "<gold>🏆 Kill top:</gold>" + top;
       this.show(viewer, TITLE, body, List.of(this.button("<gold>🏆 Top Killers completo", TOP), this.button("<gray>← Volver", MENU)));
+   }
+
+   /** Puesto del jugador en el ranking de ELO (1 = el mejor). */
+   private int eloPosition(UUID target) {
+      List<Row> rows = this.topElo(Integer.MAX_VALUE);
+      for (int i = 0; i < rows.size(); i++) {
+         if (rows.get(i).name().equals(this.nameOf(target.toString()))) {
+            return i + 1;
+         }
+      }
+
+      return rows.size() + 1;
+   }
+
+   /** Ranking de ELO de mayor a menor (solo jugadores que jugaron al menos una partida). */
+   public List<Row> topElo(int n) {
+      List<Row> rows = new ArrayList<>();
+      ConfigurationSection all = this.yaml.getConfigurationSection("players");
+      if (all != null) {
+         for (String k : all.getKeys(false)) {
+            ConfigurationSection s = all.getConfigurationSection(k);
+            if (s != null && s.getInt("games") > 0) {
+               rows.add(new Row(s.getString("name", "?"), s.getInt("elo", EloService.START)));
+            }
+         }
+      }
+
+      rows.sort((a, b) -> Integer.compare(b.kills(), a.kills()));
+      return rows.subList(0, Math.min(n, rows.size()));
+   }
+
+   public void openTopElo(Player viewer) {
+      List<Row> top = this.topElo(15);
+      StringBuilder sb = new StringBuilder();
+      if (top.isEmpty()) {
+         sb.append("<gray>Todavía no hay partidas con ELO.</gray>");
+      }
+
+      String[] medals = {"#FFD700", "#C0C0C0", "#CD7F32"};
+      for (int i = 0; i < top.size(); i++) {
+         Row r = top.get(i);
+         String color = i < 3 ? medals[i] : "#FFFFFF";
+         sb.append("<color:").append(color).append(">#").append(i + 1).append("  ").append(safe(r.name())).append("</color>")
+            .append(" <gray>— <light_purple>").append(r.kills()).append("</light_purple> ").append(this.elo != null ? "(" + this.elo.rankMini(r.kills()) + "<gray>)" : "")
+            .append("</gray>");
+         if (i < top.size() - 1) {
+            sb.append("\n");
+         }
+      }
+
+      this.show(viewer, "<gradient:#FEE679:#E5BF18><b>⭐ Top ELO</b></gradient>", sb.toString(),
+         List.of(this.button("<yellow>📊 Mis estadísticas", MY), this.button("<gray>← Volver", MENU)));
    }
 
    public void openTop(Player viewer) {
@@ -656,6 +736,8 @@ public final class StatsService implements Listener {
             this.openStats(p, p.getUniqueId(), p.getName());
          } else if (id.equals(TOP)) {
             this.openTop(p);
+         } else if (id.equals(TOP_ELO)) {
+            this.openTopElo(p);
          } else if (id.equals(GENERAL)) {
             this.openGeneral(p);
          } else if (id.equals(SEARCH)) {
@@ -676,6 +758,8 @@ public final class StatsService implements Listener {
    public void command(Player p, String[] args) {
       if (args.length == 0) {
          this.openMenu(p);
+      } else if (args[0].equalsIgnoreCase("elo") || args[0].equalsIgnoreCase("ranking")) {
+         this.openTopElo(p);
       } else if (args[0].equalsIgnoreCase("top")) {
          this.openTop(p);
       } else if (args[0].equalsIgnoreCase("general") || args[0].equalsIgnoreCase("generales")) {
@@ -699,6 +783,34 @@ public final class StatsService implements Listener {
     * La tecla G abre los diálogos del tag #minecraft:quick_actions. Eso solo se puede agregar con un
     * datapack, así que el plugin lo crea en la carpeta datapacks del mundo (hace falta reiniciar una vez).
     */
+   private void removeDatapack() {
+      try {
+         Path level;
+         try {
+            level = Bukkit.getServer().getLevelDirectory();
+         } catch (Throwable t) {
+            level = Bukkit.getWorlds().get(0).getWorldFolder().toPath();
+         }
+
+         Path root = level.resolve("datapacks").resolve("uhc-estadisticas");
+         if (java.nio.file.Files.exists(root)) {
+            try (java.util.stream.Stream<Path> walk = java.nio.file.Files.walk(root)) {
+               walk.sorted(java.util.Comparator.reverseOrder()).forEach(f -> {
+                  try {
+                     java.nio.file.Files.deleteIfExists(f);
+                  } catch (java.io.IOException ignored) {
+                  }
+               });
+            }
+
+            this.plugin.getLogger().info("Se quitó el datapack de la tecla G: las estadísticas ahora se abren con /stats.");
+         }
+      } catch (Throwable t) {
+         this.plugin.getLogger().warning("No se pudo quitar el datapack de estadísticas: " + t.getMessage());
+      }
+   }
+
+   @SuppressWarnings("unused")
    private void installDatapack() {
       try {
          Path level;
