@@ -108,12 +108,26 @@ public final class PresetManager {
    public boolean save(String name, GameSettings settings, List<String> scenarios, String by) {
       String real = this.resolve(name);
       String key = real != null ? real : name;
+      // si se vuelve a guardar un preset que ya existía, conserva su ícono
+      String oldIcon = real != null && this.section(real) != null ? this.section(real).getString("icon", "WRITABLE_BOOK") : "WRITABLE_BOOK";
       ConfigurationSection s = this.root().createSection(key);
       s.set("description", this.plugin.messages().plain("preset.saved-description", "player", by, "date", LocalDate.now().toString()));
-      s.set("icon", "WRITABLE_BOOK");
+      s.set("icon", oldIcon);
       s.set("created-by", by);
       settings.save(s.createSection("settings"));
       s.set("scenarios", new ArrayList<>(scenarios));
+      return this.write();
+   }
+
+   /** Cambia el ícono con el que se muestra el preset en el menú. */
+   public boolean setIcon(String name, Material icon) {
+      String real = this.resolve(name);
+      ConfigurationSection s = real == null ? null : this.section(real);
+      if (s == null || icon == null || !icon.isItem() || icon.isAir()) {
+         return false;
+      }
+
+      s.set("icon", icon.name());
       return this.write();
    }
 

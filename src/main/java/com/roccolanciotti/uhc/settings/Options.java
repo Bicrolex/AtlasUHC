@@ -29,6 +29,10 @@ public final class Options {
    public static final Option BORDER_KEEP_CLOSING_SIZE = Option.integer("border-keep-closing-size", 10, 2, 60000, 2, Material.DRAGON_BREATH);
    public static final Option BORDER_JUMPS = Option.list("border-jumps", List.of("0:1000", "5:500", "10:250", "15:100"), Material.ENDER_PEARL);
    public static final Option NETHER = Option.bool("nether", true, Material.NETHERRACK);
+   public static final Option DIMENSION_EVACUATE = Option.bool("dimension-evacuate", true, Material.ENDER_PEARL);
+   public static final Option EVACUATE_TARGET = Option.choice("evacuate-target", "CENTER", List.of("CENTER", "COORDS"), Material.COMPASS);
+   public static final Option EVACUATE_X = Option.integer("evacuate-x", 0, -30000000, 30000000, 10, Material.MAP);
+   public static final Option EVACUATE_Z = Option.integer("evacuate-z", 0, -30000000, 30000000, 10, Material.MAP);
    public static final Option NETHER_CLOSE_TIME = Option.duration("nether-close-time", -1, -1, 86400, 60, Material.CLOCK);
    public static final Option NETHER_CLOSE_BORDER = Option.integer("nether-close-border", 500, 0, 60000, 50, Material.NETHER_BRICKS);
    public static final Option FINAL_DIMENSION = Option.choice("final-dimension", "OVERWORLD", List.of("OVERWORLD", "NETHER", "END"), Material.RESPAWN_ANCHOR);
@@ -160,6 +164,10 @@ public final class Options {
          BORDER_KEEP_CLOSING_SIZE,
          NETHER,
          NETHER_CLOSE_TIME,
+         DIMENSION_EVACUATE,
+         EVACUATE_TARGET,
+         EVACUATE_X,
+         EVACUATE_Z,
          NETHER_CLOSE_BORDER,
          END,
          END_CLOSE_TIME,
