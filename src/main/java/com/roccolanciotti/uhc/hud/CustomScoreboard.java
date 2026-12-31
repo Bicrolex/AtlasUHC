@@ -436,6 +436,7 @@ public final class CustomScoreboard {
       ph.put("ping", String.valueOf(viewer.getPing()));
       PlayerData own = g.data(viewer.getUniqueId());
       ph.put("player-kills", String.valueOf(own == null ? 0 : own.kills()));
+      ph.put("pvp-damage", String.format(Locale.ROOT, "%.1f", this.plugin.scenarios().damageTracker().dealt(viewer.getUniqueId()) / 2.0));
       ph.put("player-name", viewer.getName());
       int epMin = this.plugin.getConfig().getInt("scoreboard.episode-minutes", 0);
       if (epMin > 0) {
@@ -479,7 +480,36 @@ public final class CustomScoreboard {
          }
       }
 
+      this.addDamageLines(viewer, layout, out);
       return out;
+   }
+
+   /** Con Damage Surge o PvP Rewards activos, el scoreboard de la partida muestra tu daño PvP (y el próximo Surge). */
+   private void addDamageLines(Player viewer, Layout layout, List<String> out) {
+      GameManager g = this.plugin.game();
+      com.roccolanciotti.uhc.scenario.ScenarioManager sm = this.plugin.scenarios();
+      boolean surge = sm.isEnabled("damage-surge");
+      if (!g.state().running() || !(surge || sm.isEnabled("pvp-rewards")) || !g.isAlive(viewer.getUniqueId()) || out.isEmpty()) {
+         return;
+      }
+
+      for (String l : layout.lines) {
+         if (l.contains("<pvp-damage>")) {
+            return;
+         }
+      }
+
+      List<String> add = new ArrayList<>();
+      add.add(" <#FF5555>⚔ Daño PvP: <white>" + String.format(Locale.ROOT, "%.1f", sm.damageTracker().dealt(viewer.getUniqueId()) / 2.0) + "❤");
+      if (surge) {
+         com.roccolanciotti.uhc.scenario.impl.DamageSurge ds = (com.roccolanciotti.uhc.scenario.impl.DamageSurge)sm.get("damage-surge");
+         long left = ds.secondsLeft();
+         boolean next = ds.nextTargets().contains(viewer.getUniqueId());
+         add.add(" <white>→ Surge: " + (left < 0L ? "<gray>esperando" : (next ? "<red>" : "<white>") + left + "s" + (next ? " ⚠" : "")));
+      }
+
+      add.add("");
+      out.addAll(out.size() - 1, add);
    }
 
    private String fill(String line, Map<String, String> ph, Team team) {

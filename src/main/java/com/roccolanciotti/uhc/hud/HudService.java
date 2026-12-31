@@ -210,6 +210,19 @@ public final class HudService implements Listener {
       }
    }
 
+   /** viewer → (equipo → regla del nombre) para los equipos que se muestran con NametagService (color hex). */
+   private final Map<UUID, Map<String, OptionStatus>> customTags = new java.util.concurrent.ConcurrentHashMap<>();
+   private final Map<UUID, Boolean> healthShown = new java.util.concurrent.ConcurrentHashMap<>();
+
+   public OptionStatus customTagVis(UUID viewer, String teamKey) {
+      Map<String, OptionStatus> m = this.customTags.get(viewer);
+      return m == null ? null : m.get(teamKey);
+   }
+
+   public boolean healthShown(UUID viewer) {
+      return this.healthShown.getOrDefault(viewer, true);
+   }
+
    private static int health(Player p) {
       return com.roccolanciotti.uhc.util.HudHelper.displayHealth(p);
    }
@@ -297,6 +310,7 @@ public final class HudService implements Listener {
                boolean isDead = viewer == null || !this.plugin.game().isAlive(viewer.getUniqueId()) || viewer.getGameMode() == GameMode.SPECTATOR;
                this.applyTeams(e.getValue(), wanted, entries, visible, anon && !isDead, hideTeammates, secret, viewer, isDead);
                updateHealthSlots(e.getValue(), isDead || !anon);
+               this.healthShown.put(e.getKey(), isDead || !anon);
             }
          }
 
@@ -424,6 +438,12 @@ public final class HudService implements Listener {
 
       boolean isAdmin = isDead && viewer != null && viewer.hasPermission("uhc.admin");
       boolean anon = this.anonymousActive();
+      Map<String, OptionStatus> custom = viewer == null ? null : this.customTags.computeIfAbsent(viewer.getUniqueId(), k -> new java.util.concurrent.ConcurrentHashMap<>());
+      if (custom != null) {
+         custom.keySet().retainAll(wanted.keySet());
+      }
+
+      boolean hexTags = NametagService.enabled(this.plugin) && NametagService.nameUsesTeamColor();
 
       for (Entry<String, Team> w : wanted.entrySet()) {
          Team t = w.getValue();
@@ -471,6 +491,15 @@ public final class HudService implements Listener {
             tagVis = OptionStatus.FOR_OTHER_TEAMS;
          } else {
             tagVis = OptionStatus.NEVER;
+         }
+
+         // Color hex: Minecraft no lo puede mostrar en el nombre → se esconde y lo dibuja NametagService
+         boolean useCustom = hexTags && custom != null && t != null && showTeam && canSeeThisTeam && !NametagService.isVanillaColor(t.color());
+         if (useCustom) {
+            custom.put(w.getKey(), tagVis);
+            tagVis = OptionStatus.NEVER;
+         } else if (custom != null) {
+            custom.remove(w.getKey());
          }
 
          stx.setOption(Option.NAME_TAG_VISIBILITY, tagVis);
