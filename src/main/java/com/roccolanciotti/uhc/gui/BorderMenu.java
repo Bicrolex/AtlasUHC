@@ -224,7 +224,7 @@ public final class BorderMenu extends Menu {
             }
 
             this.plugin.getConfig().set("scatter.min-distance", v);
-            this.plugin.saveConfig();
+            // dura solo hasta reiniciar el server (no se guarda en config.yml)
             return null;
          }));
 

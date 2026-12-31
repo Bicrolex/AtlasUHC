@@ -177,35 +177,27 @@ public final class HostMenu extends Menu {
          this.refresh();
       });
 
-      // 22 · Randomizar equipos
-      boolean fill = this.fill();
+      // 22 · Randomizar equipos (solo reparte a los que no tienen equipo, en equipos nuevos)
+      long free = Bukkit.getOnlinePlayers().stream().filter(p -> this.plugin.teams().teamOf(p.getUniqueId()) == null
+         && !g.isStaffSpectator(p.getUniqueId()) && !this.plugin.vanish().isVanished(p)).count();
       this.set(22, new ItemBuilder(Material.NAME_TAG)
          .name(t("<green>» Randomizar Equipos"))
          .lore(lines(
             "",
-            "<gray>» <b><yellow>Click Derecho</yellow> " + (fill ? "<red>Desactivar</red>" : "<green>Activar</green>") + " Fill</b>",
-            "<gray>» <b><yellow>Click Izquierdo</yellow> <red>Randomizar</red></b>",
+            "<gray>» <b><yellow>Click</yellow> <red>Randomizar</red></b>",
             "",
-            "<gray><b>» Fill " + (fill ? "<green><b>Activado" : "<red><b>Desactivado") + "</b>",
             "<gray>» Equipos armados: <white>" + this.plugin.teams().teams().size(),
+            "<gray>» Jugadores sin equipo: <white>" + free,
             "",
-            "<yellow>(?) <gray>El fill indica si los equipos existentes",
-            "<gray>se deben autocompletar o no."))
+            "<yellow>(?) <gray>Solo reparte a los jugadores que todavía",
+            "<gray>no tienen equipo, en equipos nuevos. Los equipos",
+            "<gray>ya creados (Chosen, premades) no se tocan."))
          .build(), e -> {
-         if (e.isRightClick()) {
-            this.plugin.getConfig().set("teams.randomize-fill", !fill);
-            this.plugin.saveConfig();
-            this.click();
-            this.refresh();
-         } else if (g.state() != GameState.LOBBY) {
+         if (g.state() != GameState.LOBBY) {
             this.viewer.sendMessage(Text.parse(this.plugin.messages().raw("prefix") + "<red>Solo se pueden randomizar equipos en el lobby."));
          } else {
             this.viewer.closeInventory();
-            if (fill) {
-               TeamActions.randomizeRemaining(this.plugin, this.viewer);
-            } else {
-               TeamActions.randomize(this.plugin, this.viewer);
-            }
+            TeamActions.randomize(this.plugin, this.viewer);
          }
       });
 

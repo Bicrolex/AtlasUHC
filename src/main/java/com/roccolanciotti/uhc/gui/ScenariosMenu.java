@@ -23,10 +23,17 @@ public final class ScenariosMenu extends Menu {
    private ScenarioCategory currentCategory = ScenarioCategory.ALL;
    private boolean onlyActive = false;
    private int page = 0;
+   /** Submenú de un grupo (ej. Diamantes): solo muestra sus scenarios. */
+   private final com.roccolanciotti.uhc.scenario.impl.ScenarioGroup group;
 
    public ScenariosMenu(UHCPlugin plugin, Player viewer, Menu parent, boolean admin) {
+      this(plugin, viewer, parent, admin, null);
+   }
+
+   public ScenariosMenu(UHCPlugin plugin, Player viewer, Menu parent, boolean admin, com.roccolanciotti.uhc.scenario.impl.ScenarioGroup group) {
       super(plugin, viewer, parent);
       this.admin = admin;
+      this.group = group;
    }
 
    @Override
@@ -64,7 +71,28 @@ public final class ScenariosMenu extends Menu {
       ScenarioCategory[] categories = ScenarioCategory.values();
       int[] catSlots = new int[]{1, 2, 3, 4, 5, 6};
       List<Scenario> source = this.admin && !this.onlyActive ? this.plugin.scenarios().all() : this.plugin.scenarios().enabledScenarios();
-      source.sort(Comparator.comparing((Scenario sc) -> !sc.enabled()).thenComparing(sc -> this.name(sc.id())));
+      if (this.group != null) {
+         source = new ArrayList<>();
+         for (String id : this.group.members()) {
+            Scenario member = this.plugin.scenarios().get(id);
+            if (member != null) {
+               source.add(member);
+            }
+         }
+      } else if (this.admin && !this.onlyActive) {
+         // los scenarios de un grupo se muestran dentro de su grupo, no sueltos
+         java.util.Set<String> grouped = new java.util.HashSet<>();
+         for (Scenario sc : source) {
+            if (sc instanceof com.roccolanciotti.uhc.scenario.impl.ScenarioGroup g) {
+               grouped.addAll(g.members());
+            }
+         }
+
+         source.removeIf(sc -> grouped.contains(sc.id()));
+      }
+
+      source.sort(Comparator.comparing((Scenario sc) -> !(sc.enabled() || sc instanceof com.roccolanciotti.uhc.scenario.impl.ScenarioGroup g && g.anyEnabled()))
+         .thenComparing(sc -> this.name(sc.id())));
 
       // Sin barra de arriba (categorías y resumen): queda todo enmarcado en cristal y centrado
       List<Scenario> filtered = new ArrayList<>();
@@ -97,6 +125,14 @@ public final class ScenariosMenu extends Menu {
          }
          if (idx < filtered.size()) {
             Scenario sc = filtered.get(idx);
+            if (sc instanceof com.roccolanciotti.uhc.scenario.impl.ScenarioGroup g) {
+               this.set(slot, this.groupItem(m, g), e -> {
+                  new ScenariosMenu(this.plugin, this.viewer, this, this.admin, g).open();
+                  this.playClickSound(1.2F);
+               });
+               continue;
+            }
+
             this.set(slot, this.scenarioItem(m, sc), e -> {
                if (this.admin) {
                   if (e.isRightClick() && sc.isConfigurable()) {
@@ -148,6 +184,20 @@ public final class ScenariosMenu extends Menu {
 
       this.set(49, new ItemBuilder(Material.BARRIER).name(m.item("menu.back")).build(), e -> this.back());
       this.fillEmpty();
+   }
+
+   private org.bukkit.inventory.ItemStack groupItem(Messages m, com.roccolanciotti.uhc.scenario.impl.ScenarioGroup g) {
+      List<Component> lore = new ArrayList<>();
+      lore.addAll(m.itemLines("scenario." + g.id() + ".desc"));
+      lore.add(Component.empty());
+      for (String id : g.members()) {
+         boolean on = this.plugin.scenarios().isEnabled(id);
+         lore.add(Text.item((on ? "<green>✔ " : "<red>✘ ") + "<white>" + this.name(id)));
+      }
+
+      lore.add(Component.empty());
+      lore.add(Text.item("<yellow>Click para abrir"));
+      return new ItemBuilder(ScenarioCatalog.icon(g)).name(Text.item("<aqua><b>" + this.name(g.id()))).lore(lore).glow(g.anyEnabled()).hideAll().build();
    }
 
    private org.bukkit.inventory.ItemStack scenarioItem(Messages m, Scenario sc) {

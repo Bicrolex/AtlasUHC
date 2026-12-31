@@ -93,8 +93,49 @@ public final class ScenarioConfigMenu extends Menu {
             this.toggleItem(22, "unbreakable", true, Material.ANVIL, Material.DAMAGED_ANVIL, "Yunques que no se gastan",
                "Los yunques no se rompen con el uso", "Los yunques se gastan como en vanilla");
             break;
-         case "limited-enchants":
-            this.buildLimitedEnchants();
+         case "damage-surge":
+            this.intItem(20, "players", 3, 1, 50, 1, Material.PLAYER_HEAD, "Jugadores castigados en cada Surge", " jugadores");
+            this.intItem(21, "interval-seconds", 15, 5, 600, 5, Material.CLOCK, "Cada cuántos segundos hay un Surge", " segundos");
+            this.intItem(22, "delay-seconds", 60, 0, 1800, 5, Material.HOPPER, "Espera antes del primer castigo", " segundos después de empezar (0 = sin espera)");
+            this.intItem(23, "damage-hearts", 3, 1, 20, 1, Material.RED_DYE, "Daño del castigo", " ❤ (3 = Instant Damage I)");
+            this.toggleItem(24, "start-at-meetup", true, Material.BEACON, Material.IRON_SWORD, "Cuándo empieza",
+               "Empieza con el meetup", "Empieza cuando se activa el PvP");
+            this.intItem(29, "warning-seconds", 5, 0, 60, 1, Material.BELL, "Aviso antes del castigo", " segundos (0 = sin aviso)");
+            this.intItem(30, "combat-grace-seconds", 5, 0, 60, 1, Material.SHIELD, "No castigar si peleó hace menos de", " segundos (0 = castigar igual)");
+            this.toggleItem(32, "team-mode", true, Material.WHITE_BANNER, Material.PLAYER_HEAD, "Cómo se compara en teams",
+               "Daño total del equipo", "Daño de cada jugador");
+            this.doubleItem(33, "escalate-hearts", 0.5, 0.0, 5.0, 0.5, Material.BLAZE_POWDER, "Corazones que sube cada Surge", "❤");
+            this.intItem(34, "max-hearts", 10, 1, 20, 1, Material.NETHERITE_SCRAP, "Castigo máximo", "❤");
+            break;
+         case "pvp-rewards":
+            this.toggleItem(10, "sharpness.enabled", true, Material.IRON_SWORD, Material.GRAY_DYE, "Filo extra", "Activado", "Desactivado");
+            this.intItem(19, "sharpness.threshold", 150, 2, 5000, 10, Material.EXPERIENCE_BOTTLE, "Daño para Filo extra", " de vida (2 = 1❤)");
+            this.intItem(28, "sharpness.increase", 1, 1, 5, 1, Material.ENCHANTED_BOOK, "Niveles de Filo que suma", " nivel(es)");
+            this.toggleItem(13, "criticals.enabled", true, Material.NETHER_STAR, Material.GRAY_DYE, "Golpes siempre críticos", "Activado", "Desactivado");
+            this.intItem(22, "criticals.threshold", 300, 2, 5000, 10, Material.EXPERIENCE_BOTTLE, "Daño para críticos", " de vida (2 = 1❤)");
+            this.toggleItem(16, "golden-apples.enabled", true, Material.GOLDEN_APPLE, Material.GRAY_DYE, "Manzanas doradas", "Activado", "Desactivado");
+            this.intItem(25, "golden-apples.interval", 50, 2, 1000, 5, Material.EXPERIENCE_BOTTLE, "Cada cuánto daño se dan", " de vida (2 = 1❤)");
+            this.intItem(34, "golden-apples.amount", 2, 1, 64, 1, Material.GOLDEN_APPLE, "Manzanas por cada vez", " manzanas");
+            this.intItem(31, "criticals.duration-seconds", 60, 0, 600, 5, Material.CLOCK, "Duración de los críticos", " segundos (0 = toda la partida)");
+            this.toggleItem(11, "protection.enabled", true, Material.IRON_CHESTPLATE, Material.GRAY_DYE, "Protección extra", "Activado", "Desactivado");
+            this.intItem(20, "protection.threshold", 225, 2, 5000, 10, Material.EXPERIENCE_BOTTLE, "Progreso para Protección extra", " de vida (2 = 1❤)");
+            this.toggleItem(12, "strength.enabled", true, Material.BLAZE_POWDER, Material.GRAY_DYE, "Fuerza I", "Activado", "Desactivado");
+            this.intItem(21, "strength.interval", 100, 2, 5000, 10, Material.EXPERIENCE_BOTTLE, "Cada cuánto progreso hay Fuerza", " de vida (2 = 1❤)");
+            this.intItem(30, "strength.seconds", 8, 1, 120, 1, Material.CLOCK, "Duración de la Fuerza", " segundos");
+            this.toggleItem(14, "extra-heart.enabled", true, Material.RED_DYE, Material.GRAY_DYE, "Corazón extra", "Activado", "Desactivado");
+            this.intItem(23, "extra-heart.threshold", 400, 2, 5000, 10, Material.EXPERIENCE_BOTTLE, "Progreso para el corazón extra", " de vida (2 = 1❤)");
+            this.intItem(39, "kill-bonus", 20, 0, 500, 5, Material.SKELETON_SKULL, "Progreso que suma cada kill", " de vida (2 = 1❤)");
+            this.intItem(41, "projectile-percent", 50, 0, 100, 10, Material.BOW, "Cuánto cuenta el daño con arco", "% del daño");
+            break;
+         case "bats":
+            this.intItem(22, "death-chance", 5, 0, 100, 1, Material.BAT_SPAWN_EGG, "Probabilidad de morir al matar un murciélago", "%");
+            break;
+         case "chunk-apocalypse":
+            this.intItem(22, "chance", 5, 0, 100, 1, Material.STRUCTURE_VOID, "Probabilidad de que un chunk desaparezca", "%");
+            break;
+         case "no-mobs":
+            this.toggleItem(22, "include-animals", false, Material.COW_SPAWN_EGG, Material.ZOMBIE_SPAWN_EGG, "¿También animales?",
+               "No aparece ningún mob (tampoco animales)", "Solo se bloquean los mobs hostiles");
             break;
          case "diamond-limit":
             this.intItem(20, "limit", 16, 1, 1000, 1, Material.DIAMOND, "Límite de diamantes por jugador", " diamantes");
@@ -623,24 +664,6 @@ public final class ScenarioConfigMenu extends Menu {
             double delta = e.isRightClick() ? -0.5 : 0.5;
             double next = Math.max(1.0, Math.min(10.0, power + delta));
             this.scenario.setSetting("power", next);
-            this.playClickSound();
-            this.refresh();
-         }
-      );
-      boolean atKiller = cfg != null && cfg.getBoolean("at-killer", false);
-      this.set(
-         31,
-         new ItemBuilder(atKiller ? Material.ENDER_PEARL : Material.SKELETON_SKULL)
-            .name(Text.parse("<yellow>Cofre al que lo mató</yellow>"))
-            .lore(
-               Text.parse("<gray>Actual: " + (atKiller ? "<green>El cofre aparece al lado del asesino</green>" : "<white>El cofre queda donde murió</white>") + "</gray>"),
-               Text.parse("<gray>(Si murió sin que lo mate nadie, queda donde murió)</gray>"),
-               Component.empty(),
-               Text.parse("<yellow>Clic: Alternar</yellow>")
-            )
-            .build(),
-         e -> {
-            this.scenario.setSetting("at-killer", !atKiller);
             this.playClickSound();
             this.refresh();
          }
@@ -1279,6 +1302,30 @@ public final class ScenarioConfigMenu extends Menu {
             .build(),
          e -> {
             this.scenario.setSetting(key, !value);
+            this.playClickSound();
+            this.refresh();
+         }
+      );
+   }
+
+   private void doubleItem(int slot, String key, double def, double min, double max, double step, Material icon, String title, String unit) {
+      ConfigurationSection cfg = this.section();
+      double value = cfg != null ? cfg.getDouble(key, def) : def;
+      this.set(
+         slot,
+         new ItemBuilder(icon)
+            .name(Text.parse("<yellow>" + title + "</yellow>"))
+            .hideAll()
+            .lore(
+               Text.parse("<gray>Valor actual: <white>" + value + unit + "</white></gray>"),
+               Component.empty(),
+               Text.parse("<green>Clic Izquierdo: +" + step + "</green>"),
+               Text.parse("<red>Clic Derecho: -" + step + "</red>")
+            )
+            .build(),
+         e -> {
+            double next = Math.max(min, Math.min(max, Math.round((value + (e.isRightClick() ? -step : step)) * 100.0) / 100.0));
+            this.scenario.setSetting(key, next);
             this.playClickSound();
             this.refresh();
          }

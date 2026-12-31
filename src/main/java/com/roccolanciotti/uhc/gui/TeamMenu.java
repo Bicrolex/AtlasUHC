@@ -321,22 +321,6 @@ public final class TeamMenu extends Menu {
          return;
       }
 
-      this.set(47, new ItemBuilder(Material.HOPPER)
-         .name(m.item("menu.team.randomize"))
-         .lore(m.itemLines(mode.equals("FFA") ? "menu.team.randomize-lore-ffa" : "menu.team.randomize-lore"))
-         .build(), e -> {
-         TeamActions.randomize(this.plugin, this.viewer);
-         this.sound(Sound.BLOCK_CHEST_OPEN, 1.0F);
-         this.refresh();
-      });
-      this.set(51, new ItemBuilder(Material.DROPPER)
-         .name(m.item("menu.team.randomize-remaining"))
-         .lore(m.itemLines("menu.team.randomize-remaining-lore"))
-         .build(), e -> {
-         TeamActions.randomizeRemaining(this.plugin, this.viewer);
-         this.sound(Sound.BLOCK_CHEST_OPEN, 1.3F);
-         this.refresh();
-      });
       this.set(50, new ItemBuilder(Material.LAVA_BUCKET).name(m.item("menu.team.clear")).lore(m.itemLines("menu.team.clear-lore")).build(), e -> {
          if (e.isShiftClick()) {
             this.plugin.teams().clear();

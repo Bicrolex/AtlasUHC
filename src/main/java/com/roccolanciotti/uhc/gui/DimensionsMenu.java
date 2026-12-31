@@ -142,7 +142,9 @@ public final class DimensionsMenu extends Menu {
          "<gray>Overworld = normal. Nether / End = cuando",
          "<gray>llega el momento elegido, todos los vivos",
          "<gray>son llevados ahí y la partida termina ahí.",
-         "<gray>(Es lo mismo que los scenarios To Nether / To End)")).hideAll().build(), null);
+         "",
+         "<white>Abajo a los costados: <gray>a dónde van los",
+         "<gray>que estén en el Nether/End cuando se cierra.")).hideAll().build(), null);
 
       String dimName = switch (finalDim) {
          case "NETHER" -> "Nether";
@@ -177,6 +179,51 @@ public final class DimensionsMenu extends Menu {
             this.change(Options.FINAL_DIMENSION_TIME, -1);
          } else {
             OptionInput.time(this.plugin, this.viewer, this, Options.FINAL_DIMENSION_TIME);
+         }
+      });
+
+      // 38 · TP automático al Overworld cuando se cierra el Nether o el End
+      boolean evac = s.bool(Options.DIMENSION_EVACUATE);
+      this.set(38, new ItemBuilder(Material.ENDER_PEARL).name(Text.item("<aqua>TP al Overworld al cerrar: " + (evac ? "<green><b>Activado" : "<red><b>Desactivado"))).lore(lines(
+         "",
+         "<gold>» <b><u>Click</u></b> <gold>para " + (evac ? "desactivarlo" : "activarlo") + " «",
+         "",
+         "<yellow>(?) <gray>Cuando se cierra el Nether o el End, los",
+         "<gray>jugadores vivos que sigan adentro son",
+         "<gray>llevados al Overworld (al destino de la derecha).",
+         "<gray>También a los que entren o se reconecten ahí.",
+         evac ? "" : "<red>⚠ Desactivado: se quedan en esa dimensión.")).glow(evac).hideAll().build(), e -> this.change(Options.DIMENSION_EVACUATE, !evac));
+
+      // 42 · Destino del TP
+      boolean coords = s.choice(Options.EVACUATE_TARGET).equals("COORDS");
+      int ex = s.integer(Options.EVACUATE_X);
+      int ez = s.integer(Options.EVACUATE_Z);
+      this.set(42, new ItemBuilder(Material.COMPASS).name(Text.item("<aqua>Destino del TP")).lore(lines(
+         "<red>Valor actual: <white>" + (coords ? "X " + ex + " · Z " + ez : "Centro del borde (meetup)"),
+         "",
+         "<gold>» <b><u>Click Izquierdo</u></b> <gold>cambiar entre centro / coordenadas",
+         "<gray>» <yellow>Click Derecho <gray>escribir la X",
+         "<gray>» <yellow>Shift + Click Derecho <gray>escribir la Z",
+         "<gray>» <yellow>Shift + Click Izquierdo <gray>usar tu posición actual",
+         "",
+         "<yellow>(?) <gray>Lugar del Overworld al que van los que",
+         "<gray>estaban en el Nether/End cuando se cerró.",
+         "<gray>Se busca un bloque seguro cerca de ahí.")).glow(coords).hideAll().build(), e -> {
+         if (e.isShiftClick() && e.isLeftClick()) {
+            this.plugin.settings().change(Options.EVACUATE_TARGET, this.viewer, st -> {
+               st.set(Options.EVACUATE_TARGET, "COORDS");
+               st.set(Options.EVACUATE_X, this.viewer.getLocation().getBlockX());
+               st.set(Options.EVACUATE_Z, this.viewer.getLocation().getBlockZ());
+               return null;
+            });
+            this.click();
+            this.refresh();
+         } else if (e.isShiftClick()) {
+            OptionInput.integer(this.plugin, this.viewer, this, Options.EVACUATE_Z);
+         } else if (e.isRightClick()) {
+            OptionInput.integer(this.plugin, this.viewer, this, Options.EVACUATE_X);
+         } else {
+            this.change(Options.EVACUATE_TARGET, coords ? "CENTER" : "COORDS");
          }
       });
 

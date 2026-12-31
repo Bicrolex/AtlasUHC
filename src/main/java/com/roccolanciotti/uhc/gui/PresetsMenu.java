@@ -7,6 +7,7 @@ import com.roccolanciotti.uhc.settings.Options;
 import com.roccolanciotti.uhc.settings.PresetManager;
 import com.roccolanciotti.uhc.util.ChatPrompt;
 import com.roccolanciotti.uhc.util.ItemBuilder;
+import com.roccolanciotti.uhc.util.Text;
 import com.roccolanciotti.uhc.util.Messages;
 import java.util.ArrayList;
 import java.util.List;
@@ -79,11 +80,18 @@ public final class PresetsMenu extends Menu {
             )
             .lore(Component.empty())
             .lore(m.item(lobby ? "menu.presets.load-hint" : "menu.presets.load-lobby-only"))
+            .lore(Text.item("<aqua>Click derecho: cambiar ícono"))
             .lore(m.item("menu.presets.delete-hint"));
          this.set(slots[i - from], b.build(), e -> {
             if (e.isShiftClick() && e.isRightClick()) {
                this.delete(this.viewer, name);
                this.refresh();
+            } else if (e.isRightClick()) {
+               if (!this.viewer.hasPermission("uhc.admin")) {
+                  m.send(this.viewer, "no-permission");
+               } else {
+                  new IconPicker(this.plugin, this.viewer, this, name).open();
+               }
             } else if (e.isLeftClick()) {
                load(this.plugin, this.viewer, name);
                this.refresh();
@@ -175,5 +183,60 @@ public final class PresetsMenu extends Menu {
 
    private void delete(Player p, String name) {
       delete(this.plugin, p, name);
+   }
+
+   /** Elegir el ícono de un preset: lista de íconos o el ítem que tengas en la mano. */
+   static final class IconPicker extends Menu {
+      private static final Material[] ICONS = {
+         Material.WRITABLE_BOOK, Material.PAPER, Material.BOOK, Material.ENCHANTED_BOOK, Material.NAME_TAG, Material.COMPASS, Material.CLOCK, Material.MAP,
+         Material.DIAMOND_SWORD, Material.NETHERITE_SWORD, Material.IRON_SWORD, Material.BOW, Material.CROSSBOW, Material.TRIDENT, Material.MACE, Material.SHIELD,
+         Material.GOLDEN_APPLE, Material.ENCHANTED_GOLDEN_APPLE, Material.PLAYER_HEAD, Material.TOTEM_OF_UNDYING, Material.DIAMOND, Material.EMERALD, Material.GOLD_INGOT, Material.IRON_INGOT,
+         Material.LAVA_BUCKET, Material.WATER_BUCKET, Material.TNT, Material.FIRE_CHARGE, Material.ENDER_PEARL, Material.ENDER_EYE, Material.BLAZE_ROD, Material.NETHER_STAR,
+         Material.GRASS_BLOCK, Material.OAK_SAPLING, Material.COBBLESTONE, Material.NETHERRACK, Material.END_STONE, Material.OBSIDIAN, Material.BEACON, Material.CHEST,
+         Material.RED_BANNER, Material.BLUE_BANNER, Material.LIME_BANNER, Material.YELLOW_BANNER, Material.PURPLE_BANNER
+      };
+      private final String preset;
+
+      IconPicker(UHCPlugin plugin, org.bukkit.entity.Player viewer, Menu parent, String preset) {
+         super(plugin, viewer, parent);
+         this.preset = preset;
+      }
+
+      @Override
+      protected int size() {
+         return 54;
+      }
+
+      @Override
+      protected Component title() {
+         return Text.parse("<dark_gray>Ícono de " + this.preset);
+      }
+
+      @Override
+      protected void build() {
+         for (int i = 0; i < ICONS.length && i < 45; i++) {
+            Material mat = ICONS[i];
+            this.set(i, new ItemBuilder(mat).name(Text.item("<yellow>" + mat.name().toLowerCase(java.util.Locale.ROOT).replace('_', ' '))).lore(Text.item("<gray>Click: usar este ícono")).hideAll().build(), e -> this.choose(mat));
+         }
+
+         org.bukkit.inventory.ItemStack hand = this.viewer.getInventory().getItemInMainHand();
+         if (!hand.getType().isAir()) {
+            this.set(49, new ItemBuilder(hand.getType()).name(Text.item("<green>Usar el ítem de tu mano")).lore(Text.item("<gray>" + hand.getType().name().toLowerCase(java.util.Locale.ROOT).replace('_', ' '))).hideAll().build(),
+               e -> this.choose(hand.getType()));
+         } else {
+            this.set(49, new ItemBuilder(Material.BARRIER).name(Text.item("<gray>Tené un ítem en la mano para usarlo como ícono")).build(), null);
+         }
+
+         this.set(45, new ItemBuilder(Material.ARROW).name(Text.item("<gray>« Volver")).build(), e -> this.parent().open());
+         this.fillEmpty();
+      }
+
+      private void choose(Material mat) {
+         if (this.plugin.presets().setIcon(this.preset, mat)) {
+            this.viewer.sendMessage(Text.parse(this.plugin.messages().raw("prefix") + "<green>Ícono del preset <white>" + this.preset + "</white> cambiado."));
+         }
+
+         this.parent().open();
+      }
    }
 }

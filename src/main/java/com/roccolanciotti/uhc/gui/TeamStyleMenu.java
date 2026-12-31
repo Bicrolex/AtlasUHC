@@ -81,7 +81,7 @@ public final class TeamStyleMenu extends Menu {
          4,
          new ItemBuilder(Material.WHITE_BANNER)
             .name(Text.item("<bold>" + this.team.miniTag() + "</bold>"))
-            .lore(m.itemLines("team-style.preview-lore", "color", hex, "icon", this.team.symbol(), "name", this.team.name()))
+            .lore(m.itemLines("team-style.preview-lore", "color", TeamManager.colorName(this.team.color()), "icon", this.team.symbol(), "name", this.team.name()))
             .build(),
          null
       );
@@ -112,7 +112,7 @@ public final class TeamStyleMenu extends Menu {
             meta.addItemFlags(ItemFlag.values());
             meta.displayName(Text.item("<gray>[</gray><" + c.asHexString() + "><bold>" + Text.escape(this.team.symbol()) + "</bold></" + c.asHexString() + "><gray>]</gray> <white>" + Text.escape(this.team.name())));
             List<Component> lore = new ArrayList<>();
-            lore.add(Text.item("<gray>" + c.asHexString().toUpperCase()));
+            lore.add(Text.item("<gray>" + TeamManager.colorName(c)));
             lore.add(m.item(current ? "team-style.current" : (used ? "team-style.used" : "team-style.click-color")));
             meta.lore(lore);
             item.setItemMeta(meta);
