@@ -440,6 +440,10 @@ public final class GameManager {
    private void beginGame() {
       this.state = GameState.GRACE;
       this.choseSpectate.clear();
+      this.lateJoiners.clear();
+      this.plugin.scenarios().damageTracker().reset();
+      this.plugin.scenarios().get("damage-surge").reset();
+      this.plugin.scenarios().get("pvp-rewards").reset();
       if (this.plugin.stats() != null) {
          this.plugin.stats().onGameStart();
       }
@@ -738,6 +742,39 @@ public final class GameManager {
       this.finish(winner, "FORCED");
    }
 
+   /** Cartel de victoria en el chat: la cabeza (skin) de cada ganador, su nombre y sus kills, más el equipo. */
+   private void winBanner(Team winner, boolean isTeam, int totalKills) {
+      net.kyori.adventure.text.format.TextColor c = winner.color();
+      Component line = Component.text("━━━━━━━━━━━━━━━━━━━━━━━━", net.kyori.adventure.text.format.NamedTextColor.GOLD);
+      Component title = Component.text("  ✦ ", net.kyori.adventure.text.format.NamedTextColor.YELLOW)
+         .append(Component.text("¡VICTORIA!", net.kyori.adventure.text.format.NamedTextColor.GOLD).decorate(net.kyori.adventure.text.format.TextDecoration.BOLD))
+         .append(Component.text(" ✦", net.kyori.adventure.text.format.NamedTextColor.YELLOW));
+      List<Component> rows = new ArrayList<>();
+      rows.add(line);
+      rows.add(title);
+      if (isTeam) {
+         rows.add(Component.text("  ").append(winner.prefix()).append(Component.text(winner.name(), c).decorate(net.kyori.adventure.text.format.TextDecoration.BOLD))
+            .append(Component.text("  ·  " + totalKills + " kills", net.kyori.adventure.text.format.NamedTextColor.GRAY)));
+      }
+
+      for (UUID u : new ArrayList<>(winner.members())) {
+         PlayerData d = this.players.get(u);
+         String name = d != null ? d.name() : String.valueOf(Bukkit.getOfflinePlayer(u).getName());
+         int k = d != null ? d.kills() : 0;
+         rows.add(Component.text("  ")
+            .append(Component.object(net.kyori.adventure.text.object.ObjectContents.playerHead(u)))
+            .append(Component.text(" " + name, c).decorate(net.kyori.adventure.text.format.TextDecoration.BOLD))
+            .append(Component.text("  " + k + " kill" + (k == 1 ? "" : "s"), net.kyori.adventure.text.format.NamedTextColor.GRAY)));
+      }
+
+      rows.add(line);
+      for (Player p : Bukkit.getOnlinePlayers()) {
+         for (Component r : rows) {
+            p.sendMessage(r);
+         }
+      }
+   }
+
    private void finish(Team winner, String result) {
       ResultTracker.onFinish(winner);
       this.state = GameState.FINISHED;
@@ -771,6 +808,10 @@ public final class GameManager {
          String joined = String.join(", ", names);
          boolean isTeam = winner.size() > 1;
          Announcements.fire("win", isTeam, "team", winner.name(), "players", joined, "winner", isTeam ? winner.name() : joined, "kills", String.valueOf(kills));
+         if (this.plugin.getConfig().getBoolean("win-banner", true)) {
+            this.winBanner(winner, isTeam, kills);
+         }
+
          Sounds.play(this.plugin, "win");
       }
 
@@ -872,6 +913,15 @@ public final class GameManager {
       this.plugin.border().reset();
       this.plugin.scenarios().resetRuntime();
       this.plugin.data().setGameRunning(false);
+      // al terminar o cancelar una partida, toda la configuración vuelve a los valores por defecto
+      if (this.plugin.getConfig().getBoolean("reset-on-restart.enabled", true)) {
+         this.plugin.settings().resetToDefaults();
+         this.plugin.scenarios().resetToDefaults();
+         try {
+            this.plugin.border().applyInitial(this.settings());
+         } catch (Throwable ignored) {
+         }
+      }
 
       for (Player p : Bukkit.getOnlinePlayers()) {
          this.sendToLobby(p);
@@ -1077,9 +1127,16 @@ public final class GameManager {
          }
 
          ItemStack[] bpSnapshot = null;
+         List<ItemStack> teamInvDrops = new ArrayList<>();
          if (this.plugin.scenarios().isEnabled("backpacks")) {
             bpSnapshot = this.plugin.scenarios().backpacks().snapshot(victim);
-            dropItems.addAll(this.plugin.scenarios().backpacks().drain(victim, false));
+            List<ItemStack> bp = this.plugin.scenarios().backpacks().drain(victim, false);
+            if (this.plugin.scenarios().deathChestEnabled()) {
+               // /ti: como en una muerte normal, lo del inventario de equipo sale expulsado al suelo (no va al cofre)
+               teamInvDrops.addAll(bp);
+            } else {
+               dropItems.addAll(bp);
+            }
          }
 
          if (this.plugin.scenarios().isEnabled("team-revive") && !this.settings().choice(Options.TEAM_MODE).equals("FFA")) {
@@ -1099,6 +1156,17 @@ public final class GameManager {
 
          List<Item> dropped = new ArrayList<>();
          Runnable chestRemover = this.dropBelongings(victim, d.name(), where, dropItems, dropped);
+         if (where != null && !teamInvDrops.isEmpty()) {
+            for (ItemStack it : teamInvDrops) {
+               if (it != null && !it.getType().isAir()) {
+                  Item drop = where.getWorld().dropItemNaturally(where, it);
+                  dropped.add(drop);
+                  if (this.plugin.reviveGuard() != null) {
+                     this.plugin.reviveGuard().tagDrop(drop);
+                  }
+               }
+            }
+         }
          d.setDeath(
             new PlayerData.DeathRecord(
                stuff == null ? null : stuff.contents(),
@@ -1790,6 +1858,50 @@ public final class GameManager {
    }
 
    private final Map<UUID, Long> lsRequests = new HashMap<>();
+   /** Jugadores que entraron por LS, en orden (para emparejar al siguiente con el último que sigue solo). */
+   private final List<UUID> lateJoiners = new ArrayList<>();
+
+   /**
+    * Compañero que le tocaría a quien entra ahora por LS: el último jugador que entró por LS y sigue solo
+    * (vivo y sin compañeros). null = entra solo. En FFA, Rojo vs Azul o Capitanes no aplica.
+    */
+   public UUID lateJoinPartner() {
+      GameSettings s = this.settings();
+      String mode = s.choice(Options.TEAM_MODE);
+      if (mode.equals("FFA") || mode.equals("RED_VS_BLUE") || mode.equals("CAPTAINS") || s.integer(Options.TEAM_SIZE) < 2) {
+         return null;
+      }
+
+      for (int i = this.lateJoiners.size() - 1; i >= 0; i--) {
+         UUID u = this.lateJoiners.get(i);
+         Team t = this.plugin.teams().teamOf(u);
+         if (this.isAlive(u) && t != null && t.size() == 1 && Bukkit.getPlayer(u) != null) {
+            return u;
+         }
+      }
+
+      return null;
+   }
+
+   /** Equipo para alguien que entra por LS: con el último LS que sigue solo, o solo en un equipo nuevo. */
+   private Team assignLateTeam(Player p) {
+      GameSettings s = this.settings();
+      String mode = s.choice(Options.TEAM_MODE);
+      Team team;
+      UUID partner = this.lateJoinPartner();
+      if (partner != null && this.plugin.teams().teamOf(partner) != null) {
+         team = this.plugin.teams().teamOf(partner);
+         this.plugin.teams().move(p.getUniqueId(), team);
+      } else if (mode.equals("RED_VS_BLUE") || mode.equals("CAPTAINS") || mode.equals("FFA")) {
+         team = this.plugin.teams().addLateJoiner(p.getUniqueId(), mode, s.integer(Options.TEAM_SIZE), t -> t.members().stream().anyMatch(this::isAlive));
+      } else {
+         team = this.plugin.teams().group(List.of(p.getUniqueId()));
+      }
+
+      this.lateJoiners.remove(p.getUniqueId());
+      this.lateJoiners.add(p.getUniqueId());
+      return team;
+   }
 
    /** /jugar: late scatter si está abierto; si no, le avisa al staff con un botón para hacerle /uhc ls. */
    public void playCommand(Player p) {
@@ -1812,9 +1924,12 @@ public final class GameManager {
 
          this.lsRequests.put(p.getUniqueId(), now);
          int staff = 0;
+         UUID partner = this.lateJoinPartner();
+         String partnerName = partner != null ? Bukkit.getOfflinePlayer(partner).getName() : null;
          for (Player o : Bukkit.getOnlinePlayers()) {
             if (o.hasPermission("uhc.admin")) {
                this.msg().send(o, "late.request-staff", "player", p.getName());
+               this.msg().send(o, partnerName != null ? "late.request-with" : "late.request-solo", "player", p.getName(), "mate", String.valueOf(partnerName));
                staff++;
             }
          }
@@ -1832,9 +1947,7 @@ public final class GameManager {
          GameSettings s = this.settings();
          this.players.put(p.getUniqueId(), new PlayerData(p.getUniqueId(), p.getName()));
          this.aliveView.add(p.getUniqueId());
-         Team team = this.plugin
-            .teams()
-            .addLateJoiner(p.getUniqueId(), s.choice(Options.TEAM_MODE), s.integer(Options.TEAM_SIZE), t -> t.members().stream().anyMatch(this::isAlive));
+         Team team = this.assignLateTeam(p);
          this.log.event(this.elapsed(), "LATE_JOIN", Map.of("player", p.getName(), "team", team.name()));
          this.msg().broadcast("late.joined", "player", p.getName());
          if (this.plugin.ironman() != null) {
@@ -1864,10 +1977,10 @@ public final class GameManager {
          if (mate != null && this.plugin.teams().teamOf(mate.getUniqueId()) != null) {
             team = this.plugin.teams().teamOf(mate.getUniqueId());
             this.plugin.teams().move(p.getUniqueId(), team);
+            this.lateJoiners.remove(p.getUniqueId());
+            this.lateJoiners.add(p.getUniqueId());
          } else {
-            team = this.plugin
-               .teams()
-               .addLateJoiner(p.getUniqueId(), s.choice(Options.TEAM_MODE), s.integer(Options.TEAM_SIZE), t -> t.members().stream().anyMatch(this::isAlive));
+            team = this.assignLateTeam(p);
          }
 
          this.log.event(this.elapsed(), "LATE_SCATTER_STAFF", Map.of("player", p.getName(), "team", team.name(), "by", by.getName()));

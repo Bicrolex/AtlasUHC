@@ -112,18 +112,20 @@ public final class BorderService {
    public void applyInitial(GameSettings s) {
       World over = this.plugin.worlds().overworld();
       if (over != null) {
-         double cx = s.integer(Options.BORDER_CENTER_X) + 0.5;
-         double cz = s.integer(Options.BORDER_CENTER_Z) + 0.5;
+         // Centro en la esquina de un bloque y diámetros pares: los bordes caen siempre justo
+         // sobre el límite entre bloques (nunca a mitad de un bloque).
+         double cx = s.integer(Options.BORDER_CENTER_X);
+         double cz = s.integer(Options.BORDER_CENTER_Z);
          WorldBorder b = over.getWorldBorder();
          b.setCenter(cx, cz);
-         b.setSize(s.integer(Options.BORDER_INITIAL));
+         b.setSize(blockAligned(s.integer(Options.BORDER_INITIAL)));
          b.setDamageBuffer(0.0);
          b.setWarningDistance(10);
          // Nether y End: siempre el mismo borde que el Overworld (mismo centro y tamaño)
          for (World w : this.otherDimensions()) {
             WorldBorder nb = w.getWorldBorder();
             nb.setCenter(cx, cz);
-            nb.setSize(s.integer(Options.BORDER_INITIAL));
+            nb.setSize(blockAligned(s.integer(Options.BORDER_INITIAL)));
             nb.setDamageBuffer(0.0);
             nb.setWarningDistance(10);
          }
@@ -161,7 +163,14 @@ public final class BorderService {
       return out;
    }
 
+   /** Diámetro entero y par: con el centro en la esquina de un bloque, cada borde queda sobre el límite de un bloque. */
+   public static double blockAligned(double diameter) {
+      long d = Math.max(2L, Math.round(diameter));
+      return d % 2L == 0L ? d : d + 1L;
+   }
+
    private void setBoth(double diameter, long ticks) {
+      diameter = blockAligned(diameter);
       World over = this.plugin.worlds().overworld();
       World nether = this.plugin.worlds().nether();
       if (over != null) {
@@ -537,6 +546,7 @@ public final class BorderService {
    }
 
    private void checkDimensions(GameSettings s, long nowSeconds) {
+      this.enforceClosedDimensions();
       double d = this.diameter();
       String finalDim = s.choice(Options.FINAL_DIMENSION);
       this.checkFinalDimension(s, nowSeconds);
@@ -605,22 +615,64 @@ public final class BorderService {
       }
    }
 
+   private final java.util.Set<java.util.UUID> evacuating = new java.util.HashSet<>();
+
+   /** Lleva al Overworld (al meetup o a las coordenadas configuradas) a los vivos que estén en esa dimensión. */
    private void evacuate(World from) {
       World over = this.plugin.worlds().overworld();
-      if (from != null && over != null) {
-         WorldBorder b = over.getWorldBorder();
-         double half = b.getSize() / 2.0 - 3.0;
+      GameSettings s = this.plugin.game().settings();
+      if (from == null || over == null || !s.bool(Options.DIMENSION_EVACUATE)) {
+         return;
+      }
 
-         for (Player p : new ArrayList<>(from.getPlayers())) {
-            if (this.plugin.game().isAlive(p.getUniqueId())) {
-               SafeLocations.randomSafeOrPlatform(over, b.getCenter().getX(), b.getCenter().getZ(), half, 40).thenAccept(loc -> {
-                  if (p.isOnline()) {
-                     p.teleportAsync(loc != null ? loc : over.getSpawnLocation());
-                     this.plugin.messages().send(p, "dimension.evacuated");
-                  }
-               });
-            }
+      WorldBorder b = over.getWorldBorder();
+      boolean coords = s.choice(Options.EVACUATE_TARGET).equals("COORDS");
+      double tx = coords ? s.integer(Options.EVACUATE_X) + 0.5 : b.getCenter().getX();
+      double tz = coords ? s.integer(Options.EVACUATE_Z) + 0.5 : b.getCenter().getZ();
+      double half = Math.max(4.0, b.getSize() / 2.0 - 3.0);
+      double cx = b.getCenter().getX();
+      double cz = b.getCenter().getZ();
+      // si las coordenadas quedan fuera del borde, se acercan al centro
+      tx = Math.max(cx - half, Math.min(cx + half, tx));
+      tz = Math.max(cz - half, Math.min(cz + half, tz));
+      double radius = Math.min(half, 24.0);
+      final double fx = tx;
+      final double fz = tz;
+
+      for (Player p : new ArrayList<>(from.getPlayers())) {
+         if (!this.plugin.game().isAlive(p.getUniqueId()) || !this.evacuating.add(p.getUniqueId())) {
+            continue;
          }
+
+         SafeLocations.randomSafeOrPlatform(over, fx, fz, radius, 40).thenAccept(loc -> Bukkit.getScheduler().runTask(this.plugin, () -> {
+            this.evacuating.remove(p.getUniqueId());
+            if (p.isOnline() && p.getWorld().equals(from)) {
+               Location to = loc != null ? loc : over.getHighestBlockAt((int)Math.floor(fx), (int)Math.floor(fz)).getLocation().add(0.5, 1.0, 0.5);
+               p.teleportAsync(to, TeleportCause.PLUGIN);
+               this.plugin.messages().send(p, "dimension.evacuated");
+            }
+         }));
+      }
+   }
+
+   /** Lleva ya mismo al Overworld a los vivos que estén en esa dimensión (ej. al activar Sin Nether ni End). */
+   public void evacuateNow(World from) {
+      this.evacuate(from);
+   }
+
+   /** Cada tick del borde: si una dimensión ya cerró y alguien vivo sigue (o volvió a entrar) ahí, se lo lleva. */
+   private void enforceClosedDimensions() {
+      if (this.plugin.scenarios() != null && this.plugin.scenarios().isEnabled("no-dimensions")) {
+         this.evacuate(this.plugin.worlds().nether());
+         this.evacuate(this.plugin.worlds().end());
+      }
+
+      if (this.netherClosed) {
+         this.evacuate(this.plugin.worlds().nether());
+      }
+
+      if (this.endClosed) {
+         this.evacuate(this.plugin.worlds().end());
       }
    }
 

@@ -96,6 +96,7 @@ public final class IronmanService implements Listener {
                this.papermanId = p.getUniqueId();
                this.lastLeft = left;
                this.plugin.messages().broadcast("ironman.paperman", "player", p.getName(), "left", String.valueOf(left));
+               Rewards.give(this.plugin, p, "paperman");
             } else if (!this.ironmanDone && left > 1) {
                // Anuncio progresivo: cuántos quedan para el Ironman
                this.lastLeft = left;
@@ -151,6 +152,7 @@ public final class IronmanService implements Listener {
             this.ironman = d != null ? d.name() : "?";
             this.ironmanId = last;
             this.plugin.messages().broadcast("ironman.ironman", "player", this.ironman);
+            Rewards.give(this.plugin, org.bukkit.Bukkit.getPlayer(last), "ironman");
          } else if (count == 0 && !this.damaged.isEmpty()) {
             this.ironmanDone = true;
          }

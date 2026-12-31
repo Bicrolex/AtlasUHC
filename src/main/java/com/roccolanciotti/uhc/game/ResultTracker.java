@@ -46,6 +46,10 @@ public final class ResultTracker {
             firstDeath = victim;
          }
 
+         if (plugin.stats() != null && plugin.stats().elo() != null) {
+            plugin.stats().elo().onDeath(victim);
+         }
+
          if (firstBloodVictim == null && killer != null && !killer.equals(victim) && plugin.game().data(killer) != null) {
             firstBloodVictim = victim;
             firstBloodKiller = killer;
@@ -86,6 +90,10 @@ public final class ResultTracker {
          }
 
          if (pl.stats() != null && pl.ironman() != null) {
+            if (pl.stats().elo() != null) {
+               pl.stats().elo().apply(pl.game().participants(), winner, new ArrayList<>(eliminatedUnits), firstDeath, pl.ironman().papermanId(), pl.ironman().ironmanId());
+            }
+
             pl.stats().recordGame(pl.game().participants(), pl.ironman().papermanId(), pl.ironman().ironmanId());
          }
       } catch (Throwable ex) {
