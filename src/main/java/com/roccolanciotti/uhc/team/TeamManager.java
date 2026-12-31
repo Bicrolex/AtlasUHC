@@ -89,6 +89,11 @@ public final class TeamManager {
       return this.version;
    }
 
+   /** Avisa que cambió algo de un equipo (color, nombre...) para refrescar el HUD. */
+   public void touch() {
+      this.changed();
+   }
+
    private void changed() {
       this.version++;
    }
@@ -213,11 +218,61 @@ public final class TeamManager {
       return out;
    }
 
+   /** Nombres en español de los colores de la paleta (para /team color y los menús). */
+   private static final java.util.LinkedHashMap<Integer, String> COLOR_NAMES = new java.util.LinkedHashMap<>();
+
+   static {
+      String[][] n = {
+         {"FF5555", "rojo"}, {"5555FF", "azul"}, {"55FF55", "verde"}, {"FFFF55", "amarillo"}, {"FF55FF", "rosa"},
+         {"55FFFF", "aqua"}, {"FFAA00", "dorado"}, {"AA00AA", "morado"}, {"00AA00", "verde-oscuro"}, {"00AAAA", "turquesa"},
+         {"AA0000", "rojo-oscuro"}, {"0000AA", "azul-oscuro"}, {"FFFFFF", "blanco"}, {"AAAAAA", "gris"}, {"555555", "gris-oscuro"},
+         {"000000", "negro"}, {"FF8800", "naranja"}, {"FF77AA", "rosa-chicle"}, {"AA55FF", "violeta"}, {"55AAFF", "celeste"},
+         {"AAFF55", "lima"}, {"FFAA55", "durazno"}, {"AAFFFF", "celeste-claro"}
+      };
+      for (String[] e : n) {
+         COLOR_NAMES.put(Integer.parseInt(e[0], 16), e[1]);
+      }
+   }
+
+   /** Nombre del color ("naranja", "celeste"...); para un hex desconocido, el nombre del más parecido. */
+   public static String colorName(TextColor c) {
+      if (c == null) {
+         return "?";
+      }
+
+      String exact = COLOR_NAMES.get(c.value());
+      if (exact != null) {
+         return exact;
+      }
+
+      int best = 0;
+      double bd = Double.MAX_VALUE;
+      for (int v : COLOR_NAMES.keySet()) {
+         int dr = (v >> 16 & 255) - c.red();
+         int dg = (v >> 8 & 255) - c.green();
+         int db = (v & 255) - c.blue();
+         double d = dr * dr * 0.3 + dg * dg * 0.59 + db * db * 0.11;
+         if (d < bd) {
+            bd = d;
+            best = v;
+         }
+      }
+
+      return COLOR_NAMES.get(best) + "-" + c.asHexString().substring(1).toLowerCase(java.util.Locale.ROOT);
+   }
+
    public static TextColor parseColor(String raw) {
       if (raw == null) {
          return null;
       } else {
          String v = raw.trim().toLowerCase(java.util.Locale.ROOT);
+         String asName = v.replace(' ', '-').replace('_', '-');
+         for (java.util.Map.Entry<Integer, String> e : COLOR_NAMES.entrySet()) {
+            if (e.getValue().equals(asName)) {
+               return TextColor.color(e.getKey());
+            }
+         }
+
          if (v.startsWith("#")) {
             return TextColor.fromHexString(v);
          } else if (v.matches("[0-9a-f]{6}")) {
@@ -229,40 +284,52 @@ public final class TeamManager {
    }
 
    private TextColor paletteColor(int id) {
+      return this.freeColor(null);
+   }
+
+   /**
+    * Color que no usa ningún otro equipo, al azar. Primero los colores de la paleta (todos, sin repetir);
+    * cuando se acaban, los neutros (blanco, gris) y después colores nuevos generados que tampoco se repiten.
+    */
+   public TextColor freeColor(Team except) {
       List<TextColor> palette = this.colors();
       List<TextColor> free = new ArrayList<>();
+      List<TextColor> freeNeutral = new ArrayList<>();
       for (TextColor c : palette) {
-         if (!this.colorUsed(c, null) && !neutral(c)) {
-            free.add(c);
+         if (!this.colorUsed(c, except) && (except == null || !c.equals(except.color()))) {
+            (neutral(c) ? freeNeutral : free).add(c);
          }
       }
 
       if (free.isEmpty()) {
-         // Paleta agotada: se repite el color menos usado (los equipos se distinguen por el ícono)
-         TextColor best = null;
-         int bestUses = Integer.MAX_VALUE;
-         for (TextColor c : palette) {
-            if (neutral(c)) {
-               continue;
-            }
+         free = freeNeutral;
+      }
 
-            int uses = 0;
-            for (Team t : this.teams.values()) {
-               if (t.color().equals(c)) {
-                  uses++;
-               }
-            }
+      if (!free.isEmpty()) {
+         return config().getBoolean("teams.random-order", true) ? free.get(ThreadLocalRandom.current().nextInt(free.size())) : free.get(0);
+      }
 
-            if (uses < bestUses) {
-               bestUses = uses;
-               best = c;
+      // paleta agotada: color generado distinto de todos los que ya están en uso
+      for (int tries = 0; tries < 200; tries++) {
+         TextColor c = this.randomColor(this.nextId + tries);
+         boolean close = false;
+         for (Team t : this.teams.values()) {
+            if (t != except && distance(t.color(), c) < 60) {
+               close = true;
+               break;
             }
          }
 
-         return best != null ? best : this.randomColor(id);
-      } else {
-         return config().getBoolean("teams.random-order", true) ? free.get(ThreadLocalRandom.current().nextInt(free.size())) : free.get(0);
+         if (!close) {
+            return c;
+         }
       }
+
+      return this.randomColor(this.nextId);
+   }
+
+   private static int distance(TextColor a, TextColor b) {
+      return Math.abs(a.red() - b.red()) + Math.abs(a.green() - b.green()) + Math.abs(a.blue() - b.blue());
    }
 
    /** Blanco, gris o negro: no cuentan como "color" al crear equipos automáticamente (se pueden elegir a mano). */
@@ -488,6 +555,48 @@ public final class TeamManager {
          this.join(target, u);
       }
 
+      this.changed();
+      return free.size();
+   }
+
+   /**
+    * Randomizador seguro: reparte SOLO a los jugadores que no tienen equipo, armando equipos nuevos.
+    * Los equipos ya creados (Chosen, premades, capitanes) no se tocan ni se completan.
+    * En Rojo vs Azul los libres van al bando con menos jugadores. Devuelve cuántos se repartieron.
+    */
+   public int randomizeFree(String mode, int requestedSize, List<UUID> players) {
+      final int size = mode.equals("FFA") ? 1 : Math.max(1, requestedSize);
+      List<UUID> free = new ArrayList<>();
+      for (UUID u : players) {
+         if (this.teamOf(u) == null) {
+            free.add(u);
+         }
+      }
+
+      if (free.isEmpty()) {
+         return 0;
+      }
+
+      Collections.shuffle(free);
+      if (mode.equals("RED_VS_BLUE") && this.teams.size() >= 2) {
+         for (UUID u : free) {
+            Team target = this.teams.values().stream().min(Comparator.comparingInt(Team::size)).orElse(null);
+            this.join(target, u);
+         }
+      } else if (mode.equals("RED_VS_BLUE")) {
+         this.redVsBlue(free);
+      } else {
+         Team current = null;
+         for (UUID u : free) {
+            if (current == null || current.size() >= size) {
+               current = this.newTeam(null, null);
+            }
+
+            this.join(current, u);
+         }
+      }
+
+      this.randomized = true;
       this.changed();
       return free.size();
    }
