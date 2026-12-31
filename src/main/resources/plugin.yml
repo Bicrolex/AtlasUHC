@@ -1,5 +1,5 @@
 name: UHC
-version: '1.15.0'
+version: '1.20.1'
 main: com.roccolanciotti.uhc.UHCPlugin
 api-version: '1.21'
 author: Rocco Lanciotti
@@ -32,8 +32,8 @@ commands:
     usage: /team <create|invite|accept|leave|disband|modify|list>
     aliases: [equipo]
   teammsg:
-    description: Manda un mensaje a tu equipo, o cambia el chat por defecto con /teammsg chat [enabled|disabled]
-    usage: /teammsg <mensaje> | /teammsg chat [enabled|disabled]
+    description: Igual que /c. Sin texto activa o desactiva el chat de equipo; con texto lo manda a tu equipo
+    usage: /tc [mensaje] | /tc chat [enabled|disabled]
     aliases: [tm, teamchat, tc]
   ti:
     description: Abre el inventario de equipo (scenario Team Inventory) o mira el de otro jugador si está permitido
@@ -48,12 +48,12 @@ commands:
     usage: /coords [mensaje]
     aliases: [tl, teamlocation]
   stats:
-    description: Estadísticas globales (también con la tecla G de Acciones rápidas)
+    description: Estadísticas, ELO y rankings (/stats [jugador|buscar|general|top|elo])
     usage: /stats [jugador|buscar|general|top]
     aliases: [estadisticas, est]
   c:
-    description: Activa o desactiva el chat de equipo (todo lo que escribas va a tu equipo)
-    usage: /c
+    description: Igual que /tc. Sin texto activa o desactiva el chat de equipo; con texto lo manda a tu equipo
+    usage: /c [mensaje] | /c chat [enabled|disabled]
   dis:
     description: Desencanta el ítem de la mano (no devuelve XP)
     usage: /dis
@@ -79,6 +79,15 @@ commands:
     usage: /arena [join|leave]
     aliases: [practice]
 
+  anuncio:
+    description: Anuncio del staff en el chat (formato y sonido en config.yml » announce)
+    usage: /anuncio <mensaje>
+    aliases: [announce, aviso]
+    permission: uhc.admin
+  damage:
+    description: Daño PvP de la partida, próximo Damage Surge y progreso de PvP Rewards
+    usage: /damage
+    aliases: [dmg, dano]
 permissions:
   uhc.admin:
     description: Administrador del plugin UHC

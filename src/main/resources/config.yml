@@ -193,8 +193,11 @@ teams:
   customize-only-lobby: false
   # true = con PermaGlow cada jugador brilla con el color de su equipo (Minecraft también pinta el nombre sobre la cabeza)
   glow-team-color: true
-  # Colores de Minecraft: así el nombre sobre la cabeza sale exactamente del mismo color que el ícono
-  # (Minecraft solo deja estos 16 colores para el nombre sobre la cabeza y el brillo)
+  # true = los equipos con colores hex (que no son de los 16 de Minecraft) muestran el nombre sobre la
+  # cabeza con un texto propio del plugin, del color exacto del equipo. false = Minecraft usa el color más parecido.
+  hex-nametags: true
+  # Colores de los equipos. Podés usar cualquier hex (#RRGGBB): con hex-nametags el nombre sale del color exacto.
+  # (el brillo de PermaGlow sigue usando el color de Minecraft más parecido)
   colors:
     - "#FF5555"
     - "#5555FF"
@@ -501,6 +504,89 @@ game:
   hud-actionbar: false
   # Anunciar en el chat al Paperman (primer daño) y al Ironman (último sin daño)
   ironman: true
+
+# Sistema ELO (todos empiezan con 600). Se calcula al terminar cada partida que no sea de prueba.
+elo:
+  enabled: true
+  points:
+    base: 10              # por jugar la partida
+    first: 15             # 1.º puesto
+    second: 10            # 2.º puesto
+    third: 5              # 3.º puesto
+    top-half: 0           # resto del top 50%
+    bottom-half: -10      # 50% de abajo
+    per-kill: 3
+    kill-top-multiplier: 1.3   # los puntos de kills del Kill Top se multiplican por esto
+    no-kills-reduction: 0.30   # sin kills, lo ganado se reduce este porcentaje
+    ironman: 5
+    first-nether: 3
+    paperman: -3
+    first-death: -15
+    survive-pact: 8       # Pacto = fin del tiempo de gracia (empieza el PvP)
+    die-before-pact: -8
+    survive-meetup: 5
+    die-before-meetup: -5
+  # Rangos y ELO mínimo de cada uno (de menor a mayor). Se pueden cambiar los nombres y los números.
+  ranks:
+    "Bronce I": 0
+    "Bronce II": 700
+    "Bronce III": 800
+    "Hierro I": 900
+    "Hierro II": 1000
+    "Hierro III": 1100
+    "Plata I": 1200
+    "Plata II": 1300
+    "Plata III": 1400
+    "Oro I": 1500
+    "Oro II": 1600
+    "Oro III": 1700
+    "Platino I": 1800
+    "Platino II": 1900
+    "Platino III": 2000
+    "Diamante I": 2100
+    "Diamante II": 2200
+    "Diamante III": 2300
+    "Maestro I": 2400
+    "Maestro II": 2500
+    "Maestro III": 2600
+
+# /anuncio <mensaje>: anuncios del staff en el chat
+announce:
+  # Líneas del anuncio ({message} = el texto, {player} = quien lo manda). Admite MiniMessage.
+  format:
+    - ""
+    - "<gold><b>» ANUNCIO «</b></gold>"
+    - "<white>{message}"
+    - "<gray>— {player}"
+    - ""
+  # Sonido (id de Minecraft, ej. minecraft:block.note_block.pling, minecraft:entity.player.levelup) o "none"
+  sound: "minecraft:block.note_block.pling"
+  volume: 1.0
+  pitch: 1.0
+  # También mostrarlo como título en pantalla
+  title: false
+  title-text: "<gold><b>ANUNCIO"
+
+# Cartel de victoria en el chat con la cabeza (skin) de cada ganador
+win-banner: true
+
+# Recompensas del Ironman (último sin recibir daño) y del Paperman (primero en recibir daño)
+rewards:
+  ironman:
+    enabled: true
+    # Corazones extra de vida máxima (1 = un corazón)
+    extra-hearts: 0
+    golden-apples: 1
+    # Ítems: "MATERIAL" o "MATERIAL:cantidad" (ej. "DIAMOND:2", "ENCHANTED_GOLDEN_APPLE")
+    items: []
+    # Comandos de consola ({player} = el jugador)
+    commands: []
+  paperman:
+    enabled: false
+    extra-hearts: 0
+    golden-apples: 0
+    items: []
+    commands: []
 
 recipes:
   # true = la sandía brillante se hace con 8 lingotes de oro (no pepitas), como en UHC clásico.

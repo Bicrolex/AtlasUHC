@@ -5,7 +5,7 @@
 # ============================================================
 
 # Versión del archivo: si el plugin trae una más nueva, reemplaza este archivo y deja una copia .bak
-messages-version: 67
+messages-version: 72
 
 prefix: "<gradient:#FEE679:#E5BF18>UHC ➣</gradient> "
 
@@ -63,17 +63,16 @@ help:
         - "<click:suggest_command:'/uhc ls '><yellow>/uhc ls <jugador> [compañero]</yellow></click> <gray>late scatter manual (aunque esté cerrado el ingreso)"
         - "<click:suggest_command:'/arena set '><yellow>/arena set <x1> <z1> <x2> <z2></yellow></click> <gray>| <yellow>/arena pos1</yellow> · <yellow>pos2</yellow> <gray>zona de la arena (ahí se puede construir)"
         - "<click:suggest_command:'/arena kit '><yellow>/arena kit [nombre|clasico]</yellow></click> <gray>kit de la arena (sin nombre abre el menú de kits)"
-        - "<click:suggest_command:'/team randomize'><yellow>/team randomize</yellow></click> <gray>mezcla los equipos en el lobby (también /uhc team randomize)"
+        - "<yellow>Randomizar equipos</yellow> <gray>desde la brújula del staff (Host Menu): reparte solo a los que no tienen equipo"
         - "<click:suggest_command:'/uhc team list'><yellow>/uhc team list</yellow></click> <gray>lista los equipos con su color y símbolo"
         - "<click:suggest_command:'/team juntar '><yellow>/team juntar <j1> <j2>...</yellow></click> <gray>arma un equipo con esos jugadores (también con la partida empezada)"
         - "<click:suggest_command:'/team mover '><yellow>/team mover <jugador> <equipo|jugador></yellow></click> <gray>pasa a un jugador a otro equipo"
         - "<click:suggest_command:'/team eliminar '><yellow>/team eliminar <equipo|jugador></yellow></click> <gray>borra un equipo (en partida sus miembros quedan solos)"
-        - "<click:suggest_command:'/uhc whitelist '><yellow>/uhc whitelist <on|off></yellow></click> <gray>abre o cierra el acceso"
     staff:
       name: "Staff"
       desc: "vanish, espectar, inventarios, x-ray y recarga"
       lines:
-        - "<click:suggest_command:'/uhc vanish'><yellow>/uhc vanish</yellow></click> <gray>| <click:suggest_command:'/uhc salir'><yellow>salir</yellow></click> <gray>modo invisible | salir de la partida y espectar"
+        - "<click:suggest_command:'/uhc salir'><yellow>/uhc salir</yellow></click> <gray>salir de la partida y espectar"
         - "<click:suggest_command:'/uhc invsee '><yellow>/uhc invsee <jugador></yellow></click> <gray>| <click:suggest_command:'/uhc tp '><yellow>tp <jugador></yellow></click> <gray>ver inventario | ir hacia un jugador"
         - "<click:suggest_command:'/uhc alertas'><yellow>/uhc alertas</yellow></click> <gray>elegir alertas (peleas, chat de equipos)"
         - "<gray>Click en una alerta de x-ray o de pelea: <yellow>ir ahí</yellow> · <click:suggest_command:'/uhc tp '><yellow>/uhc tp <x> <y> <z> [mundo]</yellow></click>"
@@ -494,6 +493,8 @@ late:
   request-no-staff: "<red>No hay staff conectado para meterte en la partida."
   request-cooldown: "<red>Ya pediste entrar, esperá un minuto antes de volver a pedirlo."
   request-staff: "<gold>⚑ <white>{player}</white> <gray>pide late scatter.</gray> <click:run_command:'/uhc ls {player}'><hover:show_text:'<green>Meterlo en la partida'><green><bold>[METER]</bold></green></hover></click> <click:suggest_command:'/uhc ls {player} '><hover:show_text:'<yellow>Meterlo en el equipo de otro jugador'><yellow>[CON COMPAÑERO]</yellow></hover></click>"
+  request-solo: "<gray>   ↳ Entraría <white>solo</white>."
+  request-with: "<gray>   ↳ Entraría <white>acompañado</white> con <yellow>{mate}</yellow> <gray>(el último LS que sigue solo)."
 
 win:
   solo: "<gold><bold>¡{players} ganó la partida!"
@@ -574,6 +575,49 @@ team:
 
 # ---- scenarios ---------------------------------------------
 scenario:
+  damage-surge:
+    name: "Damage Surge"
+    desc:
+      - "<gray>Cada 15 segundos, los 3 jugadores que menos"
+      - "<gray>daño PvP hicieron reciben daño (empieza en 3 ❤"
+      - "<gray>y sube en cada Surge). Avisa 5s antes y no castiga"
+      - "<gray>al que está peleando. Lista y cuenta: /damage"
+  pvp-rewards:
+    name: "PvP Rewards"
+    desc:
+      - "<gray>Pegarle a otros jugadores da premios: Filo,"
+      - "<gray>Protección, Fuerza, golpes críticos, un corazón"
+      - "<gray>extra y manzanas doradas. Las kills suman y el arco"
+      - "<gray>cuenta la mitad. Progreso: /damage"
+  no-dimensions:
+    name: "Sin Nether ni End"
+    desc:
+      - "<gray>Prohíbe el Nether y el End a la vez:"
+      - "<gray>los portales no llevan a ningún lado."
+  bats:
+    name: "Bats"
+    desc:
+      - "<gray>Al matar un murciélago: 95% de recibir"
+      - "<gray>una manzana dorada y 5% de morir."
+  chunk-apocalypse:
+    name: "Chunk Apocalypse"
+    desc:
+      - "<gray>Cada chunk del mapa tiene un 5% de"
+      - "<gray>probabilidades de desaparecer."
+  no-mobs:
+    name: "No Mobs"
+    desc:
+      - "<gray>No aparecen mobs hostiles."
+  water-to-glass:
+    name: "Sin Agua en el Meetup"
+    desc:
+      - "<gray>Cuando el borde termina de cerrar, toda"
+      - "<gray>el agua del mapa se convierte en cristal."
+  diamonds:
+    name: "Diamantes"
+    desc:
+      - "<gray>Blood Diamonds, Diamond Limit y Diamondless."
+      - "<gray>Cada uno se activa y configura por separado."
   enabled: "<green>Scenario activado: <white>{scenario}"
   disabled: "<red>Scenario desactivado: <white>{scenario}"
   unknown: "<red>Scenario desconocido: {scenario}"
@@ -1498,7 +1542,7 @@ menu:
     teams-lore:
       - "<gray>Modo: <white>{mode}</white> · Tamaño: <white>{size}"
       - "<gray>Equipos armados: <white>{count}"
-      - "<yellow>Click: /team randomize"
+      - "<yellow>Usá la brújula del staff para randomizar"
     world: "<green><bold>Mundo"
     world-lore:
       - "<yellow>Izq: ir al uhc_world"
@@ -1740,6 +1784,8 @@ value:
     random: "Equipos al azar"
     red_vs_blue: "Rojo vs Azul"
     captains: "Capitanes"
+    center: "Centro del borde"
+    coords: "Coordenadas"
     never: "Solo el staff"
     after_border: "Cuando cierra el borde"
     always: "Siempre"
@@ -1903,6 +1949,23 @@ option:
     desc:
       - "<gray>Si quedás fuera del borde, en vez de"
       - "<gray>recibir daño te lleva adentro."
+  dimension-evacuate:
+    name: "TP al Overworld al cerrar Nether/End"
+    desc:
+      - "<gray>Al cerrarse el Nether o el End, los vivos"
+      - "<gray>que sigan adentro van al Overworld."
+  evacuate-target:
+    name: "Destino del TP al cerrar"
+    desc:
+      - "<gray>Centro del borde o coordenadas propias."
+  evacuate-x:
+    name: "Destino del TP: X"
+    desc:
+      - "<gray>Coordenada X del destino."
+  evacuate-z:
+    name: "Destino del TP: Z"
+    desc:
+      - "<gray>Coordenada Z del destino."
   border-duration:
     name: "Duración del borde"
     desc:
@@ -2524,7 +2587,7 @@ team-style:
   changed: "<green>Tu equipo ahora es {tag}"
   disabled: "<red>El host desactivó la personalización de equipos."
   only-lobby: "<red>Solo se puede personalizar el equipo en el lobby, antes de empezar."
-  bad-color: "<red>Color inválido. Usá un código como <white>#FF5555</white> o un nombre como <white>red</white>, <white>gold</white>, <white>aqua</white>."
+  bad-color: "<red>Color inválido. Usá un nombre como <white>rojo</white>, <white>naranja</white>, <white>celeste</white> (tocá TAB para ver la lista) o un código como <white>#FF5555</white>."
   color-used: "<red>Ese color ya lo usa otro equipo."
   bad-icon: "<red>Ícono inválido: tiene que ser un solo símbolo, como <white>★</white>."
   icon-used: "<red>Ese ícono ya lo usa otro equipo."
@@ -2775,3 +2838,31 @@ alerts:
   hover-fight: "<yellow>Click para ir a <white>{x}, {y}, {z}"
   tp-usage: "<red>Uso: /uhc tp <x> <y> <z> [mundo]"
   tp-world: "<red>Ese mundo no existe o no es de la partida."
+bats:
+  died: "<red>☠ {player} mató un murciélago y le tocó la mala suerte."
+  gapple: "<gold>+1 Manzana dorada"
+water-to-glass:
+  start: "<aqua>El borde cerró: toda el agua del mapa se convierte en cristal."
+damage-surge:
+  started: "<red><b>⚔ Damage Surge activado:</b> <gray>cada <white>{seconds}s</white> los <white>{players}</white> que menos daño hicieron reciben un castigo. El primero es en <white>{first}s</white>: ¡aprovechá para pegar! Mirá la lista con <yellow>/damage</yellow>."
+  actionbar: "<red><b>⚔ DAMAGE SURGE</b> <dark_gray>- <gray>los que menos daño hicieron reciben un castigo"
+  target-title: "<dark_red><b>⚠ CASTIGO ⚠</b>"
+  target-subtitle: "<red>Sos de los que menos daño hicieron"
+  punished: "<red>Damage Surge: estás entre los que menos daño hicieron ({damage}❤) y recibiste {hearts}❤. ¡Pelea!"
+  warning-title: "<gold><b>⚠ ¡PEGÁ A ALGUIEN! ⚠</b>"
+  warning-subtitle: "<yellow>En {seconds}s recibís el castigo del Damage Surge"
+pvp-rewards:
+  sharpness: "<gold>⚔ <yellow>¡Filo +{increase}! <gray>Llegaste al daño necesario."
+  criticals: "<gold>✦ <yellow>¡Golpes críticos activados! <gray>Todos tus golpes cuerpo a cuerpo son críticos."
+  criticals-timed: "<gold>✦ <yellow>¡Golpes críticos por {seconds}s! <gray>Todos tus golpes cuerpo a cuerpo son críticos."
+  criticals-ended: "<gray>Se terminaron tus golpes críticos. Los volvés a ganar al llegar a <white>{next}</white> de progreso."
+  protection: "<gold>🛡 <yellow>¡Protección +{increase}! <gray>Tu armadura con Protección sube un nivel."
+  strength: "<gold>💪 <yellow>¡Fuerza I por {seconds}s! <gray>Seguí pegando."
+  extra-heart: "<gold>❤ <yellow>¡Corazón extra! <gray>+1 corazón de vida máxima hasta que termine la partida."
+  announce-criticals: "<red>⚠ <white>{player}</white> desbloqueó golpes críticos. ¡Cuidado!"
+  announce-criticals-anonymous: "<red>⚠ Alguien desbloqueó golpes críticos. ¡Cuidado!"
+  announce-heart: "<red>⚠ <white>{player}</white> ganó un corazón extra por su daño PvP."
+  announce-heart-anonymous: "<red>⚠ Alguien ganó un corazón extra por su daño PvP."
+  golden-apples: "<gold>🍎 +{amount} manzanas doradas <gray>por llegar a {damage} de daño."
+no-dimensions:
+  blocked: "<red>El Nether y el End están prohibidos en esta partida."

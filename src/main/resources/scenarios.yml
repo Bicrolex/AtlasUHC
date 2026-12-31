@@ -114,6 +114,58 @@ settings:
     steal-chance-percent: 15.0
     cooldown-seconds: 10
     steal-hotbar: false
+  damage-surge:
+    # Cada cuántos segundos los que menos daño PvP hicieron reciben el castigo
+    interval-seconds: 15
+    # Cuántos jugadores reciben el castigo
+    players: 3
+    # Daño del castigo en corazones (3 = Instant Damage I)
+    damage-hearts: 3
+    # Segundos de espera desde que empieza (meetup o PvP) hasta el primer castigo, para poder pegar antes (0 = sin espera)
+    delay-seconds: 60
+    # true: empieza con el meetup · false: empieza cuando se activa el PvP
+    start-at-meetup: true
+    # Segundos antes del castigo en que se avisa a los que van a caer (0 = sin aviso)
+    warning-seconds: 5
+    # Corazones que se suman al castigo en cada Surge, hasta el máximo
+    escalate-hearts: 0.5
+    max-hearts: 10
+    # En teams se compara el daño total de cada equipo
+    team-mode: true
+    # No se castiga a quien pegó o recibió un golpe en estos últimos segundos (0 = desactivado)
+    combat-grace-seconds: 5
+  pvp-rewards:
+    # Daño en puntos de vida (2 = 1 corazón), solo el hecho a otros jugadores
+    sharpness:
+      enabled: true
+      threshold: 150
+      increase: 1
+    criticals:
+      enabled: true
+      threshold: 300
+      duration-seconds: 60
+    golden-apples:
+      enabled: true
+      interval: 50
+      amount: 2
+    protection:
+      enabled: true
+      threshold: 225
+      increase: 1
+    strength:
+      enabled: true
+      # cada cuánto progreso se da Fuerza I, y por cuántos segundos
+      interval: 100
+      seconds: 8
+    extra-heart:
+      enabled: true
+      threshold: 400
+    # Los críticos duran estos segundos (0 = toda la partida) y se vuelven a ganar cada vez que sumás otra vez el umbral
+    # (el umbral está arriba, en criticals.threshold)
+    # Progreso que suma cada kill (en puntos de vida)
+    kill-bonus: 20
+    # Porcentaje del daño con arco, ballesta o tridente que cuenta para los premios
+    projectile-percent: 50
   battle-siren:
     # Segundos antes de volver a anunciar la misma pelea (mismos equipos o misma zona)
     cooldown-seconds: 120

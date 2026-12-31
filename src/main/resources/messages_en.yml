@@ -5,7 +5,7 @@
 # ============================================================
 
 # File version: if the plugin ships a newer one, it replaces this file and keeps a .bak copy
-messages-version: 67
+messages-version: 72
 
 prefix: "<gradient:#FEE679:#E5BF18>UHC ➣</gradient> "
 
@@ -63,17 +63,16 @@ help:
         - "<click:suggest_command:'/uhc ls '><yellow>/uhc ls <player> [teammate]</yellow></click> <gray>manual late scatter (even when joining is closed)"
         - "<click:suggest_command:'/arena set '><yellow>/arena set <x1> <z1> <x2> <z2></yellow></click> <gray>| <yellow>/arena pos1</yellow> · <yellow>pos2</yellow> <gray>arena zone (building allowed there)"
         - "<click:suggest_command:'/arena kit '><yellow>/arena kit [name|clasico]</yellow></click> <gray>arena kit (no name opens the kits menu)"
-        - "<click:suggest_command:'/team randomize'><yellow>/team randomize</yellow></click> <gray>shuffle the teams in the lobby (also /uhc team randomize)"
+        - "<yellow>Randomize teams</yellow> <gray>from the staff compass (Host Menu): only players without a team"
         - "<click:suggest_command:'/uhc team list'><yellow>/uhc team list</yellow></click> <gray>list teams with their color and symbol"
         - "<click:suggest_command:'/team juntar '><yellow>/team juntar <p1> <p2>...</yellow></click> <gray>build a team with those players (also mid-game)"
         - "<click:suggest_command:'/team mover '><yellow>/team mover <player> <team|player></yellow></click> <gray>move a player to another team"
         - "<click:suggest_command:'/team eliminar '><yellow>/team eliminar <team|player></yellow></click> <gray>delete a team (mid-game its members play solo)"
-        - "<click:suggest_command:'/uhc whitelist '><yellow>/uhc whitelist <on|off></yellow></click> <gray>open or close access"
     staff:
       name: "Staff"
       desc: "vanish, spectate, inventories, x-ray and reload"
       lines:
-        - "<click:suggest_command:'/uhc vanish'><yellow>/uhc vanish</yellow></click> <gray>| <click:suggest_command:'/uhc spectate'><yellow>spectate</yellow></click> <gray>invisible mode | spectator"
+        - "<click:suggest_command:'/uhc spectate'><yellow>/uhc spectate</yellow></click> <gray>leave the game and spectate"
         - "<click:suggest_command:'/uhc invsee '><yellow>/uhc invsee <player></yellow></click> <gray>| <click:suggest_command:'/uhc tp '><yellow>tp <player></yellow></click> <gray>view inventory | go to a player"
         - "<click:suggest_command:'/uhc alertas'><yellow>/uhc alertas</yellow></click> <gray>elegir alertas (peleas, chat de equipos)"
         - "<gray>Click an x-ray or fight alert: <yellow>go there</yellow> · <click:suggest_command:'/uhc tp '><yellow>/uhc tp <x> <y> <z> [world]</yellow></click>"
@@ -490,6 +489,8 @@ late:
   request-no-staff: "<red>There is no staff online to put you in the game."
   request-cooldown: "<red>You already asked, wait a minute before asking again."
   request-staff: "<gold>⚑ <white>{player}</white> <gray>asks for late scatter.</gray> <click:run_command:'/uhc ls {player}'><hover:show_text:'<green>Put them in the game'><green><bold>[ADD]</bold></green></hover></click> <click:suggest_command:'/uhc ls {player} '><hover:show_text:'<yellow>Put them in another team'><yellow>[WITH TEAMMATE]</yellow></hover></click>"
+  request-solo: "<gray>   ↳ Would join <white>alone</white>."
+  request-with: "<gray>   ↳ Would join <white>with</white> <yellow>{mate}</yellow> <gray>(last LS player still alone)."
 
 win:
   solo: "<gold><bold>{players} won the game!"
@@ -567,6 +568,49 @@ team:
   chat-spy: "<dark_gray>[Spy] {tag} <dark_gray>{player}: {message}"
 
 scenario:
+  damage-surge:
+    name: "Damage Surge"
+    desc:
+      - "<gray>Every 15 seconds, the 3 players with the least"
+      - "<gray>PvP damage get hurt (starts at 3 ❤ and grows each"
+      - "<gray>Surge). Warns 5s before and skips players in a"
+      - "<gray>fight. List and countdown: /damage"
+  pvp-rewards:
+    name: "PvP Rewards"
+    desc:
+      - "<gray>Hitting other players gives rewards: Sharpness,"
+      - "<gray>Protection, Strength, critical hits, an extra heart"
+      - "<gray>and golden apples. Kills count and bow damage"
+      - "<gray>counts half. Progress: /damage"
+  no-dimensions:
+    name: "No Nether or End"
+    desc:
+      - "<gray>Bans both the Nether and the End:"
+      - "<gray>portals don't take you anywhere."
+  bats:
+    name: "Bats"
+    desc:
+      - "<gray>Killing a bat: 95% chance of a golden"
+      - "<gray>apple and 5% chance of dying."
+  chunk-apocalypse:
+    name: "Chunk Apocalypse"
+    desc:
+      - "<gray>Every chunk has a 5% chance"
+      - "<gray>of disappearing."
+  no-mobs:
+    name: "No Mobs"
+    desc:
+      - "<gray>Hostile mobs don't spawn."
+  water-to-glass:
+    name: "No Water at Meetup"
+    desc:
+      - "<gray>When the border finishes closing, all"
+      - "<gray>water turns into glass."
+  diamonds:
+    name: "Diamonds"
+    desc:
+      - "<gray>Blood Diamonds, Diamond Limit and Diamondless."
+      - "<gray>Each one is toggled and configured separately."
   enabled: "<green>Scenario enabled: <white>{scenario}"
   disabled: "<red>Scenario disabled: <white>{scenario}"
   unknown: "<red>Unknown scenario: {scenario}"
@@ -1485,7 +1529,7 @@ menu:
     teams-lore:
       - "<gray>Mode: <white>{mode}</white> · Size: <white>{size}"
       - "<gray>Teams built: <white>{count}"
-      - "<yellow>Click: /team randomize"
+      - "<yellow>Use the staff compass to randomize"
     world: "<green><bold>World"
     world-lore:
       - "<yellow>Left: go to uhc_world"
@@ -1725,6 +1769,8 @@ value:
     chosen: "Chosen teams"
     random: "Random teams"
     red_vs_blue: "Red vs Blue"
+    center: "Border center"
+    coords: "Coordinates"
     captains: "Captains"
     never: "Staff only"
     after_border: "When the border closes"
@@ -1889,6 +1935,23 @@ option:
     desc:
       - "<gray>If you end up outside the border, you"
       - "<gray>get teleported inside instead of damaged."
+  dimension-evacuate:
+    name: "TP to Overworld when Nether/End close"
+    desc:
+      - "<gray>When the Nether or End closes, alive"
+      - "<gray>players still inside go to the Overworld."
+  evacuate-target:
+    name: "Closing TP destination"
+    desc:
+      - "<gray>Border center or custom coordinates."
+  evacuate-x:
+    name: "Closing TP destination: X"
+    desc:
+      - "<gray>X coordinate of the destination."
+  evacuate-z:
+    name: "Closing TP destination: Z"
+    desc:
+      - "<gray>Z coordinate of the destination."
   border-duration:
     name: "Border duration"
     desc:
@@ -2758,3 +2821,31 @@ alerts:
   hover-fight: "<yellow>Click to go to <white>{x}, {y}, {z}"
   tp-usage: "<red>Usage: /uhc tp <x> <y> <z> [world]"
   tp-world: "<red>That world doesn't exist or isn't a game world."
+bats:
+  died: "<red>☠ {player} killed a bat and got unlucky."
+  gapple: "<gold>+1 Golden apple"
+water-to-glass:
+  start: "<aqua>The border closed: all water is turning into glass."
+damage-surge:
+  started: "<red><b>⚔ Damage Surge enabled:</b> <gray>every <white>{seconds}s</white> the <white>{players}</white> players with the least damage get punished. The first one is in <white>{first}s</white>: start hitting! See the list with <yellow>/damage</yellow>."
+  actionbar: "<red><b>⚔ DAMAGE SURGE</b> <dark_gray>- <gray>players with the least damage get punished"
+  target-title: "<dark_red><b>⚠ PUNISHED ⚠</b>"
+  target-subtitle: "<red>You're among the lowest damage dealers"
+  punished: "<red>Damage Surge: you're among the lowest damage dealers ({damage}❤) and took {hearts}❤. Fight!"
+  warning-title: "<gold><b>⚠ HIT SOMEONE! ⚠</b>"
+  warning-subtitle: "<yellow>Damage Surge punishes you in {seconds}s"
+pvp-rewards:
+  sharpness: "<gold>⚔ <yellow>Sharpness +{increase}! <gray>You reached the damage threshold."
+  criticals: "<gold>✦ <yellow>Critical hits unlocked! <gray>All your melee hits are critical."
+  criticals-timed: "<gold>✦ <yellow>Critical hits for {seconds}s! <gray>All your melee hits are critical."
+  criticals-ended: "<gray>Your critical hits ended. You get them again at <white>{next}</white> progress."
+  protection: "<gold>🛡 <yellow>Protection +{increase}! <gray>Your armor with Protection goes up a level."
+  strength: "<gold>💪 <yellow>Strength I for {seconds}s! <gray>Keep hitting."
+  extra-heart: "<gold>❤ <yellow>Extra heart! <gray>+1 max heart until the game ends."
+  announce-criticals: "<red>⚠ <white>{player}</white> unlocked critical hits. Watch out!"
+  announce-criticals-anonymous: "<red>⚠ Someone unlocked critical hits. Watch out!"
+  announce-heart: "<red>⚠ <white>{player}</white> earned an extra heart from PvP damage."
+  announce-heart-anonymous: "<red>⚠ Someone earned an extra heart from PvP damage."
+  golden-apples: "<gold>🍎 +{amount} golden apples <gray>for reaching {damage} damage."
+no-dimensions:
+  blocked: "<red>The Nether and the End are banned this game."
