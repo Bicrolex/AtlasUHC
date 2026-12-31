@@ -19,7 +19,7 @@ import org.bukkit.entity.Player;
 /**
  * Borrar equipos y armar/mover equipos (también con la partida empezada).
  * /team eliminar [equipo|jugador]  — el líder borra el suyo en el lobby; el staff cualquiera, cuando sea.
- * /team juntar <j1> <j2> ...       — staff: arma un equipo nuevo con esos jugadores.
+ * /team juntar <j1> <j2> ...       — staff: si alguno ya tiene equipo, los demás entran a ese; si no, arma uno nuevo.
  * /team mover <jugador> <equipo|jugador> — staff: pasa a un jugador a otro equipo.
  */
 public final class TeamAdmin {
@@ -156,9 +156,17 @@ public final class TeamAdmin {
       }
 
       List<UUID> ids = new ArrayList<>();
+      Team named = null;
       for (int i = 1; i < args.length; i++) {
          UUID u = player(plugin, args[i]);
          if (u == null) {
+            // también se puede nombrar un equipo (id o nombre): /team juntar <jugador> <equipo>
+            Team t = resolve(plugin, args[i]);
+            if (t != null) {
+               named = t;
+               continue;
+            }
+
             m.send(p, "team.admin-player-not-found", "player", args[i]);
             return;
          }
@@ -178,6 +186,36 @@ public final class TeamAdmin {
       }
 
       ensureTeamMode(plugin, p);
+      // Si alguno ya tiene equipo (o se nombró uno), los demás se pasan a ESE equipo: no se crea uno nuevo.
+      Team target = named;
+      if (target == null) {
+         for (UUID u : ids) {
+            Team t = plugin.teams().teamOf(u);
+            if (t != null && (target == null || t.size() > target.size())) {
+               target = t;
+            }
+         }
+      }
+
+      if (target != null) {
+         for (UUID u : ids) {
+            if (!target.members().contains(u)) {
+               plugin.teams().move(u, target);
+            }
+         }
+
+         // equipo armado de nuevo: color nuevo al azar que no use ningún otro equipo
+         target.setColor(plugin.teams().freeColor(target));
+         plugin.teams().touch();
+         announce(plugin, target, "team.moved", p);
+         return;
+      }
+
+      if (ids.size() < 2) {
+         m.send(p, "usage.team-group");
+         return;
+      }
+
       Team t = plugin.teams().group(ids);
       announce(plugin, t, "team.grouped", p);
    }

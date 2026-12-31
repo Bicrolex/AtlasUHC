@@ -19,33 +19,33 @@ public final class TeamActions {
    private TeamActions() {
    }
 
+   /**
+    * Randomizador (solo desde la brújula / Host Menu): reparte en equipos nuevos a los que no tienen equipo.
+    * Nunca desarma ni completa equipos que ya existen.
+    */
    public static void randomize(UHCPlugin plugin, CommandSender sender) {
       Messages m = plugin.messages();
       if (!sender.hasPermission("uhc.admin")) {
          m.send(sender, "no-permission");
       } else if (plugin.game().state() != GameState.LOBBY) {
          m.send(sender, "team.randomize-lobby-only");
+      } else if ("CAPTAINS".equals(plugin.game().settings().choice(Options.TEAM_MODE))) {
+         sender.sendMessage(Text.parse(m.raw("prefix") + "<red>En modo Capitanes los equipos se arman con la elección de capitanes."));
       } else {
          GameSettings s = plugin.game().settings();
-         String mode = s.choice(Options.TEAM_MODE);
-         // En FFA, mezclar le da a cada jugador su propio color e ícono (sigue siendo FFA, todos solos)
-
-         {
-            List<UUID> ids = new ArrayList<>();
-
-            for (Player p : Bukkit.getOnlinePlayers()) {
-               if (!plugin.game().isStaffSpectator(p.getUniqueId()) && !plugin.vanish().isVanished(p)) {
-                  ids.add(p.getUniqueId());
-               }
+         List<UUID> ids = new ArrayList<>();
+         for (Player p : Bukkit.getOnlinePlayers()) {
+            if (!plugin.game().isStaffSpectator(p.getUniqueId()) && !plugin.vanish().isVanished(p)) {
+               ids.add(p.getUniqueId());
             }
+         }
 
-            if (ids.size() < 2) {
-               m.send(sender, "team.randomize-few");
-            } else {
-               plugin.teams().randomize(mode, s.integer(Options.TEAM_SIZE), ids);
-               m.broadcast("team.randomized", "count", String.valueOf(plugin.teams().teams().size()), "player", sender.getName());
-               list(plugin, Bukkit.getServer());
-            }
+         int n = plugin.teams().randomizeFree(s.choice(Options.TEAM_MODE), s.integer(Options.TEAM_SIZE), ids);
+         if (n == 0) {
+            m.send(sender, "team.randomize-remaining-none");
+         } else {
+            m.broadcast("team.randomized-remaining", "count", String.valueOf(n), "player", sender.getName());
+            list(plugin, Bukkit.getServer());
          }
       }
    }

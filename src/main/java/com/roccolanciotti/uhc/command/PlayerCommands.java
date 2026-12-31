@@ -38,15 +38,7 @@ public final class PlayerCommands implements CommandExecutor, TabCompleter {
    public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command, @NotNull String label, @NotNull String[] args) {
       Messages m = this.plugin.messages();
       String name = command.getName().toLowerCase(Locale.ROOT);
-      if (name.equals("team") && args.length > 0 && List.of("randomize", "random", "mezclar").contains(args[0].toLowerCase(Locale.ROOT))) {
-         if (args.length > 1 && List.of("faltan", "resto", "remaining", "rest").contains(args[1].toLowerCase(Locale.ROOT))) {
-            TeamActions.randomizeRemaining(this.plugin, sender);
-         } else {
-            TeamActions.randomize(this.plugin, sender);
-         }
-
-         return true;
-      } else if (sender instanceof Player p) {
+      if (sender instanceof Player p) {
          switch (name) {
             case "config":
                new ConfigMenu(this.plugin, p, null, false).open();
@@ -55,19 +47,11 @@ public final class PlayerCommands implements CommandExecutor, TabCompleter {
                new ScenariosMenu(this.plugin, p, null, false).open();
                break;
             case "teammsg":
-               // /teammsg <mensaje> · /teammsg chat [enabled|disabled] (cambia el chat por defecto)
-               if (args.length == 0) {
-                  m.send(p, "usage.tc");
-               } else if (args[0].equalsIgnoreCase("chat")) {
-                  String mode = args.length > 1 ? args[1].toLowerCase(Locale.ROOT) : "";
-                  this.channel(p, switch (mode) {
-                     case "enabled", "on", "equipo", "team" -> new String[]{"equipo"};
-                     case "disabled", "off", "general", "global" -> new String[]{"general"};
-                     default -> new String[0];
-                  });
-               } else {
-                  this.chat.sendTeam(p, String.join(" ", args));
-               }
+            case "c":
+               // /c y /tc (alias de /teammsg) hacen lo mismo:
+               //   sin texto → activa/desactiva el chat de equipo · con texto → lo manda al equipo
+               //   /c chat [enabled|disabled] → elige el chat por defecto
+               this.teamChat(p, args);
                break;
             case "team":
                this.team(p, args);
@@ -86,10 +70,6 @@ public final class PlayerCommands implements CommandExecutor, TabCompleter {
                if (this.plugin.stats() != null) {
                   this.plugin.stats().command(p, args);
                }
-               break;
-            case "c":
-               // /c: cambia entre chat de equipo y chat general
-               this.channel(p, new String[0]);
                break;
             case "coords":
                this.teamLocation(p, args);
@@ -244,6 +224,21 @@ public final class PlayerCommands implements CommandExecutor, TabCompleter {
          }
       }
       return out;
+   }
+
+   private void teamChat(Player p, String[] args) {
+      if (args.length == 0) {
+         this.channel(p, new String[0]);
+      } else if (args[0].equalsIgnoreCase("chat")) {
+         String mode = args.length > 1 ? args[1].toLowerCase(Locale.ROOT) : "";
+         this.channel(p, switch (mode) {
+            case "enabled", "on", "equipo", "team" -> new String[]{"equipo"};
+            case "disabled", "off", "general", "global" -> new String[]{"general"};
+            default -> new String[0];
+         });
+      } else {
+         this.chat.sendTeam(p, String.join(" ", args));
+      }
    }
 
    private void channel(Player p, String[] args) {
@@ -444,8 +439,10 @@ public final class PlayerCommands implements CommandExecutor, TabCompleter {
 
    public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command, @NotNull String alias, @NotNull String[] args) {
       String name = command.getName().toLowerCase(Locale.ROOT);
-      if (name.equals("c") && args.length == 1) {
-         return UhcCommand.filter(List.of("equipo", "general"), args[0]);
+      if ((name.equals("c") || name.equals("teammsg")) && args.length == 1) {
+         return UhcCommand.filter(List.of("chat"), args[0]);
+      } else if ((name.equals("c") || name.equals("teammsg")) && args.length == 2 && args[0].equalsIgnoreCase("chat")) {
+         return UhcCommand.filter(List.of("enabled", "disabled"), args[1]);
       } else if ((name.equals("craft") || name.equals("crafts") || name.equals("crafteos")) && args.length == 1) {
          List<String> hints = new ArrayList<>(List.of("bench", "table", "mesa", "team-revive", "cristal", "golden-head", "cabeza"));
          if (sender.hasPermission("uhc.admin")) {
@@ -467,7 +464,6 @@ public final class PlayerCommands implements CommandExecutor, TabCompleter {
       } else if (args.length == 1) {
          List<String> subs = new ArrayList<>(List.of("create", "invite", "accept", "deny", "leave", "disband", "modify", "list", "estilo", "color", "icono", "nombre", "eliminar"));
          if (sender.hasPermission("uhc.admin")) {
-            subs.add("randomize");
             subs.add("juntar");
             subs.add("mover");
          }
@@ -481,7 +477,7 @@ public final class PlayerCommands implements CommandExecutor, TabCompleter {
          if (args.length == 2 && args[0].equalsIgnoreCase("color")) {
             List<String> hints = new ArrayList<>();
             for (net.kyori.adventure.text.format.TextColor c : this.plugin.teams().colors()) {
-               hints.add(c.asHexString());
+               hints.add(com.roccolanciotti.uhc.team.TeamManager.colorName(c));
             }
 
             return UhcCommand.filter(hints, args[1]);

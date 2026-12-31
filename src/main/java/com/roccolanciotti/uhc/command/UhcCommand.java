@@ -80,8 +80,6 @@ public final class UhcCommand implements CommandExecutor, TabCompleter {
       "world",
       "revive",
       "team",
-      "whitelist",
-      "vanish",
       "spectate",
       "salir",
       "invsee",
@@ -245,34 +243,12 @@ public final class UhcCommand implements CommandExecutor, TabCompleter {
                         });
                         sender.sendMessage(Text.parse(this.m().raw("prefix") + "Se ha cambiado el tamaño de equipos a <color:#93FF9E>" + size));
                      }
-                  } else if (action.equals("fill")) {
-                     TeamActions.randomizeRemaining(this.plugin, sender);
                   } else if (action.equals("toggleown")) {
                      boolean chosen = this.plugin.game().settings().choice(Options.TEAM_MODE).equals("CHOSEN");
                      this.plugin.settings().change(Options.TEAM_MODE, sender, st -> st.set(Options.TEAM_MODE, chosen ? "RANDOM" : "CHOSEN"));
                      sender.sendMessage(Text.parse(this.m().raw("prefix") + (chosen ? "Se han desactivado los equipos propios." : "Se han activado los equipos propios.")));
-                  } else if (!action.equals("randomize") && !action.equals("random") && !action.equals("mezclar")) {
+                  } else {
                      TeamActions.list(this.plugin, sender);
-                  } else {
-                     TeamActions.randomize(this.plugin, sender);
-                  }
-                  break;
-               case "whitelist":
-                  if (rest.length < 1) {
-                     this.m().send(sender, Bukkit.hasWhitelist() ? "staff.whitelist-on" : "staff.whitelist-off");
-                     return true;
-                  }
-
-                  boolean on = isOn(rest[0]);
-                  Bukkit.setWhitelist(on);
-                  this.m().send(sender, on ? "staff.whitelist-on" : "staff.whitelist-off");
-                  this.plugin.game().logAdmin(on ? "whitelist-on" : "whitelist-off", sender.getName(), Map.of());
-                  break;
-               case "vanish":
-                  if (sender instanceof Player p) {
-                     this.plugin.vanish().toggle(p);
-                  } else {
-                     this.m().send(sender, "player-only");
                   }
                   break;
                case "spectate":
@@ -1089,9 +1065,9 @@ public final class UhcCommand implements CommandExecutor, TabCompleter {
                case "preset", "presets" -> filter(List.of("list", "load", "save", "delete"), args[1]);
                case "world" -> filter(List.of("create", "select", "tp", "lobby", "setlobby"), args[1]);
                case "goto" -> filter(worldTargets(), args[1]);
-               case "team", "teams" -> filter(List.of("randomize", "fill", "size", "toggleown", "list"), args[1]);
+               case "team", "teams" -> filter(List.of("size", "toggleown", "list"), args[1]);
             case "game" -> filter(List.of("host", "start", "end"), args[1]);
-               case "whitelist", "dev", "devmode" -> filter(List.of("on", "off"), args[1]);
+               case "dev", "devmode" -> filter(List.of("on", "off"), args[1]);
                case "alertas", "alerts" -> filter(List.of("peleas", "chat", "todas"), args[1]);
                case "statsapi", "api" -> filter(List.of("on", "off", "status", "token"), args[1]);
                case "captains", "capitanes" -> filter(List.of("menu", "add", "remove", "list", "clear", "start", "cancel"), args[1]);
