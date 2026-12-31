@@ -542,22 +542,8 @@ public final class DropPipeline implements Listener {
 
             return null;
          } else if (this.plugin.scenarios().deathChestEnabled()) {
+            // El cofre aparece siempre exactamente donde murió la víctima
             Location chestAt = where;
-            // Opción: el cofre aparece al lado del que lo mató
-            if (this.plugin.scenarios().file().getBoolean("settings.death-chest.at-killer", false)) {
-               org.bukkit.entity.Player dead = org.bukkit.Bukkit.getPlayer(victim);
-               org.bukkit.entity.Player killer = dead != null ? dead.getKiller() : null;
-               if (killer != null && killer.isOnline() && !killer.equals(dead)) {
-                  Location k = killer.getLocation();
-                  org.bukkit.util.Vector back = k.getDirection().setY(0);
-                  if (back.lengthSquared() < 1.0E-4) {
-                     back = new org.bukkit.util.Vector(1, 0, 0);
-                  }
-
-                  chestAt = k.clone().subtract(back.normalize().multiply(1.5));
-               }
-            }
-
             Runnable remover = this.plugin.scenarios().spawnDeathChest(chestAt, name, stuff);
             if (this.plugin.scenarios().isEnabled("webcage")) {
                this.plugin.scenarios().webcage().trap(where);

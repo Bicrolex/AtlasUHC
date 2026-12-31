@@ -158,6 +158,18 @@ public final class ScenarioManager {
       this.plugin = plugin;
    }
 
+   private PvpDamageTracker damageTracker;
+
+   /** Daño PvP de la partida (Damage Surge, PvP Rewards y /damage). */
+   public PvpDamageTracker damageTracker() {
+      if (this.damageTracker == null) {
+         this.damageTracker = new PvpDamageTracker(this.plugin);
+         Bukkit.getPluginManager().registerEvents(this.damageTracker, this.plugin);
+      }
+
+      return this.damageTracker;
+   }
+
    public void load() {
       this.file = new File(this.plugin.getDataFolder(), "scenarios.yml");
       if (!this.file.exists()) {
@@ -209,8 +221,8 @@ public final class ScenarioManager {
          this.bestPve = this.register(new BestPve(this.plugin));
          this.betaZombies = this.register(new BetaZombies(this.plugin));
          this.calculator = this.register(new Calculator(this.plugin));
-         this.chicken = this.register(new Chicken(this.plugin));
-         this.chickenFight = this.register(new ChickenFight(this.plugin));
+         this.chicken = new Chicken(this.plugin); // eliminado (se mantiene la instancia por compatibilidad)
+         this.chickenFight = new ChickenFight(this.plugin); // eliminado
          this.lootLlamas = this.register(new LootLlamas(this.plugin));
          this.loveAtFirstSight = this.register(new LoveAtFirstSight(this.plugin));
          this.noFall = this.register(new NoFall(this.plugin));
@@ -219,7 +231,7 @@ public final class ScenarioManager {
          this.playerSwap = this.register(new PlayerSwap(this.plugin));
          this.poltergeist = this.register(new Poltergeist(this.plugin));
          this.preambleesGraveRobbers = this.register(new PreambleesGraveRobbers(this.plugin));
-         this.riskyRetrieval = this.register(new RiskyRetrieval(this.plugin));
+         this.riskyRetrieval = new RiskyRetrieval(this.plugin); // eliminado
          this.secretTeams = this.register(new SecretTeams(this.plugin));
          this.skyblockGraveRobbers = this.register(new SkyblockGraveRobbers(this.plugin));
          this.skyHigh = this.register(new SkyHigh(this.plugin));
@@ -232,11 +244,11 @@ public final class ScenarioManager {
          this.mysteryScenarios = this.register(new MysteryScenarios(this.plugin));
          this.krenzinator = this.register(new Krenzinator(this.plugin));
          this.gappleRoulette = this.register(new GappleRoulette(this.plugin));
-         this.fireball = this.register(new FireballScenario(this.plugin));
+         this.fireball = new FireballScenario(this.plugin); // eliminado
          this.cupid = this.register(new Cupid(this.plugin));
          this.chumpCharity = this.register(new ChumpCharity(this.plugin));
-         this.bareBones = this.register(new BareBones(this.plugin));
-         this.encyclopedia = this.register(new Encyclopedia(this.plugin));
+         this.bareBones = new BareBones(this.plugin); // eliminado
+         this.encyclopedia = new Encyclopedia(this.plugin); // eliminado
          this.superHeroes = this.register(new SuperHeroes(this.plugin));
          this.switcheroo = this.register(new Switcheroo(this.plugin));
          this.fallout = this.register(new Fallout(this.plugin));
@@ -245,7 +257,6 @@ public final class ScenarioManager {
          this.flowerPower = this.register(new FlowerPower(this.plugin));
          this.diamondLimit = this.register(new DiamondLimit(this.plugin));
          this.register(new CobwebLimit(this.plugin));
-         this.register(new LimitedEnchants(this.plugin));
          this.register(new com.roccolanciotti.uhc.scenario.impl.BannedEnchants(this.plugin));
          this.register(new LungeNerf(this.plugin));
          this.maceBan = this.register(new MaceBan(this.plugin));
@@ -259,8 +270,6 @@ public final class ScenarioManager {
             com.roccolanciotti.uhc.settings.Options.GOLDEN_HEADS, com.roccolanciotti.uhc.settings.OptionCategory.HEALING));
          this.register(new com.roccolanciotti.uhc.scenario.impl.SimpleScenario(this.plugin, "no-strength-2", org.bukkit.Material.BLAZE_POWDER));
          this.register(new com.roccolanciotti.uhc.scenario.impl.SimpleScenario(this.plugin, "no-trades", org.bukkit.Material.EMERALD));
-         this.register(new com.roccolanciotti.uhc.scenario.impl.OptionScenario(this.plugin, "mace", org.bukkit.Material.MACE,
-            com.roccolanciotti.uhc.settings.Options.MACE, com.roccolanciotti.uhc.settings.OptionCategory.MACE));
          this.register(new com.roccolanciotti.uhc.scenario.impl.OptionScenario(this.plugin, "friendly-fire", org.bukkit.Material.IRON_SWORD,
             com.roccolanciotti.uhc.settings.Options.FRIENDLY_FIRE, null));
          this.register(new com.roccolanciotti.uhc.scenario.impl.OptionScenario(this.plugin, "combat-log", org.bukkit.Material.ARMOR_STAND,
@@ -269,16 +278,28 @@ public final class ScenarioManager {
             com.roccolanciotti.uhc.settings.OptionCategory.APPLES));
          this.register(new com.roccolanciotti.uhc.scenario.impl.CategoryScenario(this.plugin, "sculk-nerf", org.bukkit.Material.SCULK,
             com.roccolanciotti.uhc.settings.OptionCategory.SCULK));
-         this.register(new com.roccolanciotti.uhc.scenario.impl.DimensionScenario(this.plugin, "to-nether", org.bukkit.Material.NETHERRACK, "NETHER", "to-end"));
-         this.register(new com.roccolanciotti.uhc.scenario.impl.DimensionScenario(this.plugin, "to-end", org.bukkit.Material.END_STONE, "END", "to-nether"));
          this.register(new ExplosiveNerf(this.plugin));
+         this.register(new com.roccolanciotti.uhc.scenario.impl.Bats(this.plugin));
+         this.register(new com.roccolanciotti.uhc.scenario.impl.ChunkApocalypse(this.plugin));
+         this.register(new com.roccolanciotti.uhc.scenario.impl.NoMobs(this.plugin));
+         this.register(new com.roccolanciotti.uhc.scenario.impl.WaterToGlass(this.plugin));
+         this.register(new com.roccolanciotti.uhc.scenario.impl.NoDimensions(this.plugin));
+         this.register(new com.roccolanciotti.uhc.scenario.impl.DamageSurge(this.plugin));
+         this.register(new com.roccolanciotti.uhc.scenario.impl.PvpRewards(this.plugin));
+         this.register(new com.roccolanciotti.uhc.scenario.impl.ScenarioGroup(this.plugin, "diamonds", org.bukkit.Material.DIAMOND,
+            java.util.List.of("blood-diamonds", "diamond-limit", "diamondless")));
       }
 
+      // copia de la configuración inicial de cada scenario (archivo + migraciones): se vuelve a ella en cada reset
+      this.pristine = this.yaml.saveToString();
       this.resetToDefaults();
    }
 
+   private String pristine;
+
    public void reloadFile() {
       this.yaml = YamlConfiguration.loadConfiguration(this.file);
+      this.pristine = this.yaml.saveToString();
       if (this.teamRevive != null && this.isEnabled("team-revive")) {
          this.teamRevive.registerRecipe();
       }
@@ -289,6 +310,15 @@ public final class ScenarioManager {
    }
 
    public void resetToDefaults() {
+      // las configuraciones de cada scenario (cantidades, tiempos...) también vuelven a las iniciales
+      if (this.pristine != null && this.plugin.getConfig().getBoolean("reset-on-restart.enabled", true)) {
+         try {
+            this.yaml.loadFromString(this.pristine);
+         } catch (Exception ex) {
+            this.plugin.getLogger().warning("No se pudo restablecer scenarios.yml: " + ex.getMessage());
+         }
+      }
+
       // Pociones, Aldeanos, Mace, etc. siguen a su opción (que ya volvió a los valores del config):
       // no se apagan al reiniciar, si no las pociones/aldeanos quedaban desactivados después de cada partida
       for (String id : new ArrayList<>(this.enabled)) {
@@ -324,7 +354,19 @@ public final class ScenarioManager {
       return this.yaml;
    }
 
+   /**
+    * Las configuraciones de scenarios que el host cambia en el juego son de la partida: con
+    * reset-on-restart (por defecto) no se escriben al archivo, así al reiniciar vuelven a los valores iniciales.
+    */
    public void save() {
+      if (this.plugin.getConfig().getBoolean("reset-on-restart.enabled", true)) {
+         return;
+      }
+
+      this.saveToDisk();
+   }
+
+   public void saveToDisk() {
       if (this.yaml != null && this.file != null) {
          try {
             this.yaml.save(this.file);
@@ -362,7 +404,7 @@ public final class ScenarioManager {
 
    private void activate(String id) {
       Scenario s = this.scenarios.get(id);
-      if (s != null && this.enabled.add(id)) {
+      if (s != null && !(s instanceof com.roccolanciotti.uhc.scenario.impl.ScenarioGroup) && this.enabled.add(id)) {
          Bukkit.getPluginManager().registerEvents(s, this.plugin);
          s.onEnable();
       }
@@ -379,7 +421,7 @@ public final class ScenarioManager {
    public boolean set(String id, boolean on, CommandSender by) {
       id = this.alias(id);
       Scenario s = this.scenarios.get(id);
-      if (s == null) {
+      if (s == null || s instanceof com.roccolanciotti.uhc.scenario.impl.ScenarioGroup) {
          return false;
       } else if (on == this.enabled.contains(id)) {
          return true;
@@ -551,6 +593,7 @@ public final class ScenarioManager {
    }
 
    public void resetRuntime() {
+      this.damageTracker().reset();
       this.scenarios.values().forEach(Scenario::reset);
       this.timeBomb.reset();
       if (this.plugin.reviveGuard() != null) {

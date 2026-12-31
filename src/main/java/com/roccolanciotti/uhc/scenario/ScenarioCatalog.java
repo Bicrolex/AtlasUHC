@@ -57,6 +57,12 @@ public final class ScenarioCatalog {
       put("diamondless", Material.DEEPSLATE_DIAMOND_ORE, MINE);
       put("diamond-limit", Material.DIAMOND_ORE, MINE);
       put("blood-diamonds", Material.DIAMOND, MINE);
+      put("diamonds", Material.DIAMOND, MINE);
+      put("bats", Material.BAT_SPAWN_EGG, CHAOS);
+      put("chunk-apocalypse", Material.STRUCTURE_VOID, CHAOS);
+      put("no-mobs", Material.BARRIER, CHAOS);
+      put("water-to-glass", Material.GLASS, CHAOS);
+      put("no-dimensions", Material.CRYING_OBSIDIAN, CHAOS);
       put("timber", Material.OAK_LOG, MINE);
       put("oak-only", Material.OAK_SAPLING, MINE);
       put("cobble-only", Material.COBBLESTONE, MINE);
@@ -73,6 +79,8 @@ public final class ScenarioCatalog {
       // PvP y combate
       put("bandits", Material.TRIPWIRE_HOOK, PVP);
       put("battle-siren", Material.BELL, PVP);
+      put("damage-surge", Material.MACE, PVP);
+      put("pvp-rewards", Material.NETHERITE_SWORD, PVP);
       put("cupid", Material.SPECTRAL_ARROW, PVP);
       put("rewarding-longshots", Material.TARGET, PVP);
       put("fireball", Material.FIRE_CHARGE, PVP);
