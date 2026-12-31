@@ -105,14 +105,24 @@ public final class ChatListener implements Listener {
       if (t != null) {
          Component prefix = t.prefix();
          net.kyori.adventure.text.format.TextColor color = t.color();
+         boolean secret = this.plugin.scenarios() != null && this.plugin.scenarios().isEnabled("secret-teams") && this.plugin.game().state().running();
          ChatRenderer base = e.renderer();
-         e.renderer((source, displayName, message, viewer) -> base.render(source, prefix.append(displayName.colorIfAbsent(color)), message, viewer));
+         e.renderer((source, displayName, message, viewer) -> {
+            // Secret Teams: solo los compañeros, los muertos y el staff ven el color y el ícono del equipo
+            if (secret && viewer instanceof Player vp && !vp.equals(p) && !t.members().contains(vp.getUniqueId()) && !vp.hasPermission("uhc.admin")
+               && this.plugin.game().isAliveAsync(vp.getUniqueId()) && vp.getGameMode() != GameMode.SPECTATOR) {
+               return base.render(source, displayName.color(net.kyori.adventure.text.format.NamedTextColor.WHITE), message, viewer);
+            }
+
+            return base.render(source, prefix.append(displayName.colorIfAbsent(color)), message, viewer);
+         });
       }
    }
 
    private void applyAnonymousRenderer(AsyncChatEvent e) {
       if (this.plugin.scenarios() != null && this.plugin.scenarios().isEnabled("anonymous") && this.plugin.game().state().running()) {
          String disguise = this.plugin.scenarios().anonymous().disguiseName();
+         // nombre plano: sin hover ni "insertion" que muestren el nombre real o el UUID
          Component disguisedComp = Component.text(disguise);
          ChatRenderer base = e.renderer();
          e.renderer((source, displayName, message, viewer) -> {
@@ -134,7 +144,11 @@ public final class ChatListener implements Listener {
          e.viewers().removeIf(a -> a instanceof Player v && g.isAliveAsync(v.getUniqueId()) && !v.hasPermission("uhc.admin"));
          Component tag = this.plugin.messages().get("chat.spectator-tag");
          ChatRenderer base = e.renderer();
-         e.renderer((source, displayName, message, viewer) -> tag.append(base.render(source, displayName, message, viewer)));
+         // chat de muertos/espectadores: separado de los vivos y todo en gris
+         e.renderer((source, displayName, message, viewer) -> tag.append(
+            base.render(source, Component.text(PlainTextComponentSerializer.plainText().serialize(displayName), net.kyori.adventure.text.format.NamedTextColor.GRAY),
+               message.color(net.kyori.adventure.text.format.NamedTextColor.GRAY), viewer)
+               .colorIfAbsent(net.kyori.adventure.text.format.NamedTextColor.GRAY)));
       }
    }
 

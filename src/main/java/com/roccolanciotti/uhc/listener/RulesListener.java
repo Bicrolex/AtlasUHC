@@ -195,7 +195,7 @@ public final class RulesListener implements Listener {
 
    public void setMelonIngots(boolean on) {
       this.plugin.getConfig().set("recipes.glistering-melon-ingots", on);
-      this.plugin.saveConfig();
+      // dura solo hasta reiniciar el server (no se guarda en config.yml)
    }
 
    public void unregisterRecipe() {
