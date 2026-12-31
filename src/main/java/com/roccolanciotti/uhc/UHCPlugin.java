@@ -203,6 +203,14 @@ public final class UHCPlugin extends JavaPlugin {
       }
 
       this.worlds.loadCurrent();
+      if (resetOnRestart) {
+         // el borde del mundo también vuelve a su tamaño y centro iniciales
+         try {
+            this.border().applyInitial(this.settings.current());
+         } catch (Throwable ex) {
+            this.getLogger().warning("No se pudo restablecer el borde: " + ex.getMessage());
+         }
+      }
       this.loadLobbyWorld();
       this.rules.registerRecipe();
       this.combatLogger = new CombatLoggerService(this);
@@ -214,6 +222,7 @@ public final class UHCPlugin extends JavaPlugin {
       this.skinsRestorer = new SkinsRestorerHook(this);
       this.disenchant = new com.roccolanciotti.uhc.command.Disenchant(this);
       this.register(
+         new com.roccolanciotti.uhc.listener.AdvancementListener(this),
          new ConnectionListener(this),
          new DeathListener(this),
          new CombatListener(this),
@@ -259,6 +268,10 @@ public final class UHCPlugin extends JavaPlugin {
          System.arraycopy(args, 0, full, 1, args.length);
          return uhc.onTabComplete(sender, this.getCommand("uhc"), "uhc", full);
       });
+      com.roccolanciotti.uhc.command.AnnounceCommand announce = new com.roccolanciotti.uhc.command.AnnounceCommand(this);
+      this.bind("anuncio", announce, announce);
+      com.roccolanciotti.uhc.command.DamageCommand damage = new com.roccolanciotti.uhc.command.DamageCommand(this);
+      this.bind("damage", damage, damage);
       PlayerCommands player = new PlayerCommands(this, this.chat);
 
       for (String c : new String[]{"config", "scenarios", "team", "teammsg", "ti", "inv", "kt", "craft", "arena", "coords", "c", "stats", "jugar", "espectar", "dis"}) {
@@ -277,6 +290,8 @@ public final class UHCPlugin extends JavaPlugin {
       this.captains = new com.roccolanciotti.uhc.team.CaptainsDraft(this);
       this.captains.start();
       new com.roccolanciotti.uhc.hud.SpectatorCoords(this).start();
+      this.nametags = new com.roccolanciotti.uhc.hud.NametagService(this);
+      this.nametags.start();
       this.mace.start();
       this.getServer().getOnlinePlayers().forEach(this.game::sendToLobby);
       this.getLogger().info("UHC v" + this.getDescription().getVersion() + " habilitado correctamente.");
@@ -285,6 +300,10 @@ public final class UHCPlugin extends JavaPlugin {
    public void onDisable() {
       if (this.statsApi != null) {
          this.statsApi.stop();
+      }
+
+      if (this.nametags != null) {
+         this.nametags.stop();
       }
 
       com.roccolanciotti.uhc.game.EndGame.stopSlowmo();
@@ -523,6 +542,7 @@ public final class UHCPlugin extends JavaPlugin {
 
    private com.roccolanciotti.uhc.team.CaptainsDraft captains;
    private com.roccolanciotti.uhc.stats.StatsApi statsApi;
+   private com.roccolanciotti.uhc.hud.NametagService nametags;
 
    public com.roccolanciotti.uhc.stats.StatsApi statsApi() {
       return this.statsApi;
